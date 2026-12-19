@@ -1,7 +1,32 @@
-# artiordex.github.io
-SHIWOO MIN’s Tech WebApp · Portfolio, Consulting and Startup Vision
+<!--
+=============================================================================
+파일명: README.md
+경로: README.md
+목적: 민시우의 개인 페이지와 실행 방법을 안내함
+작성자: AI전략팀
+작성일: 2025-12-11
+수정일: 2026-12-20
+=============================================================================
+-->
 
-```
-artiordex.github.io
+# 민시우 · Shiwoo Min
 
+AI와 함께 배운 내용의 출처와 판단 근거를 기록하고 다음 작업에 활용하는 개인 페이지임
+
+- `index.html`에서 기록 방식과 공개 프로젝트를 관리함
+- `src/scss/main.scss`에서 화면 배치와 색상, `src/scripts/main.ts`에서 현재 읽는 구간을 표시함
+- 공개한 작업만 링크함 연락은 메일 앱으로 연결함
+
+## 로컬 실행
+
+Node.js 22 환경에서 실행함
+
+```sh
+npm ci
+npm run dev
 ```
+
+## 배포 전 확인
+
+`npm run build` 후 `npm run preview`에서 메뉴 이동과 모바일 화면을 확인함
+`main`에 푸시하면 GitHub Actions가 `dist`를 `gh-pages`에 게시함

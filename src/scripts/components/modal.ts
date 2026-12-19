@@ -1,12 +1,15 @@
-/**
- * modal.ts
- * 프로젝트 상세 모달 전용 컴포넌트
- * - openModal(project)
- * - closeModal()
- * - ESC / 오버레이 클릭 닫기
- */
+/*
+=============================================================================
+파일명: modal.ts
+경로: src/scripts/components/modal.ts
+목적: 프로젝트 상세 정보 표시와 닫기 동작을 관리함
+작성자: AI전략팀
+작성일: 2025-12-12
+수정일: 2026-12-20
+=============================================================================
+*/
 
-import type { CompanyProject } from "@/scripts/data.types";
+import type { BaseProject } from "@/scripts/data.types";
 
 const MODAL_ACTIVE_CLASS = "active";
 
@@ -23,14 +26,14 @@ function cacheModalElements(): void {
   closeBtn = document.getElementById("modal-close");
 
   if (!modalEl || !overlayEl) {
-    console.warn("modal 요소를 찾을 수 없습니다.");
+    console.warn("상세 창 요소가 없음");
   }
 }
 
 /**
- * 모달 열기
+ * 공통 프로젝트 정보로 상세 창을 열며 대상 요소가 없으면 건너뜀
  */
-export function openModal(project: CompanyProject): void {
+export function openModal(project: BaseProject): void {
   if (!modalEl) cacheModalElements();
   if (!modalEl) return;
 
@@ -48,16 +51,17 @@ export function openModal(project: CompanyProject): void {
     modalImage.src = project.modalImage || project.thumbnail;
     modalImage.alt = project.title;
   }
-  if (modalFeatures) {
-    modalFeatures.innerHTML = (project.features ?? [])
-      .map((f) => `<li>${f}</li>`)
-      .join("");
-  }
-  if (modalTechstack) {
-    modalTechstack.innerHTML = (project.techStack ?? [])
-      .map((t) => `<span class="modal-tech-tag">${t}</span>`)
-      .join("");
-  }
+  modalFeatures?.replaceChildren(...(project.features ?? []).map((feature) => {
+    const item = document.createElement("li");
+    item.textContent = feature;
+    return item;
+  }));
+  modalTechstack?.replaceChildren(...(project.techStack ?? []).map((name) => {
+    const tag = document.createElement("span");
+    tag.className = "modal-tech-tag";
+    tag.textContent = name;
+    return tag;
+  }));
 
   // 보여주기
   modalEl.classList.add(MODAL_ACTIVE_CLASS);
@@ -66,7 +70,7 @@ export function openModal(project: CompanyProject): void {
 }
 
 /**
- * 모달 닫기
+ * 상세 창을 닫고 문서 스크롤을 복원함
  */
 export function closeModal(): void {
   modalEl?.classList.remove(MODAL_ACTIVE_CLASS);
