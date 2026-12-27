@@ -1,0 +1,45 @@
+<!--
+파일명: vector-engine.svg
+경로: assets/images/vector-engine.svg
+목적: 벡터의 방향과 거리를 좌표 위에 표현함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" width="640" height="358">
+  <defs>
+    <g id="fan" fill="none">
+      <ellipse rx="230" ry="52"/>
+      <ellipse rx="230" ry="52" transform="rotate(7)"/>
+      <ellipse rx="230" ry="52" transform="rotate(14)"/>
+      <ellipse rx="230" ry="52" transform="rotate(21)"/>
+      <ellipse rx="230" ry="52" transform="rotate(28)"/>
+      <ellipse rx="230" ry="52" transform="rotate(35)"/>
+    </g>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 1L6 3L0 5Z" fill="#fca311"/></marker>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#fff" opacity=".2"/>
+    </pattern>
+  </defs>
+  <path d="M0 0H640V358H0Z" fill="#000"/>
+  <path d="M0 0H640V358H0Z" fill="url(#grid)"/>
+  <g transform="translate(320 179) scale(1 .65)" stroke-width="1.45" stroke="#fff">
+    <use href="#fan"/>
+    <use href="#fan" transform="rotate(42)"/>
+    <use href="#fan" transform="rotate(84)"/>
+    <use href="#fan" transform="rotate(126)" stroke="#fca311" stroke-width="2.4"/>
+    <ellipse rx="230" ry="52" fill="none" transform="rotate(168)"/>
+    <ellipse rx="230" ry="52" fill="none" transform="rotate(175)"/>
+  </g>
+  <g class="vector-turn">
+    <g class="vectors" stroke-width="6" stroke="#fca311" marker-end="url(#tip)">
+      <path d="M320 179L490 53"/>
+      <path d="M320 179L563 198"/>
+      <path d="M320 179L153 288"/>
+    </g>
+  </g>
+  <g fill="#fca311" stroke="#000" stroke-width="3">
+    <circle cx="320" cy="179" r="14"/><circle cx="135" cy="101" r="9"/>
+    <circle cx="253" cy="322" r="9"/><circle cx="467" cy="264" r="8"/>
+  </g>
+</svg>

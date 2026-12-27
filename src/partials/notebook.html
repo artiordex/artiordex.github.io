@@ -1,0 +1,39 @@
+<!--
+파일명: notebook.html
+경로: src/partials/notebook.html
+목적: 책장 앞뒷면의 포스터 제목와 다음 장면에서 다시 쓰는 스케치를 정의함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+-->
+<g>
+  <g fill="none" stroke="#14213d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" id="ink-plan">
+    <text x="100" y="49" text-anchor="middle" font-size="53" font-weight="900" letter-spacing="-2" textLength="130" lengthAdjust="spacingAndGlyphs" stroke="none" fill="#14213d">PLAN</text>
+    <path d="M35 60h130" stroke="#f19708"/>
+    <path d="M42 90Q66 61 90 82T146 75l-12 1m12-1-3 10" stroke-width="2.8"/>
+  </g>
+  <g fill="none" stroke="#14213d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" id="ink-sketch">
+    <text x="100" y="49" text-anchor="middle" font-size="53" font-weight="900" letter-spacing="-2" textLength="172" lengthAdjust="spacingAndGlyphs" stroke="none" fill="#14213d">SKETCH</text>
+    <path d="M14 60h172" stroke="#f19708"/>
+    <path d="M50 94Q69 72 94 80T151 72M46 90h8v8h-8zM90 76h8v8h-8zM147 68h8v8h-8z" stroke-width="2.7"/>
+  </g>
+  <g fill="none" stroke="#14213d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" id="ink-ask">
+    <text x="100" y="49" text-anchor="middle" font-size="53" font-weight="900" letter-spacing="-2" textLength="99" lengthAdjust="spacingAndGlyphs" stroke="none" fill="#14213d">ASK</text>
+    <path d="M51 60h99" stroke="#f19708"/>
+    <path d="M55 77h85v16H90L78 102l2-9H55Z" stroke-width="2.6"/>
+    <path d="M83 85h1m11 0h1m11 0h1"/>
+  </g>
+  <g fill="none" stroke="#14213d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" id="ink-build">
+    <text x="100" y="49" text-anchor="middle" font-size="53" font-weight="900" letter-spacing="-2" textLength="145" lengthAdjust="spacingAndGlyphs" stroke="none" fill="#14213d">BUILD</text>
+    <path d="M28 60h145" stroke="#f19708"/>
+    <path d="M79 79L64 88L79 96M117 76L132 84L117 94M105 72L91 99" stroke-width="3"/>
+  </g>
+</g>
+<g id="page-plan" transform="translate(100 54) scale(.53 .47)" fill="#14213d"><use href="#memo-plan"/></g>
+<g id="page-sketch" transform="translate(100 54) scale(.5 .46)">
+  <rect x="-177" y="-104" width="354" height="208" fill="#fff5df" stroke="#14213d" stroke-width="5"/>
+  <use href="#draft-lines"/>
+  <ellipse rx="169" ry="88" fill="none" stroke="#fca311" stroke-width="5" transform="rotate(-7)"/>
+</g>
+<g id="page-ask" transform="translate(100 54) scale(.52 .47)" fill="#14213d"><use href="#memo-ask"/></g>
+<g id="page-build" transform="translate(100 54) scale(.53 .47)" fill="#14213d"><use href="#memo-build"/></g>

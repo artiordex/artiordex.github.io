@@ -1,0 +1,140 @@
+/*
+파일명: _contact.scss
+경로: src/scss/layout/_contact.scss
+목적: 연락처와 하단 탐색 링크를 배치함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+*/
+
+@use "../abstracts/viewport" as v;
+
+.contact-main, .credits { display: flex; align-items: center; }
+.contact-main {
+  justify-content: space-between;
+  padding-block: clamp(64px, 7vw, 106px);
+  h2 {
+    font: 400 clamp(58px, 6.6vw, 96px)/1.14 var(--poster);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+    span { color: var(--gold); }
+  }
+  p { margin-top: 12px; color: var(--gray); font-size: 19px; }
+}
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  padding-bottom: 7px;
+  font-weight: 650;
+  font-size: clamp(26px, 2.8vw, 42px);
+  letter-spacing: -.035em;
+  border-bottom: 2px solid var(--gold);
+  svg { color: var(--gold); transition: transform .2s; }
+  &:hover svg { transform: translate(3px, -3px); }
+}
+.credits {
+  min-height: 94px;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid #ffffff38;
+  font-size: 15px;
+  span { color: var(--gray); }
+}
+
+.quick-menu {
+  --quick-size: 48px;
+  --quick-gap: 7px;
+  #quick-links { display: flex; gap: var(--quick-gap); }
+  a, button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--quick-size);
+    height: var(--quick-size);
+    background: #fca311;
+    color: #14213d;
+    border-radius: 50%;
+    border: 1px solid #14213d26;
+    box-shadow: 0 3px 10px #14213d1c;
+    transition: background .18s, color .18s;
+    &:is(:hover, :focus-visible) { background: #14213d; color: #fca311; border-color: #fca311; }
+    &:focus-visible { outline: 3px solid #fca311; outline-offset: 3px; }
+  }
+  .icon { width: 21px; height: 21px; stroke-width: 2.1; }
+  .quick-toggle { display: none; }
+  &.floating {
+    position: fixed;
+    z-index: 12;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    #quick-links { flex-direction: column; }
+  }
+  @media (hover: hover) {
+    :is(a, [data-card]):is(:hover, :focus-visible)::after {
+      content: attr(aria-label);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      right: 0;
+      border-radius: 8px;
+      background: #14213d;
+      color: white;
+      padding: 5px 11px;
+      font-size: 13px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    &.floating :is(a, [data-card]):is(:hover, :focus-visible)::after {
+      bottom: auto;
+      right: calc(100% + 8px);
+    }
+  }
+  @media (max-width: 1000px) {
+    &.floating {
+      .quick-toggle { display: grid; }
+      .quick-toggle[aria-expanded="true"] .icon { transform: rotate(45deg); }
+      .quick-toggle[aria-expanded="false"] + #quick-links { display: none; }
+      #quick-links { position: absolute; bottom: calc(100% + var(--quick-gap)); right: 0; }
+    }
+  }
+}
+
+[data-motion="on"] .credits .to-top {
+  &.arrive { animation: top-ring .92s ease-out; }
+  &:is(.arrive, :hover, :focus-visible) .icon { animation: top-bounce .84s ease-in-out; }
+}
+@keyframes top-ring {
+  from { box-shadow: 0 0 0 0 #fca31188; }
+  to { box-shadow: 0 0 0 11px #fca31100; }
+}
+@keyframes top-bounce {
+  12% { transform: translateY(2px) scale(1.08, .84); }
+  32% { transform: translateY(-7px) scale(.96, 1.07); }
+  53% { transform: translateY(1px) scale(1.05, .91); }
+  71% { transform: translateY(-3px); }
+  87% { transform: translateY(.6px); }
+}
+
+@include v.below(phone) {
+  .contact-main { align-items: flex-start; flex-direction: column; gap: 30px; padding-block: 52px; }
+  .contact-main p { font-size: 17px; }
+  .credits { font-size: 13px; min-height: 80px; }
+  .credits { gap: 6px; }
+}
+
+.contact-address { min-width: 0; }
+.email span { overflow-wrap: anywhere; }
+.email-actions {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font-size: 14px;
+  button { min-height: 44px; color: var(--gold); font-weight: 660; }
+  button:hover { text-decoration: underline; }
+}
+.copy-status { font-size: 13px; color: white; }
+@include v.below(compact) {
+  .email { font-size: 7vw; }
+}

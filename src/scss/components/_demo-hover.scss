@@ -1,0 +1,74 @@
+/*
+=============================================================================
+파일명: _demo-hover.scss
+경로: src/scss/components/_demo-hover.scss
+목적: 프로젝트 표지 핵심 도형의 짧은 호버 반응을 제공함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-28
+=============================================================================
+*/
+@mixin effects {
+  .demo-part {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-timing-function: cubic-bezier(.2,.78,.24,1);
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    animation-delay: 0s;
+  }
+  @each $slug, $duration in (
+    "ai-audit": 1080ms,
+    "haevoyage": 920ms,
+    "algo-play": 840ms,
+    "tech-handbook": 1040ms,
+    "problem-solving": 900ms,
+    "web-demos": 1180ms,
+  ) {
+    .demo-hover-#{$slug} {
+      animation-name: hover-#{$slug};
+      animation-duration: $duration * 1.3;
+    }
+  }
+}
+
+@keyframes hover-ai-audit {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  13% { transform: translateY(-7px) rotate(-2deg) scale(1.02); }
+  39% { transform: translateY(2px) rotate(2deg) scale(.99); }
+  68% { transform: translateY(-2px) rotate(-1deg) scale(1.01); }
+}
+@keyframes hover-haevoyage {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  13% { transform: translateY(-12px) rotate(-7deg) scale(1.04); }
+  35% { transform: translateY(1px) rotate(5deg) scale(.98); }
+  58% { transform: translateY(-5px) rotate(-3deg) scale(1.02); }
+  78% { transform: translateY(0) rotate(1deg) scale(1); }
+}
+@keyframes hover-algo-play {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  12% { transform: rotate(-8deg) translateY(-4px); }
+  31% { transform: rotate(7deg) translateY(-2px); }
+  52% { transform: rotate(-4deg) translateY(1px); }
+  72% { transform: rotate(2deg) translateY(0); }
+}
+@keyframes hover-tech-handbook {
+  0%, 100% { transform: rotate(0) scaleX(1); }
+  13% { transform: rotate(4deg) scaleX(.96); }
+  39% { transform: rotate(-3deg) scaleX(.92); }
+  66% { transform: rotate(1deg) scaleX(.98); }
+}
+@keyframes hover-problem-solving {
+  0%, 100% { transform: translate(0,0) rotate(0); }
+  12% { transform: translate(-5px,-5px) rotate(-9deg); }
+  38% { transform: translate(7px,3px) rotate(6deg); }
+  62% { transform: translate(-2px,-2px) rotate(-3deg); }
+  82% { transform: translate(1px,0) rotate(1deg); }
+}
+@keyframes hover-web-demos {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  12% { transform: translateY(-10px) rotate(-5deg) scale(1.04); }
+  39% { transform: translateY(2px) rotate(6deg) scale(.98); }
+  67% { transform: translateY(-3px) rotate(-2deg) scale(1.02); }
+  86% { transform: translateY(0) rotate(1deg) scale(1); }
+}

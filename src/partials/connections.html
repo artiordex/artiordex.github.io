@@ -1,0 +1,52 @@
+<!--
+파일명: connections.html
+경로: src/partials/connections.html
+목적: 맥북의 왼쪽 충전 단자와 키보드 뒤쪽의 낮은 USB-C 카드 리더를 배치함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+-->
+<g stroke-linecap="round" stroke-linejoin="round">
+  <!-- 충전선은 상판의 배선 구멍으로 내려가고 두 번째 포트는 허브 쪽으로 내려감 -->
+  <g id="power-socket" stroke="#0f213c" stroke-width="3">
+    <ellipse cx="27" cy="762" rx="23" ry="11" fill="#fff3dc"/>
+    <ellipse cx="27" cy="763" rx="16" ry="6" fill="#101f39"/>
+  </g>
+  <g fill="none">
+    <g stroke="#0e1c36" stroke-width="12">
+      <path id="charge-lead" d="M70 551C-8 552 18 626 27 700Q30 726 27 763"/>
+    </g>
+    <use href="#charge-lead" stroke="#fff4de" stroke-width="6"/>
+  </g>
+  <!-- 삽입 부위는 노트북 옆면의 경사를 따라 베젤 안쪽까지 걸침 -->
+  <g stroke="#101f39" stroke-width="3">
+    <path d="M60 543L70 542L80 563L69 565Z" fill="#101f39"/>
+    <path d="M41 543L65 543L74 562H42Q34 562 34 552Q34 544 41 543Z" fill="#fffaf0"/>
+    <path d="M50 549H60" stroke="#fca311" stroke-width="5"/>
+    <path d="M38 549V557" stroke-width="2"/>
+  </g>
+  <g stroke="#101f39" stroke-width="3">
+    <path d="M76 580L85 578L97 600L87 603Z" fill="#101f39"/>
+    <path d="M57 582L82 580L92 600L64 602Q55 602 55 591Z" fill="#14213d"/>
+    <path d="M73 584L79 598" stroke="#fca311" stroke-width="5"/>
+    <path d="M59 587L66 586" stroke="#fff9e9" stroke-width="2"/>
+    <path d="M60 596L56 592M57 600L53 596M53 604L49 600" stroke-width="3.8"/>
+  </g>
+  <!-- 받침대와 키보드 사이의 좁은 면에 놓인 허브도 키보드의 기울기를 따름 -->
+  <g id="usb-hub" transform="translate(187 685) rotate(-3.6)" stroke="#101f39" stroke-width="3">
+    <path d="M1 36L6 42H161L176 34Z" fill="#111e35" stroke="none" opacity=".19"/>
+    <path d="M-13 15H7V27H-13Q-18 27 -18 21Q-18 15 -13 15Z" fill="#13233e"/>
+    <path d="M-11 18V24" stroke="#fca311"/>
+    <path d="M4 10Q7 0 15 0H149Q157 0 160 7L169 20H-1Z" fill="#fff4dc"/>
+    <path d="M10 9H154" stroke="#bd9c73" stroke-width="1.2" stroke-dasharray="1 3"/>
+    <rect x="-1" y="14" width="170" height="22" rx="5" fill="#101f39"/>
+    <rect x="1" y="16" width="166" height="18" rx="4" fill="none" stroke="#f7edd7" stroke-width="1"/>
+    <circle cx="13" cy="25" r="3.8" fill="#fca311" stroke="none"/>
+    <path d="M27 25H78" stroke="#fff4df" stroke-width="3.5"/>
+    <g fill="#101b2e" stroke="#fff4df" stroke-width="2">
+      <rect x="91" y="22" width="21" height="6.5" rx="3.25"/>
+      <rect x="125" y="20" width="29" height="10" rx="1.2"/>
+    </g>
+    <path d="M129 24H150" stroke="#fca311" stroke-width="3"/>
+  </g>
+</g>

@@ -1,0 +1,80 @@
+/*
+파일명: _reader.scss
+경로: src/scss/components/_reader.scss
+목적: 홈에 포함되는 목록과 대표 프로젝트의 읽기 화면을 구성함
+작성자: AI전략팀
+작성일: 2026-12-26
+수정일: 2026-12-27
+*/
+.archive-panel {
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    padding: 19px;
+    font-size: 17px;
+    font-weight: 710;
+    border-block: 1px solid var(--rule);
+    &::-webkit-details-marker { display: none; }
+    &::after { content: "+"; font-size: 24px; line-height: 1; transition: rotate .3s; }
+    &:hover { background: var(--tint); }
+  }
+  &[open] > summary::after { rotate: 45deg; }
+  > p { margin-top: 32px; color: var(--subtle); }
+  .index-controls { padding-top: 20px; }
+}
+html.reader-open { overflow: hidden; }
+.case-reader {
+  box-sizing: border-box;
+  width: min(calc(100vw - 24px), 810px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  color: var(--ink);
+  background: var(--paper);
+  border: none;
+  border-radius: 20px;
+  padding: 0;
+  --space: clamp(20px, 4vw, 54px);
+  &::backdrop { background: #000a; backdrop-filter: blur(8px); }
+  [data-motion="on"] &[open] { animation: rise .38s var(--ease-out); }
+  .reader-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 14px var(--space);
+    h2 { min-width: 0; flex: 1; font-size: clamp(22px, 3vw, 34px); letter-spacing: -.04em; }
+  }
+  .reader-close { display: flex; align-items: center; gap: 8px; min-height: 44px; flex: none; color: var(--gold); outline-color: var(--gold); }
+  .reader-permalink { display: flex; align-items: center; min-height: 44px; flex: none; color: var(--gold); text-underline-offset: 4px; }
+  .reader-head :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .reader-body { padding: var(--space); }
+  section + section, .resources { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 28px; }
+  section h2 { font-size: clamp(21px, 2.1vw, 27px); letter-spacing: -.04em; line-height: 1.35; }
+  section > p { margin-top: 12px; font-size: 17px; color: var(--subtle); line-height: 1.8; }
+  .resources { display: flex; flex-wrap: wrap; gap: 15px; }
+  .tools { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .case-reader {
+    width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom)));
+    border-radius: 16px;
+    --space: 20px;
+    .reader-head { gap: 10px; padding-inline: 16px; }
+    .reader-head h2 { font-size: 21px; }
+    .reader-permalink { font-size: 13px; }
+    .reader-close { gap: 5px; padding-inline: 8px; }
+  }
+}

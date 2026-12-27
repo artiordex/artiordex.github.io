@@ -1,74 +1,45 @@
-<!DOCTYPE html>
+<!--
+파일명: 404.html
+경로: 404.html
+목적: 주소가 바뀌어도 로그인이나 스크립트 없이 공개 목록으로 돌아가게 함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+-->
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <title>페이지를 찾을 수 없습니다</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      background: #f8f9fc;
-      color: #333;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 0.5rem;
-      font-weight: 700;
-    }
-
-    p {
-      font-size: 1.1rem;
-      margin-bottom: 2rem;
-    }
-
-    a {
-      display: inline-block;
-      padding: 10px 22px;
-      background: #4a6cf7;
-      color: white;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 1rem;
-      transition: 0.2s ease;
-    }
-    a:hover {
-      background: #3c56c7;
-    }
-
-    /* GitHub Pages SPA Routing Fix */
-    #redirect-info {
-      margin-top: 20px;
-      font-size: 0.85rem;
-      color: #777;
-    }
-  </style>
-
-  <script>
-    // 현재 경로를 세션 스토리지에 저장
-    sessionStorage.redirect = location.pathname;
-
-    // index.html로 이동
-    window.location.replace("/");
-  </script>
-</head>
-
-<body>
-  <h1>404</h1>
-  <p>요청하신 페이지를 찾을 수 없습니다.</p>
-  <a href="/">홈으로 돌아가기</a>
-
-  <div id="redirect-info">
-    필요한 경우 자동으로 홈으로 이동합니다.
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon/sparrow.png" type="image/png" sizes="64x64">
+    <meta name="theme-color" content="#14213d">
+    <title>페이지를 찾을 수 없습니다 · 민시우</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; display: grid; align-content: center; min-height: 100svh; padding: 8vw; color: #14213d; background: #fbf8f1; font-family: Pretendard, system-ui, sans-serif; word-break: keep-all; }
+      main { width: min(100%, 55rem); margin: auto; }
+      strong { font-size: clamp(6rem, 24vw, 14rem); letter-spacing: -.08em; line-height: 1; }
+      strong span { color: #fca311; }
+      h1 { font-size: clamp(1.5rem, 4vw, 2.6rem); letter-spacing: -.05em; }
+      p { line-height: 1.75; }
+      nav { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; align-items: center; }
+      a { display: inline-block; font-weight: 700; padding: .8rem 0; color: inherit; text-underline-offset: .3rem; }
+      a:first-child { text-decoration: none; padding-inline: 1.4rem; border-radius: 3rem; background: #fca311; color: #14213d; }
+      a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+      @media (prefers-color-scheme: dark) { body { color: #fbf8f1; background: #101f39; } a:focus-visible { outline-color: white; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <strong aria-hidden="true">404<span>.</span></strong>
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p>주소가 바뀌었거나 공개되지 않은 페이지입니다. 찾으시는 작업이 있다면 프로젝트 목록에서 검색해 보세요.</p>
+      <nav aria-label="다른 페이지로 이동">
+        <a href="/projects/">프로젝트 찾기</a>
+        <a href="/">민시우 포트폴리오 홈</a>
+        <a href="/inside/#method">기록 읽기</a>
+      </nav>
+    </main>
+  </body>
 </html>

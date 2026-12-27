@@ -1,0 +1,86 @@
+/*
+파일명: _demo.scss
+경로: src/scss/components/_demo.scss
+목적: 프로젝트 체험 입력 요소와 결과 그래프를 표시함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+*/
+
+@use "../abstracts/viewport" as v;
+
+.demo {
+  padding: clamp(18px, 3.5vw, 28px);
+  border-radius: 14px;
+  background-color: var(--tint);
+  margin-block: 24px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  label, p { display: flex; justify-content: space-between; font-weight: 650; color: var(--ink); }
+  input { accent-color: var(--navy); }
+  [data-theme="dark"] & input { accent-color: var(--gold); }
+  input[type="range"], select { display: block; width: 100%; min-height: 44px; margin-block: 8px; }
+  input[type="range"] { height: 44px; margin-inline: 0; }
+  select { box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid var(--rule); background-color: var(--paper); }
+  :is(input, select):focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+  [data-theme="dark"] & :is(input, select):focus-visible { outline-color: var(--gold); }
+  output { display: block; padding-top: 14px; border-top: 1px solid var(--rule); margin-top: 16px; font-weight: 620; overflow-wrap: anywhere; }
+  .check { min-height: 44px; align-items: center; justify-content: flex-start; gap: 8px; cursor: pointer; }
+  #merge { width: 18px; height: 18px; margin: 0; }
+}
+.citations {
+  display: flex;
+  gap: 6px;
+  margin-block: 16px;
+  span { display: grid; place-items: center; width: min(12%, 40px); aspect-ratio: 1; background: var(--paper); border-radius: 6px; font-weight: 680; }
+  span:nth-child(2), .repeat { background: var(--gold); color: var(--navy); }
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: auto 1fr 96px;
+  gap: 10px;
+  align-items: center;
+  span { text-align: right; font-size: 14px; }
+  meter { appearance: none; background: var(--rule); border-radius: 12px; height: 10px; width: 100%; }
+  meter::-webkit-meter-bar { border: none; background: transparent; }
+  meter::-webkit-meter-optimum-value { background: var(--gold); border-radius: 12px; }
+  meter::-moz-meter-bar { background: var(--gold); border-radius: 12px; }
+}
+.comparison {
+  display: flex;
+  align-items: center;
+  gap: 10%;
+  svg { width: 38%; }
+  output { margin: 0; padding: 0; border: 0; white-space: pre-line; }
+}
+.demo p + label { margin-top: 14px; }
+.bar-row meter::-webkit-meter-optimum-value { transition: width .28s ease-out; }
+#needle { transition: transform .17s ease-out; }
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  span {
+    padding: 10px 0;
+    text-align: center;
+    border-radius: 6px;
+    background: var(--paper);
+    transition: background-color .15s ease;
+  }
+  .chosen { color: var(--navy); background: var(--gold); font-weight: 750; }
+  .reserved { background-image: repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, currentColor 18%, transparent) 4px 5px, transparent 5px 7px); }
+}
+.example-list {
+  list-style: none;
+  padding: 0;
+  li { margin-block: 6px; border-radius: 6px; background: var(--paper); }
+  li[data-record], a { display: block; padding: 10px 14px; }
+  a { text-decoration: underline 2px var(--gold); text-underline-offset: 4px; }
+  a:hover { text-decoration-color: currentColor; }
+}
+
+@include v.below(phone) {
+  .comparison { gap: 7%; }
+  .comparison output { font-size: 14px; }
+  .demo { margin-block: 16px; }
+}

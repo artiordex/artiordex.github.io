@@ -1,0 +1,46 @@
+<!--
+파일명: archive.html
+경로: src/partials/archive.html
+목적: 홈과 직접 접속용 목록에서 공개 프로젝트와 탐색 도구를 공유함
+작성자: AI전략팀
+작성일: 2026-12-26
+수정일: 2026-12-27
+-->
+<div id="archive">
+  <div class="index-controls" hidden>
+    <div class="role-picks filters" role="group" aria-label="프로젝트 분야">
+      <button type="button" data-role="전체" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" data-role="디자인" data-filter="design" aria-pressed="false">디자인</button>
+      <button type="button" data-role="컨설팅" data-filter="consulting" aria-pressed="false">컨설팅</button>
+      <button type="button" data-role="개발" data-filter="development" aria-pressed="false">개발</button>
+    </div>
+    <div class="find-tools">
+      <select aria-label="주제별 검색">
+        <option value="">주제 전체</option>
+        <option value="AI·검색">AI·검색</option>
+        <option value="데이터·자동화">데이터·자동화</option>
+        <option value="실험·학습">실험·학습</option>
+        <option value="시각화·웹">시각화·웹</option>
+        <option value="디지털 서비스">디지털 서비스</option>
+      </select>
+      <label>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+          <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
+        </svg>
+        <input type="search" maxlength="120" autocomplete="off" aria-label="프로젝트 검색" placeholder="프로젝트, 기술, 기관 검색" />
+      </label>
+    </div>
+  </div>
+  <div class="total">
+    <p id="result-count" role="status"><span>전체</span> 프로젝트 <strong><!-- gallery-count --></strong>개</p>
+    <button type="button" id="reset" hidden>조건 초기화</button>
+    <button type="button" class="gallery-motion" aria-pressed="false" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/><path d="M4 2l10 6-10 6z"/></svg>
+      <span>모션 멈춤</span>
+    </button>
+  </div>
+  <a href="#gallery-end" class="skip gallery-skip">프로젝트 카드 건너뛰기</a>
+  <div class="works list"><!-- gallery-cards --></div>
+  <p id="empty" hidden>조건에 맞는 작업이 없습니다. 다른 검색어를 입력하거나 조건을 초기화해 주세요.</p>
+  <div id="gallery-end" tabindex="-1"></div>
+</div>

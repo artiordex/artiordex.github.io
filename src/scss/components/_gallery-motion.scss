@@ -1,0 +1,74 @@
+/*
+파일명: _gallery-motion.scss
+경로: src/scss/components/_gallery-motion.scss
+목적: 카드가 처음 나타날 때 순차적으로 올리고 보이는 표지 안의 도형만 재생함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+*/
+@use "./featured-hover";
+@use "./demo-hover";
+@use "./tool-hover";
+
+.motion-active {
+  .project {
+    --lag: 0ms;
+    --cycle: 4.6s;
+    &:nth-child(2n) { --cycle: 5.2s; }
+    &:nth-child(3n) { --cycle: 3.9s; }
+    @for $i from 1 through 4 {
+      &:nth-child(5n + #{$i + 1}) { --lag: #{$i * 46ms}; }
+    }
+  }
+  .project.seen { animation: gallery-enter .74s cubic-bezier(.17,.86,.23,1) var(--lag) backwards; }
+  .project[open] p { animation: gallery-enter .32s ease-out; }
+}
+.playing .in-view > .project-link .art {
+  .lens { animation: lens-sweep var(--cycle) ease-in-out infinite; }
+  .curve, .trade-path, .art-draw {
+    stroke-dasharray: 1;
+    animation: trace-line var(--cycle) cubic-bezier(.5,0,.28,1) infinite;
+  }
+  .signal { stroke-dasharray: 23 39; animation: transmit 2s linear infinite; }
+  .minute-hand { animation: spin 6s cubic-bezier(.64,.02,.29,1) infinite; }
+  .vectors { transform-origin: 320px 179px; animation: vector-swing var(--cycle) ease-in-out infinite; }
+  .archive-leaves { transform-origin: 320px 175px; animation: browse var(--cycle) ease-in-out infinite; }
+  .care-heart { animation: heartbeat 2.8s ease infinite; }
+  .art-lift { animation: lift-shape var(--cycle) ease-in-out infinite; }
+  .art-scan { animation: scan-shape var(--cycle) ease-in-out infinite; }
+  .art-pulse, .art-orbit { transform-box: fill-box; transform-origin: center; }
+  .art-pulse { animation: pulse-shape var(--cycle) ease-in-out infinite; }
+  .art-dial { transform-origin: 320px 179px; animation: spin 9s linear infinite; }
+  .art-orbit { animation: spin 15s linear infinite; }
+  :is(g,path,circle,rect,ellipse) { animation-delay: calc(-6 * var(--lag)); }
+}
+.playing .in-view > .project-link:is(:hover, :focus-visible) .art {
+  transform: translate(var(--pan-x, 0%), var(--pan-y, 0%)) scale(1.105);
+  transition: transform .32s cubic-bezier(.2,.72,.28,1);
+}
+:is(.playing, .reactive) .in-view > .project-link:is(:hover, :focus-visible) .art {
+  .curve, .trade-path { stroke-dasharray: 1; }
+  @include featured-hover.effects;
+  @include demo-hover.effects;
+  @include tool-hover.effects;
+}
+// 동작 줄이기에서는 확대·포인터 추적·무한 반복 없이 도형에만 한 번 반응함
+#archive.reactive .project-link .art * {
+  animation-iteration-count: 1;
+  animation-duration: .85s;
+}
+@keyframes gallery-enter { from { opacity: .12; transform: translateY(36px) scale(.94); } }
+@keyframes trace-line {
+  0%, 53%, 100% { stroke-dashoffset: 0; }
+  73% { stroke-dashoffset: -1; }
+  73.01% { stroke-dashoffset: 1; }
+}
+@keyframes lens-sweep { 35% { translate: -76px 25px; } 68% { translate: -24px -18px; } }
+@keyframes transmit { to { stroke-dashoffset: -124; } }
+@keyframes spin { to { rotate: 1turn; } }
+@keyframes vector-swing { 45% { rotate: 24deg; } 75% { rotate: -4deg; } }
+@keyframes browse { 40% { translate: 0 -17px; rotate: -3deg; } 74% { rotate: 2deg; } }
+@keyframes heartbeat { 20%, 47% { scale: 1.1; } 34% { scale: .98; } }
+@keyframes lift-shape { 45% { translate: 0 -17px; } }
+@keyframes scan-shape { 32% { translate: 25px; } 75% { translate: -24px; } }
+@keyframes pulse-shape { 40% { scale: 1.12; } }

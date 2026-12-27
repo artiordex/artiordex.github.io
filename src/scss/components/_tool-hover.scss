@@ -1,0 +1,111 @@
+/*
+파일명: _tool-hover.scss
+경로: src/scss/components/_tool-hover.scss
+목적: 표지의 부품이 프로젝트별 동작을 반복하고 제자리로 돌아오게 함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-28
+*/
+
+// 기본 재생 속도와 무관하게 조작 시점부터 시작함
+@mixin effects {
+  .tool-part {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-iteration-count: infinite;
+    animation-duration: 1.24s;
+    animation-delay: var(--step, 0ms);
+    animation-timing-function: ease-in-out;
+  }
+  .tool-plane { animation-name: hover-bid-craft; }
+  .tool-network { animation-name: hover-data-nexus; }
+  .tool-input { animation-name: hover-data-prep; }
+  .tool-pen { animation-name: hover-doc-craft; }
+  .tool-needle { animation-name: hover-dq-diag; transform-origin: 16px 104px; }
+  .tool-wave { animation-name: hover-edge-aiot; }
+  .tool-strategy { animation-name: hover-market-gambit; }
+  .tool-rotor { animation-name: hover-motion-craft; }
+  .tool-ticket { animation-name: hover-task-flow; }
+  .tool-cursor { animation-name: hover-web-pick; transform-origin: left top; }
+  .tool-guide { animation-name: hover-web-spec; }
+  .tool-candle { animation-name: hover-quant-trade; transform-origin: bottom; }
+  .tool-layer { animation-name: hover-model-forge; }
+  .tool-handle { animation-name: hover-toolkit; }
+  .tool-route { animation-name: hover-cast; }
+}
+
+@keyframes hover-bid-craft {
+  27% { translate: -113px 63px; rotate: 9deg; }
+  68% { translate: 24px -14px; rotate: -3deg; }
+}
+@keyframes hover-data-nexus {
+  32% { scale: .61; rotate: 9deg; }
+  67% { scale: 1.035; rotate: -3deg; }
+}
+@keyframes hover-data-prep {
+  25% { opacity: 1; }
+  40% { scale: .3 .9; translate: 0 100px; }
+  41%, 48% { opacity: 0; }
+  49% { scale: .85 .4; translate: 0 -5px; opacity: 0; }
+  75% { scale: 1.06; opacity: 1; }
+}
+@keyframes hover-doc-craft {
+  21% { translate: -93px 25px; rotate: -7deg; }
+  37% { translate: -65px -12px; rotate: 3deg; }
+  54% { translate: -58px 29px; rotate: -10deg; }
+  74% { translate: -28px 5px; }
+}
+@keyframes hover-dq-diag {
+  32% { rotate: -118deg; }
+  66% { rotate: 28deg; }
+  83% { rotate: -8deg; }
+}
+@keyframes hover-edge-aiot {
+  28% { scale: .4; translate: 0 38px; opacity: .22; }
+  63% { scale: 1.06; translate: 0 -9px; }
+}
+@keyframes hover-market-gambit {
+  12% { translate: -31px 57px; }
+  34% { translate: 3px -6px; }
+  46% { translate: -2px 4px; }
+  57% { translate: 0 0; }
+}
+@keyframes hover-motion-craft {
+  29% { scale: .58; rotate: -24deg; }
+  78% { scale: 1.09; rotate: 374deg; }
+  to { rotate: 1turn; }
+}
+@keyframes hover-task-flow {
+  17% { scale: .55; }
+  42% { translate: 338px 0; scale: .55; }
+  62% { translate: 376px 71px; rotate: 12deg; scale: .42; opacity: 1; }
+  79% { translate: 292px 140px; scale: .33; opacity: 0; }
+  80% { translate: 0 0; scale: .33; opacity: 0; }
+}
+@keyframes hover-web-pick {
+  26%, 58% { translate: -81px -5px; }
+  39% { scale: .62; rotate: 13deg; }
+  65% { scale: 1.03; }
+}
+@keyframes hover-web-spec {
+  23% { translate: -193px; }
+  66% { translate: 141px; }
+  84% { translate: -25px; }
+}
+@keyframes hover-quant-trade {
+  25% { scale: 1 .17; }
+  59% { scale: 1 1.13; }
+  76% { scale: 1 .87; }
+}
+@keyframes hover-model-forge {
+  38%, 55% { translate: var(--spread); scale: .94; }
+  83% { translate: calc(var(--spread) * -.12); }
+}
+@keyframes hover-toolkit {
+  26%, 72% { rotate: var(--swing); }
+  53% { rotate: -0.01turn; }
+}
+@keyframes hover-cast {
+  31% { translate: -173px var(--lane); scale: .7; }
+  71% { translate: 39px; scale: 1.21; }
+}

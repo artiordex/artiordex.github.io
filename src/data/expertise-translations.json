@@ -1,0 +1,396 @@
+{
+  "design": {
+    "title": [
+      "배움과 기술적 탐구",
+      "Learning through practice",
+      "実践から学ぶ",
+      "在实践中学习",
+      "Lernen durch Ausprobieren",
+      "Aprender con la práctica"
+    ],
+    "description": [
+      "저는 새로운 기술을 배우면 제가 매일 하는 일에 먼저 써 봅니다.",
+      "When I learn a new technology, I try it in my daily work first.",
+      "新しい技術を学んだら、まず日々の仕事で試します。",
+      "每学一项新技术，我都会先把它用在自己的日常工作中。",
+      "Neue Technologien probiere ich zuerst in meinem Arbeitsalltag aus.",
+      "Cuando aprendo a usar una tecnología, la pruebo primero en mi trabajo diario."
+    ],
+    "cues": [
+      [
+        "안녕하세요. 아티올덱스를 운영하는 민시우입니다.",
+        "저는 새로운 기술을 배우면| 제가 매일 하는 일에 먼저 써 봅니다.",
+        "AI로 일을 자동화할 때도 어디까지 믿고 맡길 수 있는지,",
+        "어느 단계에서 사람이 확인해야 하는지 직접 살펴봅니다.",
+        "그 경계를 아는 것까지가 배움이라고 생각합니다."
+      ],
+      [
+        "Hello, I’m Shiwoo Min. I run Artiordex.",
+        "When I learn a new technology,| I try it in my daily work first.",
+        "When I automate work with AI,| I test what I can trust it to do",
+        "and where someone needs to step in and check.",
+        "For me, learning a technology| means knowing its limits."
+      ],
+      [
+        "こんにちは。アーティオルデックスを運営するミン・シウです。",
+        "新しい技術を学んだら、まず日々の仕事で試します。",
+        "AIで仕事を自動化するときも、どこまで任せられるのか、",
+        "どの段階で人の確認が必要なのか、自分で確かめます。",
+        "その境目を知ることも、学びの一部だと思います。"
+      ],
+      [
+        "大家好，我是 Artiordex 的负责人 Shiwoo Min。",
+        "每学一项新技术，我都会先把它用在自己的日常工作中。",
+        "用 AI 自动处理工作时，我会亲自测试哪些环节可以放心交给它，",
+        "又有哪些环节需要人来把关。",
+        "在我看来，了解技术的边界也是学习的一部分。"
+      ],
+      [
+        "Hallo, ich bin Shiwoo Min und leite Artiordex.",
+        "Neue Technologien probiere ich zuerst| in meinem Arbeitsalltag aus.",
+        "Wenn ich Abläufe mit KI automatisiere,| prüfe ich selbst, was ich ihr anvertrauen kann",
+        "und wo ein Mensch das Ergebnis prüfen sollte.",
+        "Zum Lernen gehört für mich auch,| diese Grenze zu kennen."
+      ],
+      [
+        "Hola, soy Shiwoo Min y dirijo Artiordex.",
+        "Cuando aprendo a usar una tecnología,| la pruebo primero en mi trabajo diario.",
+        "Al automatizar tareas con IA,| compruebo qué puedo confiarle",
+        "y en qué pasos hace falta la revisión de una persona.",
+        "Para mí, aprender también implica| conocer esos límites."
+      ]
+    ],
+    "headline": [
+      "나를| 소개합니다",
+      "Who| I Am",
+      "私に|ついて",
+      "关于|我",
+      "Wer| ich bin",
+      "Quién| soy"
+    ],
+    "terms": [
+      [
+        "기술 탐구",
+        "자동화",
+        "배움"
+      ],
+      [
+        "Exploration",
+        "Automation",
+        "Learning"
+      ],
+      [
+        "技術探究",
+        "自動化",
+        "学び"
+      ],
+      [
+        "技术探索",
+        "自动化",
+        "学习"
+      ],
+      [
+        "Entdecken",
+        "Automation",
+        "Lernen"
+      ],
+      [
+        "Exploración",
+        "Automatizar",
+        "Aprender"
+      ]
+    ],
+    "closing": [
+      "기술의 한계까지| 살핍니다",
+      "I test| the limits",
+      "技術の限界も|見極めます",
+      "也要看清|技术的边界",
+      "Ich prüfe| die Grenzen",
+      "Exploro| los límites"
+    ]
+  },
+  "strategy": {
+    "title": [
+      "문제 정의와 검증",
+      "Defining and testing ideas",
+      "課題の設定と検証",
+      "明确问题与验证",
+      "Ideen auf dem Prüfstand",
+      "Definir y validar ideas"
+    ],
+    "description": [
+      "“이 일이 끝나면 무엇이 달라져야 할까요?”",
+      "What should be different when we’re done?",
+      "「この仕事が終わったとき、何が変わっていてほしいですか？」",
+      "这项工作完成后，我们希望看到什么变化？",
+      "Was soll sich am Ende geändert haben?",
+      "¿Qué debería cambiar cuando terminemos?"
+    ],
+    "cues": [
+      [
+        "저는 일을 시작할 때 한 가지를 먼저 묻습니다.",
+        "“이 일이 끝나면 무엇이 달라져야 할까요?”",
+        "그다음엔 그 변화를 어떻게 확인할지 함께 정합니다.",
+        "의견이 갈리면 간단한 시안을 만들어| 실제로 쓸 사람들에게 보여 줍니다.",
+        "어디서 망설이고 어떤 선택을 하는지 지켜보면,| 무엇부터 바꿔야 할지 보입니다."
+      ],
+      [
+        "I start every project with one question.",
+        "What should be different when we’re done?",
+        "Then we agree on how to tell| whether that change happened.",
+        "If we disagree, I make a quick prototype| and show it to the people who’ll use it.",
+        "Seeing where they hesitate and what they choose| tells me what to change first."
+      ],
+      [
+        "仕事を始めるとき、まず一つ質問します。",
+        "「この仕事が終わったとき、何が変わっていてほしいですか？」",
+        "次に、その変化をどう確かめるか一緒に決めます。",
+        "意見が分かれたら、簡単な試作を実際に使う人に見せます。",
+        "どこで迷い、何を選ぶかを見れば、|どこから直すべきかが分かります。"
+      ],
+      [
+        "开始工作时，我会先问一个问题。",
+        "这项工作完成后，我们希望看到什么变化？",
+        "接着，我们一起商量如何确认变化是否发生。",
+        "如果意见不一致，我会做个简单的原型，交给真正的用户试用。",
+        "看看他们在哪里犹豫、怎么选择，我就知道该先改哪里。"
+      ],
+      [
+        "Ich beginne jedes Projekt mit einer Frage.",
+        "Was soll sich am Ende geändert haben?",
+        "Dann legen wir gemeinsam fest,| woran wir die Veränderung erkennen.",
+        "Bei unterschiedlichen Meinungen zeige ich| den künftigen Nutzern einen ersten Entwurf.",
+        "Wo sie zögern und was sie wählen,| zeigt mir, was ich zuerst ändern sollte."
+      ],
+      [
+        "Al empezar un proyecto hago una pregunta.",
+        "¿Qué debería cambiar cuando terminemos?",
+        "Luego acordamos cómo comprobar| si se ha producido ese cambio.",
+        "Si hay desacuerdo, preparo un prototipo sencillo| y se lo enseño a quienes lo usarán.",
+        "Al ver dónde dudan y qué eligen, sé qué cambiar primero."
+      ]
+    ],
+    "headline": [
+      "생각하는| 방식",
+      "How| I Think",
+      "どう|考えるか",
+      "我的|思考方式",
+      "Wie ich| denke",
+      "Cómo| pienso"
+    ],
+    "terms": [
+      [
+        "전략",
+        "시안",
+        "검증"
+      ],
+      [
+        "Strategy",
+        "Prototype",
+        "Validation"
+      ],
+      [
+        "戦略",
+        "試作",
+        "検証"
+      ],
+      [
+        "策略",
+        "原型",
+        "验证"
+      ],
+      [
+        "Strategie",
+        "Prototyp",
+        "Prüfung"
+      ],
+      [
+        "Estrategia",
+        "Prototipo",
+        "Validación"
+      ]
+    ],
+    "closing": [
+      "선택을 보고| 답을 찾습니다",
+      "Choices show| the way",
+      "選び方から|答えを探す",
+      "从选择中|寻找答案",
+      "Die Wahl zeigt| den Weg",
+      "La elección| marca el rumbo"
+    ]
+  },
+  "technology": {
+    "title": [
+      "기술의 접근성과 사회적 가치",
+      "Making technology accessible",
+      "誰もが使える技術",
+      "让技术惠及更多人",
+      "Technik für alle",
+      "Tecnología accesible"
+    ],
+    "description": [
+      "저는 좋은 도구가 사람에게 시간을 돌려준다고 믿습니다.",
+      "I believe good tools give people their time back.",
+      "良い道具は人に時間を返してくれると信じています。",
+      "我相信，好的工具能把时间归还给人们。",
+      "Ich glaube, gute Werkzeuge geben uns Zeit zurück.",
+      "Creo que las buenas herramientas nos devuelven el tiempo."
+    ],
+    "cues": [
+      [
+        "저는 좋은 도구가 사람에게 시간을 돌려준다고 믿습니다.",
+        "그 혜택을 누구나 누리려면,| 처음 쓰는 사람의 입장에서 살펴야 합니다.",
+        "안내 문구는 이해하기 쉬운지,| 실수해도 스스로 바로잡을 수 있는지 확인합니다.",
+        "누군가의 도움을 기다리던 사람이| 혼자서도 일을 마칠 수 있게 되는 것.",
+        "제가 만들고 싶은 변화입니다."
+      ],
+      [
+        "I believe good tools give people their time back.",
+        "For everyone to benefit,| I need to see things through a first-time user’s eyes.",
+        "Can they follow the instructions| and fix mistakes on their own?",
+        "Someone who used to wait for help| can now finish the task independently.",
+        "That’s the difference I want to make."
+      ],
+      [
+        "良い道具は人に時間を返してくれると信じています。",
+        "誰もがその恩恵を受けられるよう、|初めて使う人の立場で考えます。",
+        "案内は分かりやすいか、|間違えても自分で直せるかを確かめます。",
+        "誰かの助けを待っていた人が、|一人で最後までできるようになる。",
+        "それが私の目指す変化です。"
+      ],
+      [
+        "我相信，好的工具能把时间归还给人们。",
+        "要让每个人都受益，就得从初次使用者的角度出发。",
+        "我会看说明是否易懂，出错后能否自己改正。",
+        "曾经需要等别人来帮忙的人，现在可以独立完成工作。",
+        "这就是我希望带来的改变。"
+      ],
+      [
+        "Ich glaube, gute Werkzeuge geben uns Zeit zurück.",
+        "Damit alle davon profitieren,| versetze ich mich in Menschen, die sie zum ersten Mal nutzen.",
+        "Ist die Anleitung verständlich?| Kann man Fehler selbst korrigieren?",
+        "Wer früher auf Hilfe warten musste,| kann die Aufgabe jetzt allein erledigen.",
+        "Genau das möchte ich erreichen."
+      ],
+      [
+        "Creo que las buenas herramientas| nos devuelven el tiempo.",
+        "Para que todos se beneficien,| me pongo en el lugar de quien empieza.",
+        "Compruebo si las instrucciones son claras| y si se pueden corregir errores sin ayuda.",
+        "Quien antes esperaba ayuda| ahora puede terminar la tarea por su cuenta.",
+        "Ese es el cambio que quiero."
+      ]
+    ],
+    "headline": [
+      "내가 믿는| 가치",
+      "What| I Value",
+      "大切に|すること",
+      "我看重|什么",
+      "Was mir| wichtig ist",
+      "Qué| valoro"
+    ],
+    "terms": [
+      [
+        "접근성",
+        "포용성",
+        "변화"
+      ],
+      [
+        "Access",
+        "Inclusion",
+        "Impact"
+      ],
+      [
+        "使いやすさ",
+        "包摂",
+        "変化"
+      ],
+      [
+        "易用性",
+        "包容",
+        "改变"
+      ],
+      [
+        "Zugang",
+        "Inklusion",
+        "Wirkung"
+      ],
+      [
+        "Acceso",
+        "Inclusión",
+        "Impacto"
+      ]
+    ],
+    "closing": [
+      "누구나| 스스로 해내도록",
+      "Independence| for everyone",
+      "誰もが自分で|できるように",
+      "让每个人|都能独立完成",
+      "Alle kommen| selbst ans Ziel",
+      "Autonomía| para todos"
+    ]
+  },
+  "play": [
+    "영상 재생",
+    "Play video",
+    "動画を再生",
+    "播放视频",
+    "Video abspielen",
+    "Reproducir vídeo"
+  ],
+  "pause": [
+    "영상 일시정지",
+    "Pause video",
+    "動画を一時停止",
+    "暂停视频",
+    "Video anhalten",
+    "Pausar vídeo"
+  ],
+  "unavailable": [
+    "영상을 재생할 수 없어요. 다시 시도해 주세요.",
+    "This video couldn’t play. Try again.",
+    "動画を再生できません。もう一度お試しください。",
+    "无法播放视频，请重试。",
+    "Das Video konnte nicht abgespielt werden. Bitte erneut versuchen.",
+    "No se pudo reproducir el vídeo. Vuelve a intentarlo."
+  ],
+  "collapse": [
+    "세 편 나란히 보기",
+    "Show all three videos",
+    "3本の動画を一覧表示",
+    "查看全部三个视频",
+    "Alle drei Videos anzeigen",
+    "Ver los tres vídeos"
+  ],
+  "chip": [
+    "AI",
+    "AI",
+    "AI",
+    "AI",
+    "KI",
+    "IA"
+  ],
+  "mute": [
+    "음소거",
+    "Mute",
+    "ミュート",
+    "静音",
+    "Stummschalten",
+    "Silenciar"
+  ],
+  "unmute": [
+    "소리 켜기",
+    "Unmute",
+    "音声をオン",
+    "取消静音",
+    "Ton einschalten",
+    "Activar sonido"
+  ],
+  "silent": [
+    "음성을 불러오지 못해 자막으로 재생합니다.",
+    "Audio unavailable. Playing with subtitles.",
+    "音声を読み込めないため、字幕で再生します。",
+    "音频不可用，正在显示字幕。",
+    "Ton nicht verfügbar. Wiedergabe mit Untertiteln.",
+    "Audio no disponible. Se muestran subtítulos."
+  ]
+}

@@ -1,0 +1,94 @@
+<!--
+파일명: index.html
+경로: projects/ars-archive/index.html
+목적: ARTIORDEX의 과제와 설계 판단, 동작 예시를 설명함
+작성자: AI전략팀
+작성일: 2026-12-25
+수정일: 2026-12-26
+-->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14213d" />
+    <title>ARTIORDEX — 글 제목을 몰라도 필요한 기록 찾기 · 민시우</title>
+    <meta name="description" content="ARTIORDEX는 옵시디언의 기록을 선별해 웹에 발행합니다. 같은 글을 여러 주제에서 찾을 수 있도록 질문과 관련 자료를 연결했습니다." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="ARTIORDEX — 글 제목을 몰라도 필요한 기록 찾기 · 민시우" />
+    <meta property="og:description" content="ARTIORDEX는 옵시디언의 기록을 선별해 웹에 발행합니다. 같은 글을 여러 주제에서 찾을 수 있도록 질문과 관련 자료를 연결했습니다." />
+    <meta property="og:url" content="https://artiordex.github.io/projects/ars-archive/" />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/scss/project.scss" />
+  </head>
+  <body>
+    <!-- partial:icons -->
+    <!-- partial:project-header -->
+    <main id="main">
+      <div class="case-banner">
+        <div class="wrap">
+          <div>
+            <p class="case-category">정보 설계 · 인터랙션 개발</p>
+            <h1 lang="en">ARTIORDEX</h1>
+            <p class="case-lead">글 제목을 몰라도 필요한 기록 찾기</p>
+            <a class="pill primary" href="#try">직접 체험하기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <div class="cover"><img data-art src="/images/ars-archive.svg" width="640" height="358" alt="" /></div>
+        </div>
+      </div>
+      <div class="wrap case-layout">
+        <aside>
+          <nav aria-label="프로젝트 목차">
+            <a href="#question">문제</a>
+            <a href="#solution">설계</a>
+            <a href="#try">체험</a>
+            <a href="#review">검증</a>
+          </nav>
+          <p class="tools">Obsidian · Markdown · TypeScript · Python</p>
+          <a class="text-link" href="https://artiordex.github.io/ars-archive/" target="_blank" rel="noopener noreferrer">아카이브 열기 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+          <a id="repository" class="text-link" href="https://github.com/artiordex/ars-archive" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </aside>
+        <article>
+          <section id="question">
+            <h2>어떤 문제였나요?</h2>
+            <p>지난달에 읽은 글의 제목도 날짜도 떠오르지 않습니다. 기억나는 건 그때 고민했던 질문 하나뿐입니다. “보고서에 나온 이 숫자는 어디서 왔을까?”</p>
+          </section>
+          <section id="solution">
+            <h2>질문 하나에서 여러 글로 이어지게 하기</h2>
+            <p>옵시디언에서 자료와 기록을 연결하고, 검토한 글을 골라 웹에 공개합니다. 컨설팅과 기술 메뉴에서는 실무 질문을 고르면 관련 주제와 글로 이어집니다. 여러 질문에 도움이 되는 글은 각각의 경로에서 찾을 수 있습니다.</p>
+          </section>
+          <section id="try">
+            <h2>직접 체험하기</h2>
+            <p>이 포트폴리오의 프로젝트 세 개를 예시 자료로 썼습니다. 질문을 바꿔 같은 글이 어떤 맥락에서 다시 나타나는지 확인해 보세요.</p>
+            <div class="demo" hidden>
+              <label for="reading">어떤 점이 궁금한가요?</label>
+              <select id="reading">
+                <option value="source">숫자의 근거를 어떻게 확인할까?</option>
+                <option value="count">중복을 어떻게 확인할까?</option>
+                <option value="compare">데이터를 어떻게 비교할까?</option>
+              </select>
+              <ul class="example-list">
+                <li data-topics="source count"><a href="/projects/local-vllm/">local-vllm · 같은 원문을 한 번만 인용하기</a></li>
+                <li data-topics="source compare"><a href="/projects/insight/">Kinsight · 가입률을 계산할 때 기준이 되는 숫자</a></li>
+                <li data-topics="count compare"><a href="/projects/connectwon/">ConnectWon · 예약 시간의 중복 확인하기</a></li>
+              </ul>
+              <output id="reading-result" for="reading"></output>
+            </div>
+            <noscript>이 예시를 조작하려면 JavaScript가 필요합니다. 아래에서 결과를 확인할 수 있습니다.</noscript>
+          </section>
+          <section id="review">
+            <h2>결과 읽기</h2>
+            <p>local-vllm의 인용 정리는 출처 확인과 중복 제거에 모두 관련이 있습니다. 글 하나를 두 질문에 연결하면 서로 다른 단서로 출발한 독자도 같은 원문에 도착할 수 있습니다.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap next-case">
+        <a href="/#work">전체 프로젝트</a>
+        <a href="/projects/kmcp/"><span>다음 프로젝트</span> KMCP <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </footer>
+    <script type="module" src="/src/scripts/project.ts"></script>
+  </body>
+</html>

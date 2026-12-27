@@ -1,0 +1,236 @@
+/*
+파일명: _hero.scss
+경로: src/scss/pages/_hero.scss
+목적: 세 직무의 포스터 타이포그래피와 3D 무대, 장면 탐색을 배치함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+*/
+
+@use "../abstracts/viewport" as v;
+@use "sass:math";
+@use "sass:list";
+
+:root { --hero-bg: color-mix(in srgb, var(--stage) 54%, var(--black)); }
+.site-header { background: var(--hero-bg); }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    linear-gradient(to bottom, var(--hero-bg), transparent 24%),
+    radial-gradient(ellipse 49% 70% at 73% 45%, color-mix(in srgb, var(--navy) 92%, var(--white) 8%), transparent 100%),
+    linear-gradient(114deg, transparent 28%, color-mix(in srgb, var(--stage) 68%, transparent)),
+    var(--hero-bg);
+  --depth: 0;
+  --playhead: 0;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  align-items: center;
+  min-height: clamp(525px, 68svh, 805px);
+  padding-block: clamp(44px, 4.5vw, 84px) clamp(44px, 4vw, 78px);
+}
+.hero-copy { position: relative; min-width: 0; z-index: 1; }
+.hero h1 {
+  position: relative;
+  font: 400 min(8.35vw, 120px)/1.055 var(--poster);
+  letter-spacing: -.018em;
+  text-transform: uppercase;
+  > a { display: block; width: fit-content; }
+  > a:focus-visible { outline-offset: 7px; }
+  .role-line { display: block; pointer-events: none; }
+  .role-line + .role-line { color: var(--gold); }
+}
+.descriptions {
+  display: grid;
+  .intro { grid-area: 1 / 1; }
+  .intro[hidden] { display: block !important; visibility: hidden; }
+}
+.intro {
+  margin-block: clamp(22px, 2.1vw, 32px) clamp(26px, 2.25vw, 36px);
+  font-size: clamp(16px, 1.32vw, 19px);
+  color: var(--gray);
+  letter-spacing: -.018em;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.hero-actions, .social { display: flex; align-items: center; }
+.hero-actions { gap: 25px; }
+.hero-actions .primary { flex: none; white-space: nowrap; }
+.social {
+  min-width: 0;
+  gap: 5px;
+  font-size: 18px;
+  a { min-width: 0; }
+  a:focus-visible { outline-offset: 1px; }
+  a:hover { transform: translateY(-3px); }
+}
+
+// 배경 점은 빌드 시 한 번만 배치하고 매 프레임 다시 그리지 않음
+@function stars($count) {
+  $points: ();
+  @for $n from 1 through $count {
+    $x: math.round(math.sin($n * 189.05) * 82);
+    $y: math.round(math.cos($n * 25.7) * 63);
+    $points: list.append($points, $x * 1vw $y * 1vh 0 0 rgba(255,255,255, .14 + $n % 4 * .115), comma);
+  }
+  @return $points;
+}
+.studio {
+  position: relative;
+  align-self: stretch;
+  min-height: min(37vw, 532px);
+  &::before, &::after {
+    position: absolute;
+    content: "";
+    top: 47%;
+    left: 50%;
+    pointer-events: none;
+    z-index: -1;
+  }
+  &::before {
+    width: 200%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, #fca31112, #fca31104 46%, transparent 70%);
+  }
+  &::after {
+    width: 1.5px;
+    height: 1.5px;
+    border-radius: 100%;
+    box-shadow: stars(115);
+  }
+}
+
+.deck {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  transform: perspective(1200px) rotateY(var(--turn, 0deg)) rotateX(var(--tilt, 0deg));
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.sample {
+  position: absolute;
+  width: 79%;
+  left: 50%;
+  top: 50%;
+  border-radius: clamp(12px, 1.2vw, 20px);
+  overflow: hidden;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 22px 40px -10px #0008, 0 0 0 1px #ffffff40;
+  transform-origin: 50% 70%;
+  transition: transform .82s cubic-bezier(.22,.78,.18,1), opacity .56s, filter .6s, z-index .8s;
+  img { pointer-events: none; }
+  &[data-position="0"] { z-index: 3; transform: translate(-56%,-39%) rotateY(-9deg) rotateX(5deg) rotate(-5deg); }
+  &[data-position="1"] { z-index: 2; transform: translate(-46%,-55%) rotateY(-9deg) rotate(5deg) scale(.96); filter: brightness(.86); }
+  &[data-position="2"] { z-index: 1; transform: translate(-39%,-69%) rotateY(-9deg) rotate(14deg) scale(.91); filter: brightness(.74); }
+  &:focus-visible { outline: 3px solid var(--gold); }
+  &:is(:hover,:focus-visible) .icon { transform: translate(3px,-3px); }
+}
+.caption {
+  display: flex;
+  align-items: center;
+  padding: 4% 5%;
+  gap: .8em;
+  font-size: clamp(11px, 1vw, 15px);
+  font-weight: 600;
+  strong { font-size: 1.4em; margin-right: auto; letter-spacing: -.035em; }
+  .icon { font-size: 1.4em; transition: transform .25s; }
+}
+.sample-number { font-family: var(--poster); border-right: 1px solid var(--gray); padding-right: .8em; }
+// 스크립트를 기다리는 동안에도 장면 선택 줄의 높이를 확보함
+.preparing .hero .reel[hidden] { display: flex !important; visibility: hidden; }
+.reel, .scene-list, .transport { display: flex; align-items: center; }
+.reel { gap: clamp(48px, 8vw, 140px); padding: 10px 0 clamp(26px, 2.8vw, 44px); }
+.scene-list {
+  flex: 1;
+  gap: clamp(16px, 2.4vw, 38px);
+  button {
+    position: relative;
+    flex: 1;
+    padding-top: 14px;
+    text-align: left;
+    font-weight: 640;
+    color: #ffffffaf;
+    font-size: 16px;
+    --amount: 0;
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      background: #ffffff45;
+      height: 2px;
+    }
+    &::after { background: var(--gold); transform-origin: left; transform: scaleX(var(--amount)); }
+    &:hover { color: var(--white); }
+    &:hover::before { background: #ffffffaa; }
+    &[aria-pressed="true"] {
+      color: var(--white);
+      --amount: var(--playhead);
+      span { color: var(--gold); }
+    }
+    span { margin-right: 7px; font-variant-numeric: tabular-nums; font-size: .86em; letter-spacing: .04em; }
+  }
+}
+.transport {
+  gap: 10px;
+  .icon-button {
+    width: 43px; height: 43px;
+    border: 1px solid #ffffff54;
+    &:hover { border-color: var(--gold); }
+  }
+  .motion-toggle .icon { font-size: 20px; }
+  .prev svg { transform: rotate(90deg); }
+  .next svg { transform: rotate(-90deg); }
+}
+
+@include v.below(wide) {
+  .hero-actions { gap: 16px; }
+  .hero-actions .primary { padding-inline: 18px; gap: 14px; }
+  .social { gap: 1px; }
+  .social a { width: 39px; }
+  .studio { min-height: 0; }
+}
+@include v.below(tablet) {
+  .hero-inner { min-height: 466px; }
+  .social { gap: 0; }
+  .social a { width: 37px; }
+  .hero-actions { gap: 10px; }
+  .hero-actions .primary { padding-inline: 14px; gap: 8px; }
+  .intro { font-size: 15px; }
+  .reel { gap: 35px; }
+}
+@include v.below(phone) {
+  .hero { background-position: 50% 75%; background-size: 138% 100%; }
+  .hero-inner { grid-template-columns: 1fr; padding-block: 34px 20px; gap: 8px; }
+  .hero h1 { font-size: min(17vw, 95px); }
+  .intro { font-size: clamp(14px, 3.9vw, 16px); margin-block: 16px 21px; }
+  .hero-actions { gap: 20px; }
+  .social { font-size: 17px; }
+  .studio { min-height: 0; height: min(80vw, 420px); }
+  .sample { width: 78%; }
+  .caption { gap: .55em; }
+  .scene-list { gap: 12px; }
+  .scene-list button { font-size: 14px; padding-top: 9px; text-align: center; }
+  .scene-list button span { margin-right: 3px; font-size: 12px; }
+  .reel { gap: 18px; padding-block: 10px 26px; }
+  .transport { gap: 3px; }
+  .transport .icon-button { width: 35px; height: 38px; border: 0; }
+}
+@include v.below(small) {
+  .hero-actions { gap: 8px; }
+  .hero-actions .primary { padding-inline: 12px; gap: 6px; min-height: 44px; font-size: 14px; }
+  .scene-list { gap: 8px; }
+  .reel { gap: 10px; }
+}
+@include v.below(compact) {
+  .sample-number { display: none; }
+  .hero-actions { justify-content: space-between; gap: 5px; }
+  .hero-actions .primary { padding-inline: 10px; }
+  .social a { width: 35px; }
+  .scene-list button span { display: none; }
+}

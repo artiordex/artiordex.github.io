@@ -1,0 +1,87 @@
+<!--
+파일명: index.html
+경로: projects/connectwon/index.html
+목적: ConnectWon의 과제와 설계 판단, 동작 예시를 설명함
+작성자: AI전략팀
+작성일: 2026-12-25
+수정일: 2026-12-25
+-->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14213d" />
+    <title>ConnectWon — 두 시간 연속으로 쓸 수 있는 회의실 찾기 · 민시우</title>
+    <meta name="description" content="ConnectWon은 취업과 창업을 준비하는 사람을 위한 공간 예약과 멘토링 서비스입니다. 회의실 예약을 예로 들어 시간표에서 겹치는 구간을 찾아봅니다." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="ConnectWon — 두 시간 연속으로 쓸 수 있는 회의실 찾기 · 민시우" />
+    <meta property="og:description" content="ConnectWon은 취업과 창업을 준비하는 사람을 위한 공간 예약과 멘토링 서비스입니다. 회의실 예약을 예로 들어 시간표에서 겹치는 구간을 찾아봅니다." />
+    <meta property="og:url" content="https://artiordex.github.io/projects/connectwon/" />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/scss/project.scss" />
+  </head>
+  <body>
+    <!-- partial:icons -->
+    <!-- partial:project-header -->
+    <main id="main">
+      <div class="case-banner">
+        <div class="wrap">
+          <div>
+            <p class="case-category">예약 화면 설계 · 웹 개발</p>
+            <h1 lang="en">ConnectWon</h1>
+            <p class="case-lead">두 시간 연속으로 쓸 수 있는 회의실 찾기</p>
+            <a class="pill primary" href="#try">직접 체험하기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <div class="cover"><img data-art src="/images/connectwon.svg" width="640" height="358" alt="" /></div>
+        </div>
+      </div>
+      <div class="wrap case-layout">
+        <aside>
+          <nav aria-label="프로젝트 목차">
+            <a href="#question">문제</a>
+            <a href="#solution">설계</a>
+            <a href="#try">체험</a>
+            <a href="#review">검증</a>
+          </nav>
+          <p class="tools">Next.js · NestJS · Prisma · PostgreSQL</p>
+          <a id="repository" class="text-link" href="https://github.com/artiordex/connectwon" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </aside>
+        <article>
+          <section id="question">
+            <h2>어떤 문제였나요?</h2>
+            <p>면접 스터디를 하려고 오후 1시부터 두 시간 동안 회의실을 빌리려 합니다. 1시에는 방이 비어 있지만 2시부터 다른 팀의 예약이 있다면, 달력에 1시를 어떻게 표시해야 할까요?</p>
+          </section>
+          <section id="solution">
+            <h2>시작 시각과 이용 시간을 함께 보기</h2>
+            <p>팀 프로젝트 ConnectWon의 예약 화면을 예로 들었습니다. 이용자가 고른 시간과 기존 예약을 한 줄에 표시하면, 어디서 겹치는지 보고 다음 시간을 고를 수 있습니다. 앞 팀이 나가는 시각에 바로 입실할 수 있다고 가정했습니다.</p>
+          </section>
+          <section id="try">
+            <h2>직접 체험하기</h2>
+            <p>오후 2시부터 3시까지 예약이 잡힌 가상의 회의실입니다. 시작 시각을 옮겨 연속으로 두 시간 쓸 수 있는 구간을 찾아보세요.</p>
+            <div class="demo" hidden>
+              <label for="booking">이용 시간 <b id="time-window"></b></label>
+              <input id="booking" type="range" min="12" max="15" value="13" />
+              <div class="time-slots" aria-hidden="true">
+                <span>12시</span><span>13시</span><span class="reserved">14시</span><span>15시</span><span>16시</span>
+              </div>
+              <output id="availability" for="booking"></output>
+            </div>
+            <noscript>이 예시를 조작하려면 JavaScript가 필요합니다. 아래에서 결과를 확인할 수 있습니다.</noscript>
+          </section>
+          <section id="review">
+            <h2>결과 읽기</h2>
+            <p>12시에 시작하면 기존 예약 직전에 끝나고, 15시에 시작하면 직후에 들어갈 수 있습니다. 13시와 14시에 시작하는 두 시간짜리 예약은 모두 14시부터 한 시간 동안 다른 팀과 겹칩니다.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap next-case">
+        <a href="/#work">전체 프로젝트</a>
+        <a href="/projects/ars-archive/"><span>다음 프로젝트</span> ARTIORDEX <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </footer>
+    <script type="module" src="/src/scripts/project.ts"></script>
+  </body>
+</html>

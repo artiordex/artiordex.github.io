@@ -1,0 +1,33 @@
+<!--
+파일명: now.html
+경로: src/partials/now.html
+목적: 요즘 하는 일과 공개 활동, 명함과 커피챗을 연결함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+-->
+<dialog class="namecard" aria-labelledby="card-name">
+  <form method="dialog"><button aria-label="닫기" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <div class="card-face">
+    <div>
+      <svg class="card-logo" aria-hidden="true"><use href="#mark"/></svg>
+      <h2 id="card-name" lang="en">Shiwoo Min</h2>
+      <p>민시우 · ARTIORDEX</p>
+      <p lang="en">Founder · Designer<br>Consultant · Developer</p>
+    </div>
+    <div class="card-qr" role="img" aria-label="연락처 저장 QR 코드"></div>
+  </div>
+  <div class="card-links">
+    <a href="mailto:artiordex@gmail.com">artiordex@gmail.com</a>
+    <a href="https://github.com/artiordex" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/shiwoo-min-a493aa263/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  </div>
+  <button type="button" class="save-contact" data-i18n>연락처 저장</button>
+  <div class="status-line"><span lang="en">Seoul <time id="seoul-time">KST</time></span></div>
+  <button type="button" id="load-activity" hidden>GitHub · <span data-i18n>최근 28일 공개 활동 보기</span></button>
+  <div id="activity" hidden>
+    <p role="status"></p>
+    <ol hidden></ol>
+    <a href="https://github.com/artiordex" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</dialog>

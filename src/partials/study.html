@@ -1,0 +1,142 @@
+<!--
+파일명: study.html
+경로: src/partials/study.html
+목적: 고객의 두 질문에서 시작해 수집과 분류를 거쳐 다음 월요일까지 이어지는 보고서 자동화 예시임
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+-->
+<defs>
+  <pattern id="study-dot" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+    <circle cx="3" cy="3" r="1.7" fill="#101f39"/>
+  </pattern>
+  <pattern id="ledger-grid" width="48" height="28" patternUnits="userSpaceOnUse">
+    <path d="M0 0H48V28" stroke="#101f39" stroke-width="2.5" opacity=".55" fill="none"/>
+  </pattern>
+  <g id="record-sheet" stroke="#101f39" stroke-width="4">
+    <path d="M-110 -131H62L110 -84V131H-110Z"/>
+    <path d="M-110 -131H62L110 -84V131H-110Z" stroke="none" fill="url(#fleck)"/>
+    <path d="M62 -131V-84H110Z" fill="#101f39"/>
+    <path d="M-85 -94H-14M-85 -76H25" stroke-width="8"/>
+    <rect x="-85" y="-47" width="170" height="146" fill="url(#ledger-grid)"/>
+    <path d="M-85 -47H85V-25H-85Z" fill="#101f39"/>
+  </g>
+  <g id="report-sheet">
+    <path d="M-105 -128H106V129H-105Z" fill="#fffaf0" stroke="#101f39" stroke-width="5"/>
+    <path d="M-81 -95H27M-81 -72H-11M-81 98H81" stroke="#101f39" stroke-width="9"/>
+    <path fill="#101f39" d="M-80 69V12H-43V69ZM-23 69V-25H14V69Z"/>
+    <path fill="#fca311" d="M34 69V-55H71V69Z"/>
+    <path d="M-105 -128H106V129H-105Z" fill="url(#fleck)"/>
+  </g>
+  <g id="flow-disk">
+    <circle cx="8" cy="10" r="103" fill="url(#study-dot)"/>
+    <circle r="103" stroke="#101f39" stroke-width="5"/>
+  </g>
+</defs>
+<g id="study" fill="#101f39" letter-spacing="-1" font-weight="770">
+  <g id="study-files">
+    <use href="#record-sheet" fill="#fca311"/><use href="#report-sheet"/>
+    <use href="#record-sheet" fill="#fff9ec"/><use href="#record-sheet" fill="#fff9ec"/>
+    <use href="#report-sheet"/><use href="#record-sheet" fill="#fca311"/>
+    <use href="#report-sheet"/><use href="#record-sheet" fill="#ffda94"/>
+  </g>
+  <g id="brief">
+    <rect x="-445" y="-259" width="924" height="547" fill="url(#study-dot)"/>
+    <rect x="-462" y="-273" width="924" height="547" fill="#fff9ec" stroke="#101f39" stroke-width="5"/>
+    <rect x="-462" y="-273" width="924" height="547" fill="url(#fleck)"/>
+    <use href="#paper-tape" transform="translate(10 -274) rotate(-3) scale(1.95)"/>
+    <use href="#small-star" transform="translate(-390 -205) scale(.78)"/>
+    <text x="-357" y="-194" font-size="29">고객 미팅</text>
+    <path d="M-409 -163H409" stroke="#101f39" stroke-width="3"/>
+    <text x="409" y="-194" font-size="26" letter-spacing="3" text-anchor="end">BRIEF  /  01</text>
+    <g text-anchor="middle">
+      <text id="client-question" font-size="53" letter-spacing="-2.4" y="-75">혹시 이런 것도 자동으로 되나요?</text>
+      <path id="how-far" d="M-19 29Q141 13 271 27" pathLength="1" stroke-dasharray="1" fill="none" stroke="#fca311" stroke-width="31"/>
+      <text id="client-followup" font-size="88" font-weight="910" letter-spacing="-5"><tspan x="0" y="40">된다면, 어디까지</tspan> <tspan x="0" y="133">가능할까요?</tspan></text>
+    </g>
+    <path d="M-412 220h111M301 220h111" stroke="#101f39" stroke-width="2.5" stroke-dasharray="5 7"/>
+  </g>
+  <g id="principles">
+    <g id="principle-head" fill="currentColor">
+      <use href="#small-star" transform="translate(16 -12) scale(.8)"/>
+      <text x="49" font-size="28" font-weight="820" letter-spacing="3.2">THE LAST CLICK</text>
+      <text id="phase-no" x="555" font-size="28" text-anchor="end">01 / 03</text>
+      <path d="M0 27H555" stroke="currentColor" stroke-width="2.5"/>
+    </g>
+    <g id="principle-titles" font-weight="920" font-size="119" letter-spacing="-8" fill="currentColor">
+      <g><path pathLength="1" d="M-4 247Q220 229 421 244" /><text><tspan x="-5" y="139">복잡함을</tspan> <tspan x="-5" y="260">단순하게.</tspan></text></g>
+      <g><path pathLength="1" d="M-4 247Q268 222 421 245" /><text><tspan x="-5" y="139">모호함을</tspan> <tspan x="-5" y="260">명확하게.</tspan></text></g>
+      <g><path pathLength="1" d="M-4 247Q218 233 421 243" /><text><tspan x="-5" y="139">생각을</tspan> <tspan x="-5" y="260">실행으로.</tspan></text></g>
+    </g>
+  </g>
+  <g id="flow">
+    <path id="flow-rail" d="M-235 -16H235" stroke="currentColor" stroke-width="6" pathLength="1" stroke-dasharray="1"/>
+    <g id="flow-steps" text-anchor="middle" font-size="44" font-weight="840">
+      <g>
+        <use href="#flow-disk" fill="#fffbf1"/>
+        <use href="#record-sheet" fill="#fca311" transform="translate(-11 -2) rotate(-13) scale(.43)"/>
+        <use href="#record-sheet" fill="#fff9ed" transform="translate(12 4) rotate(8) scale(.43)"/>
+        <text y="175" fill="currentColor">수집</text>
+      </g>
+      <g>
+        <use href="#flow-disk" fill="#fca311"/>
+        <path d="M-66 -47H66L19 10V52L-19 63V10Z" fill="#101f39"/>
+        <path d="M-36 -29H35L1 9Z" fill="#fff9ed"/>
+        <text y="175" fill="currentColor">정리</text>
+      </g>
+      <g>
+        <use href="#flow-disk" fill="#101f39"/>
+        <use href="#report-sheet" transform="rotate(7) scale(.5)"/>
+        <text y="175" fill="currentColor">보고</text>
+      </g>
+    </g>
+    <circle id="flow-bead" r="13" fill="#fca311" stroke="#101f39" stroke-width="4"/>
+  </g>
+  <g id="automation-card">
+    <rect x="-319" y="-260" width="684" height="557" rx="24" fill="url(#study-dot)"/>
+    <rect x="-342" y="-278" width="684" height="557" rx="24" fill="#fff9ed" stroke="#101f39" stroke-width="6"/>
+    <rect x="-342" y="-278" width="684" height="557" rx="24" fill="url(#fleck)"/>
+    <path d="M-342 -254Q-342 -278 -318 -278H318Q342 -278 342 -254V-176H-342Z"/>
+    <circle cx="-293" cy="-227" r="10" fill="#fca311"/>
+    <circle cx="-261" cy="-227" r="10" fill="#fffbef"/>
+    <circle cx="-229" cy="-227" r="10" fill="#fffbef"/>
+    <text x="292" y="-213" text-anchor="end" font-size="40" fill="#fffbef">주간 업무 보고서</text>
+    <g id="rules-panel" font-size="40">
+      <g><text x="-283" y="-87" font-weight="560">수집 대상</text><text x="280" text-anchor="end" y="-87">5개 기관</text></g>
+      <g><text x="-283" y="14" font-weight="560">수집 조건</text><text x="280" text-anchor="end" y="14">신규 자료만</text></g>
+      <g><text x="-283" y="115" font-weight="560">실행 주기</text><text x="280" text-anchor="end" y="115">매주 월요일</text></g>
+      <g><text x="-283" y="216" font-weight="560">실행 시간</text><text x="280" text-anchor="end" y="216">09:00</text></g>
+      <path d="M-284 -52H284M-284 49H284M-284 150H284" stroke="#101f39" stroke-width="2" opacity=".4"/>
+    </g>
+    <g id="run-panel">
+      <g id="monday" text-anchor="middle" transform="translate(-156 0)">
+        <rect x="-111" y="-108" width="222" height="224" rx="15" fill="#101f39"/>
+        <rect x="-111" y="-120" width="222" height="224" rx="15" fill="#fffaf1" stroke="#101f39" stroke-width="5"/>
+        <path d="M-111 -101Q-111 -120 -92 -120H92Q111 -120 111 -101V-52H-111Z" fill="#fca311" stroke="#101f39" stroke-width="5"/>
+        <path d="M-69 -141V-111M69 -141V-111" stroke="#101f39" stroke-linecap="round" stroke-width="11"/>
+        <text y="-72" font-size="32" id="week-label">이번 월요일</text>
+        <text id="report-date" y="76" font-size="131" letter-spacing="-9" font-weight="870">06</text>
+        <path id="date-flip" d="M-109 -48H109V98H-109Z" fill="#efd8ae" stroke="#101f39" stroke-width="3"/>
+      </g>
+      <g id="report-print">
+        <use href="#report-sheet" transform="translate(132 -8) rotate(-12) scale(.88)" />
+        <use href="#report-sheet" transform="translate(161 -12) rotate(6) scale(.97)" />
+      </g>
+      <text x="-153" y="212" id="report-clock" font-size="48" letter-spacing="0" text-anchor="middle">09:00</text>
+      <text id="report-status" x="152" y="211" text-anchor="middle" font-size="43">주간 보고서 완성</text>
+      <rect id="progress-base" x="2" y="177" width="262" height="25" rx="12" opacity=".12"/>
+      <rect id="progress-value" x="2" y="177" height="25" rx="12" fill="#fca311"/>
+    </g>
+  </g>
+  <g id="study-button">
+    <rect width="330" height="82" rx="41" fill="#101f39" stroke="#fff9ed" stroke-width="3"/>
+    <text id="study-cta" x="136" y="53" font-size="32" fill="#fff9ed" text-anchor="middle">과정 보기</text>
+    <path d="M247 41H289M272 25L289 41 272 57" fill="none" stroke="#fca311" stroke-width="5"/>
+  </g>
+  <path id="wall-contact" d="M0 -90V90" stroke="#fca311" stroke-width="7" stroke-linecap="round" opacity="0"/>
+  <ellipse id="floor-contact" rx="60" ry="5" fill="currentColor" opacity="0"/>
+  <g id="completion-dot">
+    <circle r="49" fill="#fca311"/>
+    <path id="report-check" d="M-23 0L-7 16L22 -17" fill="none" pathLength="1" stroke-dasharray="1" stroke="#101f39" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</g>

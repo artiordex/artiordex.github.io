@@ -1,0 +1,150 @@
+<!--
+파일명: workspace.html
+경로: src/partials/workspace.html
+목적: 책상과 배선의 윤곽을 유지하면서 세 화면과 종이를 같은 원화 좌표에 배치함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+-->
+<defs>
+  <clipPath id="cut-paper"><path id="opening" d="M0 0H1402V1122H0Z"/></clipPath>
+  <clipPath id="workstation">
+    <!-- 배경의 여백만 투명하게 열고 책상과 기기 외곽의 진한 잉크는 남김 -->
+    <path d="M44 303Q44 281 66 281L343 289Q365 289 368 315L386 518L474 630Q480 648 464 650L434 652L429 659L394 662L388 657L234 665L230 674L186 676L183 669L162 670V741H105V637L59 540Z"/>
+    <rect x="389" y="231" width="642" height="361" rx="16"/>
+    <rect x="471" y="199" width="488" height="26" rx="8"/>
+    <path d="M681 218H753V237H681Z M700 590H748Q748 600 743 606L699 646V704H645V640Z"/>
+    <path d="M1029 126Q1029 109 1046 108L1344 65Q1364 64 1364 82L1361 633Q1360 650 1343 647L1043 625Q1029 625 1029 611Z M1085 626L1132 631Q1132 642 1125 648L1097 671V709H1043V666Z"/>
+    <path d="M1162 709V693Q1162 670 1184 665L1201 660V655Q1216 646 1236 655V661L1252 663V658Q1269 650 1288 660V666Q1316 669 1316 693V741H1162Z"/>
+    <path d="M0 741Q86 697 367 697Q913 694 1136 704Q1321 709 1402 753V1122H0Z"/>
+  </clipPath>
+  <pattern id="desk-keys" patternUnits="userSpaceOnUse" width="23" height="19" patternTransform="rotate(-5)">
+    <rect width="23" height="19" fill="#101f39"/>
+    <rect x="1" y="1" width="20" height="16" rx="3" fill="#273753" stroke="#646f80"/>
+  </pattern>
+  <pattern id="paper-grit" width="19" height="23" patternUnits="userSpaceOnUse">
+    <path d="M0 0l5 5m7 -3l5 4M3 14l7 7m4 -3l3 -2M10 10l-3 -2" stroke="#92582f" stroke-width=".7" opacity=".18"/>
+    <path d="M0 15l6 -5M11 15l6 -6M10 23l4 -4" stroke="#fff" stroke-width="1.2" opacity=".41"/>
+  </pattern>
+  <linearGradient id="turn-foil" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#b77c46"/>
+    <stop offset=".13" stop-color="#efddb9"/>
+    <stop offset=".46" stop-color="#fff5df"/>
+    <stop offset=".84" stop-color="#fff6e6"/>
+    <stop offset="1" stop-color="#e9b577"/>
+  </linearGradient>
+  <linearGradient id="leaf-rest" x2="1" y2=".15">
+    <stop stop-color="#eddfc6"/><stop offset=".18" stop-color="#fff6e6"/>
+    <stop offset=".88" stop-color="#fff3dd"/><stop offset="1" stop-color="#e7c998"/>
+  </linearGradient>
+  <clipPath id="mouse-area">
+    <path d="M1062 739H1130Q1155 750 1175 790L1204 824L1231 835V878H1055V810L1070 786Z"/>
+  </clipPath>
+  <!-- partial:notebook -->
+  <path id="leaf-profile"/>
+  <g id="page-question" fill="#14213d" font-size="48" font-weight="900" letter-spacing="-2" text-anchor="start"><use href="#pen-print" transform="translate(9 29)"/></g>
+  <clipPath id="leaf-bound"><use href="#leaf-profile"/></clipPath>
+</defs>
+<g id="desk-camera" opacity="0">
+  <g id="pages" clip-path="url(#cut-paper)">
+    <g id="desk-wiring">
+      <!-- 영상선과 허브 입력선의 끝은 기기 또는 받침대 뒤에 숨김 -->
+      <g id="signal-leads" fill="none" stroke="#101f39" stroke-width="7.5" stroke-linecap="round">
+        <path id="mac-to-hub" d="M196 706C146 707 83 702 62 674C44 645 42 592 86 592"/>
+        <path id="hub-to-slide" d="M322 682C369 662 495 698 559 646Q596 616 596 543"/>
+        <path id="hub-to-code" d="M339 690C509 686 653 688 795 691C977 695 1110 699 1153 652Q1170 633 1173 571"/>
+      </g>
+      <g fill="none" stroke="var(--lead-glint, #727e91)" stroke-width="var(--lead-width, 2)" transform="translate(-.8 -1)">
+        <use href="#mac-to-hub"/><use href="#hub-to-slide"/><use href="#hub-to-code"/>
+      </g>
+      <!-- 원화가 지연되거나 연결이 끊겨도 같은 좌표의 화면과 페이지를 유지함 -->
+      <g id="desk-outline" clip-path="url(#workstation)">
+        <rect width="1402" height="1122" fill="#101f39"/>
+        <path d="M0 747Q350 657 1402 743V1122H0Z" fill="#ebcd99"/>
+        <path d="M0 747Q350 657 1402 743V1122H0Z" fill="url(#paper-grit)"/>
+        <path d="M58 544L380 537L463 636L153 655Z" fill="#c1c7cc"/>
+        <path d="M101 558L371 552L402 592L137 603Z" fill="url(#desk-keys)"/>
+        <path d="M234 612L318 608L341 637L260 641Z" fill="none" stroke="#101f39" stroke-width="2"/>
+        <path d="M39 760L396 726L448 824L71 873Z" fill="url(#desk-keys)" stroke="#101f39" stroke-width="9"/>
+        <path d="M133 832L272 816M378 786L404 783" stroke="#fca311" stroke-width="15"/>
+        <path d="M428 841Q571 810 664 851Q775 816 900 841L951 1006Q787 972 656 1008Q500 971 371 1006Z" fill="#fff6df" stroke="#101f39" stroke-width="6"/>
+        <path d="M664 850L656 1005M450 942L609 938M744 884H849M738 911H829" fill="none" stroke="#101f39" stroke-width="4"/>
+      </g>
+      <image id="desk-art" opacity="0" width="1402" height="1122" clip-path="url(#workstation)"/>
+      <!-- 65% 배열의 키캡 윗면과 앞쪽 단차를 별도 좌표계에서 표현함 -->
+      <g id="desk-keyboard" transform="matrix(1 -.073 .39 .74 188 728)">
+        <path d="M0 0H315L318 79Q318 91 307 91H-14Q-25 91 -24 82L-9 9Z" fill="#101f39" stroke="#101f39" stroke-width="5"/>
+        <path d="M-21 84H308Q316 84 316 76" fill="none" stroke="#8391a6" stroke-width="2"/>
+        <defs>
+          <pattern id="key-row" patternUnits="userSpaceOnUse" width="21" height="16">
+            <rect width="19" height="15" rx="3" fill="#050d1c"/>
+            <rect x=".5" y=".5" width="18" height="11" rx="2" fill="#293953" stroke="#69758b"/>
+            <path d="M2 2H17" stroke="#9ca4b0"/>
+          </pattern>
+          <g id="gold-key">
+            <rect width="20" height="15" rx="2" fill="#bb5606"/>
+            <rect width="19" height="11.5" rx="2" fill="#fca311" stroke="#ffcf74"/>
+          </g>
+        </defs>
+        <g transform="translate(1 0)">
+          <path fill="url(#key-row)" d="M0 0H315V16H0Z"/>
+          <path fill="url(#key-row)" transform="translate(-5 16)" d="M0 0H315V16H0Z"/>
+          <path fill="url(#key-row)" transform="translate(-10 32)" d="M0 0H315V16H0Z"/>
+          <path fill="url(#key-row)" transform="translate(-15 48)" d="M0 0H315V16H0Z"/>
+          <path fill="url(#key-row)" transform="translate(-20 64)" d="M0 0H315V16H0Z"/>
+          <use href="#gold-key"/><use href="#gold-key" transform="translate(275 0) scale(1.93 1)"/>
+          <use href="#gold-key" transform="translate(263 32) scale(2 1)"/>
+          <use href="#gold-key" transform="translate(43 64) scale(7.25 1)"/>
+          <use href="#gold-key" x="232" y="64"/><use href="#gold-key" x="253" y="64"/><use href="#gold-key" x="274" y="64"/>
+          <use href="#gold-key" x="258" y="48"/>
+          <g fill="#fff6e4" font-size="8" font-weight="700" text-anchor="middle">
+            <text y="9" x="30 51 72 93 114 135 156 177 198 219 240 261">1234567890-=</text>
+            <text y="25" x="25 46 67 88 109 130 151 172 193 214 235 256">QWERTYUIOP[]</text>
+            <text y="41" x="20 41 62 83 104 125 146 167 188 209">ASDFGHJKL;</text>
+            <text y="57" x="36 57 78 99 120 141 162 183 204 225">ZXCVBNM,./</text>
+          </g>
+          <path d="M282 35V39H274L277 36M274 39L277 42M264 56L267 52L270 56M244 67L240 70L244 73M259 68L262 72L265 68M281 67L285 70L281 73" fill="none" stroke="#14213d" stroke-width="1.6"/>
+        </g>
+      </g>
+      <g clip-path="url(#mouse-area)">
+        <use href="#desk-art" x="-55" y="-170"/>
+      </g>
+      <g id="desk-mouse">
+        <use href="#desk-art" clip-path="url(#mouse-area)"/>
+        <g fill="none" stroke="#14213d" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1072 752Q1097 755 1119 781M1119 781Q1140 806 1180 824" stroke-width="2.3"/>
+          <path d="M1088 763L1104 775" stroke-width="12"/>
+          <path d="M1088 763L1104 775" stroke="#fca311" stroke-width="7"/>
+          <path d="M1093 764l-3 4m7 -1l-3 4m7 -1l-3 4" stroke-width="1.4"/>
+          <path d="M1079 799l13 9m4 3l10 6" stroke-width="3"/>
+        </g>
+      </g>
+      <!-- partial:connections -->
+    </g>
+    <!-- partial:displays -->
+    <g id="paper-motion">
+      <g id="spread-notes">
+        <g id="left-note">
+          <path id="left-paper" fill="url(#leaf-rest)" stroke="#d49c6b"/>
+          <use href="#left-paper" fill="url(#paper-grit)"/>
+          <use id="left-ink"/>
+        </g>
+        <g id="right-note">
+          <path id="right-paper" fill="#fff4df" stroke="#d49c6b"/>
+          <use href="#right-paper" fill="url(#paper-grit)"/>
+          <use id="right-ink"/>
+        </g>
+      </g>
+      <path id="leaf-shadow" fill="#57351d" opacity="0"/>
+      <g id="turning-leaf" opacity="0">
+        <use id="leaf-stock" href="#leaf-profile" stroke="#d49c6b"/>
+        <g id="leaf-light">
+          <use href="#leaf-profile" transform="translate(0 2.7)" fill="#bb7438"/>
+          <use href="#leaf-profile" fill="url(#turn-foil)" stroke="#d29a61" stroke-width="1.4"/>
+          <use href="#leaf-profile" fill="url(#paper-grit)" stroke="#fff6e2" stroke-width="1.1"/>
+        </g>
+        <g clip-path="url(#leaf-bound)"><use id="leaf-drawing"/></g>
+      </g>
+    </g>
+  </g>
+</g>

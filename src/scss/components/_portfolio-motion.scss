@@ -1,0 +1,61 @@
+/*
+파일명: _portfolio-motion.scss
+경로: src/scss/components/_portfolio-motion.scss
+목적: 직무별 글자 전환과 궤도, 본문 진입 동작을 정의함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+*/
+
+[data-motion="on"] .play, [data-motion="off"] .pause { display: none; }
+.role-line {
+  white-space: nowrap;
+  overflow: clip;
+  span { display: inline-block; }
+}
+.hero h1 .leaving { position: absolute; inset: 0 auto auto 0; pointer-events: none; }
+
+[data-motion="on"] {
+  --spring: cubic-bezier(.18,.86,.27,1.15);
+  --ease-out: cubic-bezier(.19,.82,.21,1);
+  .site-header::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    background: var(--gold);
+    inset: auto 0 0;
+    transform-origin: left;
+    transform: scaleX(var(--scroll, 0));
+  }
+  .brand svg { rotate: calc(2turn * var(--scroll, 0)); }
+  .hero {
+    .leaving .role-line span { animation: glyph-out .35s cubic-bezier(.42,0,.85,.5) calc(var(--i) * 18ms) both; }
+    .arriving .role-line span {
+      animation: glyph-in .58s var(--ease-out) calc(185ms + var(--i) * 25ms) backwards;
+      transform-origin: left bottom;
+    }
+    .arriving .role-line + .role-line span { animation-delay: calc(230ms + var(--i) * 25ms); }
+    .intro.arriving { animation: rise .62s .12s var(--ease-out) backwards; }
+    h1 a:not(.arriving,.leaving):is(:hover,:focus-visible) .role-line span {
+      animation: glyph-roll .55s cubic-bezier(.64,.04,.21,.98) calc(var(--i) * 38ms);
+    }
+  }
+  .hero-actions .primary .icon { animation: hint 3.3s ease infinite; }
+  .arrive { animation: rise .7s var(--ease-out) backwards; }
+  .roles article .role-icon { transition: rotate .45s var(--spring), scale .45s var(--spring); }
+  .roles article:hover .role-icon { rotate: -12deg; scale: 1.13; }
+  .note-list details[open] p { animation: rise .45s var(--ease-out); }
+}
+
+@keyframes glyph-in {
+  0% { transform: translateY(111%) skewY(12deg) rotate(6deg); }
+  72% { transform: translateY(-2.5%); }
+  100% { transform: none; }
+}
+@keyframes glyph-out { to { transform: translateY(-112%) skewY(-8deg); } }
+@keyframes glyph-roll {
+  from { transform: translateY(0); text-shadow: 0 1.055em; }
+  to { transform: translateY(-100%); text-shadow: 0 1.055em; }
+}
+@keyframes hint { 70%, 90% { translate: 0 0; } 80% { translate: 0 4px; } }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }

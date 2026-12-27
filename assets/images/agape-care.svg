@@ -1,0 +1,44 @@
+<!--
+파일명: agape-care.svg
+경로: assets/images/agape-care.svg
+목적: 요양원의 돌봄 기록과 일정을 체크리스트와 하트로 표현함
+작성자: AI전략팀
+작성일: 2026-12-25
+수정일: 2026-12-27
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" width="640" height="358">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#14213d"/>
+    </pattern>
+    <g id="task" fill="none" stroke="#14213d" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="26" height="26" rx="5" stroke-width="3"/>
+      <path d="M46 7h91M46 20h61" stroke-width="5"/>
+      <path d="M5 10L13 19L30-5" stroke-width="6" stroke="#fca311"/>
+    </g>
+    <path id="heart" d="M0-42C-40-106-136-59-96 14C-76 50-22 81 0 97C22 81 76 50 96 14C136-59 40-106 0-42Z"/>
+  </defs>
+  <path fill="#fca311" d="M0 0H640V358H0Z"/>
+  <path d="M121 244L375 215L481 278L184 325Z" fill="url(#dots)"/>
+  <g transform="translate(169 58) rotate(-9 117 125)" stroke="#14213d" stroke-width="5">
+    <rect width="220" height="250" rx="18" fill="#14213d"/>
+    <rect x="8" y="-8" width="220" height="250" rx="18" fill="#e5e5e5"/>
+    <rect x="23" y="8" width="190" height="217" rx="5" fill="#fff" stroke-width="3"/>
+    <path d="M73-15H98A20 20 0 0 1 138-15H163Q171-15 171-7V22Q171 29 163 29H73Q65 29 65 22V-7Q65-15 73-15Z" fill="#14213d"/>
+    <circle cx="118" cy="-16" r="6.5" fill="#fca311" stroke="none"/>
+    <path d="M83 12h70" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <use class="care-task" href="#task" x="49" y="60"/><use class="care-task" href="#task" x="49" y="114"/><use class="care-task" href="#task" x="49" y="168"/>
+  </g>
+  <g transform="translate(414 190) rotate(11)">
+    <g class="care-beat">
+      <g class="care-heart" stroke="#14213d" stroke-width="6" stroke-linejoin="round">
+        <use href="#heart" x="-9" y="9" fill="#14213d"/>
+        <use href="#heart" fill="#fff"/>
+        <path d="M-65-10C-68-29-51-44-36-36" fill="none" stroke-linecap="round" stroke-width="5" stroke="#e5e5e5"/>
+        <path d="M-16-29H16V0H45V32H16V61H-16V32H-45V0H-16Z" fill="#fca311" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+  <path d="M431 82l8-30M459 97l22-21M103 171h32M119 155v32" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M537 225Q537 251 563 251Q537 251 537 277Q537 251 511 251Q537 251 537 225Z" fill="#fff"/>
+</svg>

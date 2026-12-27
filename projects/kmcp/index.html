@@ -1,0 +1,90 @@
+<!--
+파일명: index.html
+경로: projects/kmcp/index.html
+목적: KMCP의 과제와 설계 판단, 동작 예시를 설명함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-26
+-->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14213d" />
+    <title>KMCP — 흩어진 도구를 하나로 연결하기 · 민시우</title>
+    <meta name="description" content="AI 도구를 바꿀 때마다 데이터 연결을 다시 설정해야 했습니다. 공공데이터와 문서 검색을 하나의 MCP 게이트웨이에 연결해 여러 클라이언트에서 같은 도구를 쓸 수 있게 했습니다." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="KMCP — 흩어진 도구를 하나로 연결하기 · 민시우" />
+    <meta property="og:description" content="AI 도구를 바꿀 때마다 데이터 연결을 다시 설정해야 했습니다. 공공데이터와 문서 검색을 하나의 MCP 게이트웨이에 연결해 여러 클라이언트에서 같은 도구를 쓸 수 있게 했습니다." />
+    <meta property="og:url" content="https://artiordex.github.io/projects/kmcp/" />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/scss/project.scss" />
+  </head>
+  <body>
+    <!-- partial:icons -->
+    <!-- partial:project-header -->
+    <main id="main">
+      <div class="case-banner">
+        <div class="wrap">
+          <div>
+            <p class="case-category">업무 컨설팅 · 시스템 개발</p>
+            <h1 lang="en">KMCP</h1>
+            <p class="case-lead">흩어진 도구를 하나로 연결하기</p>
+            <a class="pill primary" href="#try">직접 체험하기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <div class="cover"><img data-art src="/images/kmcp.svg" width="640" height="358" alt="" /></div>
+        </div>
+      </div>
+      <div class="wrap case-layout">
+        <aside>
+          <nav aria-label="프로젝트 목차">
+            <a href="#question">문제</a>
+            <a href="#solution">설계</a>
+            <a href="#try">체험</a>
+            <a href="#review">검증</a>
+          </nav>
+          <p class="tools">TypeScript · MCP · Node.js</p>
+          <a id="repository" class="text-link" href="https://github.com/artiordex/mcp-stack" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </aside>
+        <article>
+          <section id="question">
+            <h2>어떤 문제였나요?</h2>
+            <p>공시 자료를 찾아 프로젝트 문서와 대조하려면 서로 다른 데이터에 접근해야 합니다. AI 클라이언트마다 같은 도구를 개별 설정하면 변경할 곳도 늘어납니다.</p>
+          </section>
+          <section id="solution">
+            <h2>질문에 따라 연결할 도구를 정합니다.</h2>
+            <p>AI 도구를 바꿀 때마다 데이터 연결을 다시 설정해야 했습니다. 공공데이터와 문서 검색을 하나의 MCP 게이트웨이에 연결해 여러 클라이언트에서 같은 도구를 쓸 수 있게 했습니다.</p>
+            <p>공시와 특허, 조달 정보에는 각각 전용 연결 도구를 사용합니다. 내부 문서를 찾을 때는 문서 검색 도구로 요청을 보냅니다.</p>
+          </section>
+          <section id="try">
+            <h2>직접 체험하기</h2>
+            <p>필요한 자료를 고르면 요청이 어떤 경로를 거치는지 표시됩니다. 이 예시에서는 외부 기관에 실제 요청을 보내지 않습니다.</p>
+            <div class="demo" hidden>
+              <label for="request">연결 예시 · 어떤 자료가 필요한가요?</label>
+              <select id="request">
+                <option value="DART 전자공시">상장사의 사업보고서</option>
+                <option value="KIPRIS 특허정보">출원된 특허의 상세 정보</option>
+                <option value="나라장터">공공기관의 입찰 공고</option>
+                <option value="local-vllm 문서 검색">프로젝트 문서의 원문</option>
+              </select>
+              <output id="route" for="request"></output>
+            </div>
+            <noscript>이 예시를 조작하려면 JavaScript가 필요합니다. 아래에서 결과를 확인할 수 있습니다.</noscript>
+          </section>
+          <section id="review">
+            <h2>결과 읽기</h2>
+            <p>공공기관의 입찰 공고를 선택하면 나라장터로, 사업보고서는 DART로 연결됩니다. 각 클라이언트가 같은 경로를 이용할 수 있도록 게이트웨이에 도구를 등록합니다.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap next-case">
+        <a href="/#work">전체 프로젝트</a>
+        <a href="/projects/agape-care/"><span>다음 프로젝트</span> AgapeCare <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </footer>
+    <script type="module" src="/src/scripts/project.ts"></script>
+  </body>
+</html>

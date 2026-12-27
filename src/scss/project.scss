@@ -1,0 +1,130 @@
+/*
+파일명: project.scss
+경로: src/scss/project.scss
+목적: 프로젝트 상세의 표지와 본문, 목차 및 다음 프로젝트를 배치함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-25
+*/
+
+@use "./abstracts/viewport" as v;
+@use "./base/portfolio";
+@use "./components/demo";
+
+.project-header {
+  min-height: var(--header);
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.5vw, 38px);
+  border-bottom: 1px solid #ffffff29;
+  .back {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: auto;
+    padding-block: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    svg { transform: rotate(90deg); }
+    &:hover { color: var(--gold); }
+  }
+}
+
+.case-banner {
+  background: var(--stage);
+  color: var(--white);
+  .wrap {
+    display: grid;
+    grid-template-columns: 46% 50%;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: clamp(50px, 5.4vw, 82px);
+  }
+  .case-category { color: var(--gold); font-weight: 670; }
+  h1 {
+    margin-block: 18px 12px;
+    font: 400 min(6.7vw, 96px)/1.1 var(--poster);
+    letter-spacing: -.018em;
+    text-transform: uppercase;
+  }
+  .case-lead { font-size: clamp(18px, 1.8vw, 26px); font-weight: 630; letter-spacing: -.035em; }
+  .primary { margin-top: clamp(22px, 2.6vw, 40px); }
+  .cover { outline: 1px solid #ffffff38; outline-offset: -1px; }
+}
+
+.case-layout {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 720px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 8%;
+  max-width: 1090px;
+  padding-block: clamp(64px, 6vw, 92px) clamp(78px, 8vw, 124px);
+  aside { position: sticky; top: calc(var(--header) + 36px); }
+  nav {
+    border-left: 2px solid var(--rule);
+    a {
+      display: block;
+      margin-left: -2px;
+      border-left: 3px solid transparent;
+      padding: 7px 18px;
+      color: var(--subtle);
+      font-weight: 580;
+      &:hover, &[aria-current] { color: var(--ink); border-color: var(--gold); font-weight: 750; }
+    }
+  }
+  .tools { font-size: 15px; font-weight: 520; margin: 30px 0 14px; color: var(--subtle); }
+  .text-link { display: flex; }
+  .text-link + .text-link { margin-top: 12px; }
+  section { scroll-margin-top: 36px; }
+  section + section { padding-top: 38px; margin-top: 38px; border-top: 1px solid var(--rule); }
+  h2 { font-size: clamp(25px, 2.4vw, 34px); font-weight: 780; line-height: 1.36; letter-spacing: -.04em; }
+  section > p { color: var(--subtle); margin-top: 15px; font-size: 18px; line-height: 1.85; }
+}
+
+.next-case {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: clamp(48px, 5vw, 76px);
+  a { font-weight: 660; }
+  a:hover { color: var(--gold); }
+  a:last-child {
+    font-size: clamp(28px, 3.2vw, 50px);
+    letter-spacing: -.035em;
+    text-align: right;
+    line-height: 1.32;
+    .icon { display: inline-block; vertical-align: middle; color: var(--gold); width: 1em; }
+  }
+  span { display: block; font-size: 15px; color: var(--gray); letter-spacing: -.02em; margin-bottom: 6px; }
+}
+
+@include v.below(phone) {
+  .case-banner {
+    .wrap { grid-template-columns: 1fr; gap: 36px; padding-block: 40px; }
+    h1 { font-size: min(14.5vw, 88px); margin-block: 13px 10px; }
+  }
+  .case-layout {
+    display: block;
+    padding-block: 38px 62px;
+    aside { position: static; margin-bottom: 38px; }
+    nav {
+      display: flex;
+      border-left: 0;
+      border-bottom: 1px solid var(--rule);
+      a { flex: 1; text-align: center; margin: 0 0 -1px; padding: 10px 0; border: 0; border-bottom: 3px solid transparent; }
+    }
+    .tools { margin: 18px 0 6px; }
+    section { scroll-margin-top: 18px; }
+    section + section { padding-top: 26px; margin-top: 26px; }
+    section > p { font-size: 16px; line-height: 1.8; }
+  }
+  .next-case { flex-direction: column-reverse; align-items: flex-start; gap: 28px; }
+  .next-case a:last-child { text-align: left; }
+}
+
+@include v.below(small) {
+  .project-header { gap: 4px; }
+  .project-header .back { gap: 5px; font-size: 13px; }
+  .project-header .icon-button { width: 36px; }
+}

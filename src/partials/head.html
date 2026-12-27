@@ -1,0 +1,26 @@
+<!--
+파일명: head.html
+경로: src/partials/head.html
+목적: 공통 공유 이미지, 글꼴과 첫 화면 테마를 설정함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<meta property="og:image" content="https://artiordex.github.io/images/shiwoo-portfolio.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="민시우의 디자인, 컨설팅, 개발 포트폴리오와 대표 프로젝트 카드" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon/sparrow.png" type="image/png" sizes="64x64" />
+    <link rel="preload" href="/fonts/ShiwooText.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // 모듈 초기화 전의 레이아웃만 예약하고 불러오지 못하면 정적 메뉴를 복구함
+      document.documentElement.classList.add("preparing");
+      document.addEventListener("DOMContentLoaded", () => {
+        document.documentElement.classList.remove("preparing");
+      }, { once: true });
+      try {
+        if (localStorage.getItem("shiwoo-theme") === "dark") document.documentElement.dataset.theme = "dark";
+        if (localStorage.getItem("shiwoo-motion") === "off") document.documentElement.dataset.motion = "off";
+      } catch {}
+    </script>

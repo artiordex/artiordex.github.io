@@ -1,0 +1,89 @@
+<!--
+파일명: index.html
+경로: projects/agape-care/index.html
+목적: AgapeCare의 과제와 설계 판단, 동작 예시를 설명함
+작성자: AI전략팀
+작성일: 2026-12-25
+수정일: 2026-12-25
+-->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14213d" />
+    <title>AgapeCare — 같은 일정도 보는 사람에 따라 다르게 · 민시우</title>
+    <meta name="description" content="AgapeCare는 요양원 운영과 보호자 안내를 연결합니다. 프로그램 하나를 예로 들어 담당 직원과 보호자에게 각각 어떤 정보가 필요한지 살펴봅니다." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="AgapeCare — 같은 일정도 보는 사람에 따라 다르게 · 민시우" />
+    <meta property="og:description" content="AgapeCare는 요양원 운영과 보호자 안내를 연결합니다. 프로그램 하나를 예로 들어 담당 직원과 보호자에게 각각 어떤 정보가 필요한지 살펴봅니다." />
+    <meta property="og:url" content="https://artiordex.github.io/projects/agape-care/" />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/scss/project.scss" />
+  </head>
+  <body>
+    <!-- partial:icons -->
+    <!-- partial:project-header -->
+    <main id="main">
+      <div class="case-banner">
+        <div class="wrap">
+          <div>
+            <p class="case-category">업무 컨설팅 · 시스템 개발</p>
+            <h1 lang="en">AgapeCare</h1>
+            <p class="case-lead">같은 일정도 보는 사람에 따라 다르게</p>
+            <a class="pill primary" href="#try">직접 체험하기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <div class="cover"><img data-art src="/images/agape-care.svg" width="640" height="358" alt="" /></div>
+        </div>
+      </div>
+      <div class="wrap case-layout">
+        <aside>
+          <nav aria-label="프로젝트 목차">
+            <a href="#question">문제</a>
+            <a href="#solution">설계</a>
+            <a href="#try">체험</a>
+            <a href="#review">검증</a>
+          </nav>
+          <p class="tools">Next.js · NestJS · TypeScript · PostgreSQL</p>
+          <a id="repository" class="text-link" href="https://github.com/artiordex/agape-care" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </aside>
+        <article>
+          <section id="question">
+            <h2>어떤 문제였나요?</h2>
+            <p>요양원에서 오후에 정원 가꾸기 수업을 엽니다. 담당 직원은 참여 인원에 맞춰 재료를 준비해야 하고, 보호자는 가족이 오늘 무엇을 했는지 궁금합니다. 하나의 일정으로 두 가지 일을 어떻게 도울 수 있을까요?</p>
+          </section>
+          <section id="solution">
+            <h2>프로그램을 준비하는 일과 소식을 전하는 일</h2>
+            <p>AgapeCare에는 직원이 프로그램과 참여 기록을 관리하는 화면과 가족에게 소식을 전하는 화면이 있습니다. 같은 활동을 두고 운영에 필요한 준비 사항과 가족에게 전달할 내용을 구분하는 방식으로 예시를 구성했습니다.</p>
+          </section>
+          <section id="try">
+            <h2>직접 체험하기</h2>
+            <p>가상 프로그램의 안내를 읽는 사람을 바꿔 보세요. 실제 입소자 정보는 사용하지 않습니다.</p>
+            <div class="demo" hidden>
+              <p>정원 가꾸기 · 오후 2시</p>
+              <label for="reader">안내를 읽는 사람</label>
+              <select id="reader">
+                <option value="staff">담당 직원</option>
+                <option value="family">보호자</option>
+                <option value="public">홈페이지 방문자</option>
+              </select>
+              <output id="notice" for="reader"></output>
+            </div>
+            <noscript>이 예시를 조작하려면 JavaScript가 필요합니다. 아래에서 결과를 확인할 수 있습니다.</noscript>
+          </section>
+          <section id="review">
+            <h2>결과 읽기</h2>
+            <p>직원은 준비물과 참여 인원을, 보호자는 활동 소식을, 홈페이지 방문자는 프로그램 소개를 확인합니다. 화면에 필요한 항목을 정할 때는 각자 이 정보를 보고 무엇을 할지부터 묻습니다.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap next-case">
+        <a href="/#work">전체 프로젝트</a>
+        <a href="/projects/vector-engine/"><span>다음 프로젝트</span> vector-engine <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </footer>
+    <script type="module" src="/src/scripts/project.ts"></script>
+  </body>
+</html>

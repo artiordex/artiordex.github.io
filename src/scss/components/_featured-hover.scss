@@ -1,0 +1,65 @@
+/*
+파일명: _featured-hover.scss
+경로: src/scss/components/_featured-hover.scss
+목적: 대표 작업 일곱 개의 표지에 반응을 더함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-28
+*/
+@mixin effects {
+  // 움직이는 도형의 바깥 그룹을 조작해 자동 재생의 위치와 속도를 유지함
+  .search-sweep { animation: hover-local-vllm 1.12s ease-in-out infinite; }
+  .search-glint { animation: hover-glint .7s ease infinite; }
+  .insight-bars > g {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: hover-insight .83s ease-in-out infinite;
+    @for $i from 2 through 4 {
+      &:nth-child(#{$i}) { animation-delay: 65ms * ($i - 1); }
+    }
+  }
+  .curve, .trade-path { animation: hover-draw 1.05s cubic-bezier(.26,.65,.24,1) infinite; }
+  .booking-hour { animation: hover-connectwon .92s cubic-bezier(.25,.68,.27,1.07) infinite; }
+  .booking-day { animation: hover-day .95s ease-in-out infinite; }
+  .folder-back { animation: hover-ars-archive 1s ease-in-out infinite; transform-origin: 294px 191px; }
+  .folder-front { animation: hover-file 1s ease-in-out infinite; transform-origin: 340px 181px; }
+  .gateway-core { animation: hover-kmcp .9s ease-in-out infinite; }
+  .gateway-nodes use {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hover-node .64s ease-in-out infinite;
+    @for $i from 2 through 6 {
+      &:nth-child(#{$i}) { animation-delay: 68ms * ($i - 1); }
+    }
+  }
+  .care-beat { animation: hover-agape-care 1s ease-in-out infinite; }
+  .care-task {
+    animation: hover-check .51s ease infinite;
+    &:nth-of-type(2) { animation-delay: .14s; }
+    &:nth-of-type(3) { animation-delay: .28s; }
+  }
+  .vector-turn { transform-origin: 320px 179px; animation: hover-vector-engine 1.1s ease-in-out infinite; }
+}
+
+@keyframes hover-local-vllm {
+  26% { translate: -65px -22px; }
+  58% { translate: 30px -32px; }
+  81% { translate: -12px 4px; }
+}
+@keyframes hover-glint { 35% { opacity: 0; } 65% { translate: 12px -8px; } }
+@keyframes hover-insight { 23% { scale: 1 .23; } 68% { scale: 1 1.07; } }
+@keyframes hover-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hover-connectwon { to { rotate: 360deg; } }
+@keyframes hover-day { 24% { translate: 0 -42px; } 60% { translate: 50px -42px; } }
+@keyframes hover-ars-archive { 42% { translate: -45px 5px; rotate: -10deg; } 74% { translate: 5px 1px; } }
+@keyframes hover-file { 52% { translate: 44px 8px; rotate: 9deg; } 82% { translate: -6px 1px; } }
+@keyframes hover-kmcp { 30% { translate: 0 -32px; } 60% { translate: 0 9px; } 79% { translate: 0 -4px; } }
+@keyframes hover-node { 28% { scale: .65; } 63% { scale: 1.13; } }
+@keyframes hover-agape-care { 19%, 55% { scale: 1.17; rotate: -5deg; } 35%, 72% { scale: .92; } }
+@keyframes hover-check { 38% { translate: 16px; } }
+@keyframes hover-vector-engine {
+  0% { transform: scaleY(1) rotate(0); }
+  25% { transform: scaleY(.62) rotate(-69deg); }
+  72% { transform: scaleY(.62) rotate(-293deg); }
+  100% { transform: scaleY(1) rotate(-360deg); }
+}

@@ -1,0 +1,92 @@
+<!--
+파일명: index.html
+경로: projects/vector-engine/index.html
+목적: vector-engine의 과제와 설계 판단, 동작 예시를 설명함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-22
+-->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14213d" />
+    <title>vector-engine — 화살표로 확인하는 검색 순위 · 민시우</title>
+    <meta name="description" content="문장을 숫자 배열로 바꾸면 방향이 얼마나 비슷한지 비교할 수 있습니다. 비교 기준이 되는 화살표를 돌려 보세요. 코사인 거리가 작을수록 기준과 방향이 가깝습니다." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="vector-engine — 화살표로 확인하는 검색 순위 · 민시우" />
+    <meta property="og:description" content="문장을 숫자 배열로 바꾸면 방향이 얼마나 비슷한지 비교할 수 있습니다. 비교 기준이 되는 화살표를 돌려 보세요. 코사인 거리가 작을수록 기준과 방향이 가깝습니다." />
+    <meta property="og:url" content="https://artiordex.github.io/projects/vector-engine/" />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/scss/project.scss" />
+  </head>
+  <body>
+    <!-- partial:icons -->
+    <!-- partial:project-header -->
+    <main id="main">
+      <div class="case-banner">
+        <div class="wrap">
+          <div>
+            <p class="case-category">C++ · Rust 개발</p>
+            <h1 lang="en">vector-engine</h1>
+            <p class="case-lead">화살표로 확인하는 검색 순위</p>
+            <a class="pill primary" href="#try">직접 체험하기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <div class="cover"><img data-art src="/images/vector-engine.svg" width="640" height="358" alt="" /></div>
+        </div>
+      </div>
+      <div class="wrap case-layout">
+        <aside>
+          <nav aria-label="프로젝트 목차">
+            <a href="#question">문제</a>
+            <a href="#solution">설계</a>
+            <a href="#try">체험</a>
+            <a href="#review">검증</a>
+          </nav>
+          <p class="tools">C++ · Rust</p>
+          <a id="repository" class="text-link" href="https://github.com/artiordex/vector-engine" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </aside>
+        <article>
+          <section id="question">
+            <h2>어떤 문제였나요?</h2>
+            <p>비슷한 문장을 찾는 도구가 예상과 다른 결과를 내놓을 때, 문장을 숫자로 변환하는 과정과 가까운 값을 찾는 계산 중 어디부터 확인해야 할까요?</p>
+          </section>
+          <section id="solution">
+            <h2>검색 엔진을 화살표 세 개로 시험합니다.</h2>
+            <p>문장을 숫자 배열로 바꾸면 방향이 얼마나 비슷한지 비교할 수 있습니다. 비교 기준이 되는 화살표를 돌려 보세요. 코사인 거리가 작을수록 기준과 방향이 가깝습니다.</p>
+            <p>오른쪽, 위쪽, 왼쪽을 가리키는 벡터를 준비합니다. 두 방향이 같을 때 코사인 거리는 0, 직각일 때 1, 정반대일 때 2가 됩니다.</p>
+          </section>
+          <section id="try">
+            <h2>직접 체험하기</h2>
+            <p>슬라이더로 기준 화살표를 돌려 보세요. 방향이 가까운 순서로 세 벡터를 정렬합니다.</p>
+            <div class="demo" hidden>
+              <label for="angle">방향 비교 예시 <b id="degrees">0°</b></label>
+              <input type="range" id="angle" min="0" max="180" step="5" value="0" />
+              <div class="comparison">
+                <svg viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+                  <path d="M10 82H150M80 82V12M13 82A67 67 0 0 1 147 82" stroke-dasharray="4 4" opacity=".65"/>
+                  <path id="needle" d="M80 82h59m-10-10 11 10-11 10" stroke="#fca311" stroke-width="6" stroke-linejoin="round" />
+                  <circle cx="80" cy="82" r="5" fill="currentColor"/>
+                </svg>
+                <output id="ranking" for="angle"></output>
+              </div>
+            </div>
+            <noscript>이 예시를 조작하려면 JavaScript가 필요합니다. 아래에서 결과를 확인할 수 있습니다.</noscript>
+          </section>
+          <section id="review">
+            <h2>결과 읽기</h2>
+            <p>기준이 0°일 때는 오른쪽이, 180°일 때는 왼쪽이 맨 앞에 옵니다. 90°에서 위쪽이 첫 번째이고 나머지 두 방향의 거리는 모두 1입니다. 이렇게 하면 문장 모델을 거치지 않고 정렬부터 검증할 수 있습니다.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap next-case">
+        <a href="/#work">전체 프로젝트</a>
+        <a href="/projects/local-vllm/"><span>다음 프로젝트</span> local-vllm <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </footer>
+    <script type="module" src="/src/scripts/project.ts"></script>
+  </body>
+</html>

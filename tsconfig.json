@@ -1,55 +1,23 @@
-/**
- * tsconfig.json - TypeScript 컴파일 및 경로 설정 파일
- */
+/*
+파일명: tsconfig.json
+경로: tsconfig.json
+목적: 브라우저 코드와 소개 영상 렌더러를 함께 타입 검사함
+작성자: AI전략팀
+작성일: 2025-12-12
+수정일: 2026-12-28
+*/
 {
   "compilerOptions": {
-    // 최신 JS 문법 기준
     "target": "ESNext",
     "module": "ESNext",
-
-    // 브라우저 환경 라이브러리
-    "lib": ["ESNext", "dom", "dom.iterable"],
-
-    // Vite 번들러 기준 모듈 해석
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "moduleResolution": "bundler",
-
-    // 절대 경로 기준점
-    "baseUrl": ".",
-
-    // import 경로 alias
-    "paths": {
-      "@/*": ["src/*"],
-      "@scripts/*": ["src/scripts/*"],
-      "@data/*": ["src/data/*"],
-      "@components/*": ["src/scripts/components/*"],
-      "@sections/*": ["src/scripts/sections/*"],
-      "@utils/*": ["src/scripts/utils/*"],
-      "@animations/*": ["src/scripts/animations/*"],
-      "@scss/*": ["src/scss/*"]
-    },
-
-    // CommonJS 호환
-    "esModuleInterop": true,
-
-    // JSON import 허용
     "resolveJsonModule": true,
-
-    // 타입 안정성 강화
     "strict": true,
-    "noImplicitAny": true,
-    "strictNullChecks": true,
-
-    // 라이브러리 타입 체크 생략
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "skipLibCheck": true,
-
-    // 파일명 대소문자 일관성 유지
     "forceConsistentCasingInFileNames": true
   },
-
-  // 컴파일 대상
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "src/data/**/*.json"
-  ]
+  "include": ["src/**/*.ts", "scripts/*.ts"]
 }

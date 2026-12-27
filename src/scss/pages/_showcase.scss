@@ -1,0 +1,25 @@
+/*
+파일명: _showcase.scss
+경로: src/scss/pages/_showcase.scss
+목적: 포트폴리오 제목과 모아보기 링크을 배치함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+*/
+
+@use "../abstracts/viewport" as v;
+
+.work { padding-top: clamp(48px, 4.65vw, 80px); }
+.work-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(30px, 3vw, 44px);
+}
+
+@include v.below(phone) {
+  .work { padding-top: 45px; }
+  .work-head { gap: 8px; margin-bottom: 22px; }
+  .work-head .text-link { font-size: 14px; gap: 4px; white-space: nowrap; }
+}

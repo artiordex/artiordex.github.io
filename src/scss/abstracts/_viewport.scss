@@ -1,0 +1,20 @@
+/*
+파일명: _viewport.scss
+경로: src/scss/abstracts/_viewport.scss
+목적: 화면 크기에 따라 공통 레이아웃을 전환함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-25
+*/
+
+@use "sass:map";
+
+$widths: (wide: 1100px, tablet: 880px, phone: 740px, small: 420px, compact: 360px);
+
+@mixin below($size) {
+  @media (max-width: map.get($widths, $size)) { @content; }
+}
+
+@mixin above($size) {
+  @media (width > #{map.get($widths, $size)}) { @content; }
+}

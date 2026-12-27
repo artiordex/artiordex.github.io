@@ -1,0 +1,288 @@
+/*
+파일명: expertise.scss
+경로: src/scripts/animations/expertise.scss
+목적: 세 편의 영상 표지와 선택한 영상의 확대 화면 및 자막을 배치함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-28
+*/
+@use "../../scss/abstracts/viewport" as v;
+
+.expertise:has(.skill-show) {
+  --ink: var(--white);
+  color: var(--ink);
+  background: var(--navy);
+  overflow-x: clip;
+}
+.skill-show {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px clamp(22px, 3.4vw, 52px);
+  margin-top: clamp(30px, 3.6vw, 56px);
+  overflow-anchor: none;
+  isolation: isolate;
+  @include v.below(phone) { grid-template-columns: minmax(0, 1fr); }
+}
+.skill-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: clamp(14px, 1.25vw, 20px);
+  min-width: 0;
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: .42em;
+    margin: 0;
+    font-size: clamp(19px, 1.9vw, 27px);
+    letter-spacing: -.035em;
+    font-weight: 750;
+  }
+  h3 svg {
+    width: 1.06em;
+    height: 1.06em;
+    stroke: var(--gold);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.9;
+    fill: none;
+  }
+  @include v.below(phone) {
+    h3 { font-size: 23px; }
+  }
+}
+.skill-frame {
+  position: relative;
+  transform-origin: top left;
+  container-type: inline-size;
+}
+.skill-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff9ed;
+  &:focus-visible { outline-color: var(--gold); }
+
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+}
+:is(.skill-play, .skill-still) .skill-symbol {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  display: grid;
+  place-items: center;
+  width: clamp(38px, 14%, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 3px 12px #14213d38, 0 0 0 2px #fff9ed;
+  &::before {
+    content: "";
+    width: 31%;
+    height: 37%;
+    margin-left: 6%;
+    background: var(--navy);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+}
+.skill-play {
+  &[data-playing] .skill-symbol { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .skill-symbol { transition: transform .2s ease; }
+    &:is(:hover, :focus-visible) .skill-symbol { transform: scale(1.08); }
+  }
+}
+.skill-stage:nth-of-type(2):not(.is-current) .skill-symbol {
+  left: 5%;
+  right: auto;
+}
+.skill-subtitle, .skill-frozen-line {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92%;
+  padding: .3em .7em;
+  border-radius: .4em;
+  background: #14213df2;
+  color: white;
+  font-size: clamp(14px, 2.75cqi, 24px);
+  font-weight: 570;
+  line-height: 1.36;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+  pointer-events: none;
+  &:lang(ja), &:lang(zh-CN) { word-break: normal; }
+  &:empty { display: none; }
+  @container (width < 400px) {
+    bottom: 2%;
+    padding: .18em .55em;
+    font-size: clamp(12px, 4cqi, 14px);
+    line-height: 1.25;
+  }
+}
+
+.skill-close {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: white;
+  background: #ffffff1c;
+  &:is(:hover,:focus-visible) { color: var(--navy); background: var(--gold); }
+  &:focus-visible { outline-color: var(--gold); }
+}
+
+.skill-show[data-expanded] {
+  --gutter: clamp(24px, 2.6vw, 40px);
+  // 작은 두 편의 제목과 간격이 차지하는 세로 56px를 16:9 가로 폭으로 환산함
+  grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--gutter) - 100px) / 3));
+  gap: 24px var(--gutter);
+  .skill-caption { display: none; }
+  .skill-stage {
+    grid-column: 2;
+    grid-template-rows: 28px auto;
+    gap: 12px;
+    scroll-margin-top: 12px;
+    &:not(.is-current) {
+      h3 { font-size: clamp(16px, 1.6vw, 21px); }
+      .skill-symbol { width: clamp(25px, 14%, 44px); }
+    }
+  }
+  .is-current {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    grid-template-rows: 36px auto;
+    z-index: 1;
+    h3 { padding-right: 46px; }
+    .skill-play .skill-symbol { top: 7%; right: 4%; bottom: auto; }
+  }
+  @include v.below(phone) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+    .skill-stage {
+      grid-column: auto;
+      gap: 7px;
+      &:not(.is-current) {
+        h3 { font-size: clamp(13px, 3.9vw, 18px); }
+        .skill-play { border-radius: 9px; }
+      }
+    }
+    .is-current {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      gap: 12px;
+    }
+  }
+}
+.skill-departing {
+  position: absolute;
+  pointer-events: none;
+}
+.skill-caption, .skill-departing {
+  padding: clamp(16px, 1.6vw, 24px);
+  background: #ffffff10;
+  border-radius: 14px;
+  text-wrap: pretty;
+  &:lang(ja), &:lang(zh-CN) { word-break: normal; }
+  h4 {
+    margin: 0 0 8px;
+    font-size: clamp(17px, 1.35vw, 21px);
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -.03em;
+  }
+  p {
+    min-height: 5.1em;
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.7;
+    color: #dfe4ed;
+  }
+}
+.skill-stage > [role=status] {
+  font-size: 14px;
+  color: #ffbc4e;
+  &:empty { position: absolute; }
+}
+
+.skill-show { align-content: start; grid-auto-rows: max-content; }
+.skill-stage h3 {
+  transform-origin: top left;
+  font-weight: 820;
+  letter-spacing: -.055em;
+  svg { flex: none; }
+}
+.skill-print, .skill-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.skill-print {
+  fill: var(--navy);
+  font-family: inherit;
+  font-weight: 820;
+  text-anchor: middle;
+  text { letter-spacing: -.055em; }
+}
+.skill-still {
+  border-radius: 14px;
+  overflow: hidden;
+  canvas, img { display: block; width: 100%; height: 100%; }
+}
+.skill-show[data-expanded] .is-current {
+  h3 { padding-right: 94px; font-size: clamp(19px, 1.9vw, 27px); }
+  @include v.below(phone) { h3 { font-size: clamp(17px, 5vw, 23px); } }
+}
+.skill-show[data-expanded] .skill-stage:not(.is-current) h3 {
+  font-size: clamp(15px, 1.45vw, 21px);
+  @include v.below(phone) { font-size: clamp(12px, 3.6vw, 18px); }
+}
+.skill-control-still {
+  @extend .skill-close;
+  pointer-events: none;
+  z-index: 2;
+}
+.skill-volume {
+  @extend .skill-close;
+  right: 48px;
+  .sound-off { display: none; }
+  &[data-muted] {
+    .sound-off { display: inline; }
+    .sound-on { display: none; }
+  }
+  &:disabled { opacity:.64; cursor: default; }
+}
+.skill-notice {
+  position: absolute;
+  top: 60px;
+  left: 10px;
+  max-width: 80%;
+  font-size: 13px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  color: white;
+  background: #14213de8;
+  pointer-events: none;
+  &:empty { padding: 0; }
+}

@@ -1,0 +1,49 @@
+<!--
+파일명: journal.html
+경로: src/partials/journal.html
+목적: 포트폴리오에서 공개할 작업 노트와 일상 노트를 관리함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+-->
+      <section class="wrap section notes" id="method" aria-labelledby="notes-title">
+        <div>
+          <h2 class="title" id="notes-title" lang="en">Journal<span>.</span></h2>
+          <p>일하며 만난 질문과 오래 기억하고 싶은 일상을 씁니다.</p>
+        </div>
+        <div class="note-list">
+          <h3 id="journal-work"><a href="/journal/work/" data-i18n>작업 노트<span lang="en">Page ↗</span></a></h3>
+          <details>
+            <summary><span>기획</span>월요일 아침의 마지막 클릭</summary>
+            <p id="note-meeting">“혹시 이런 것도 자동으로 되나요?” 매주 월요일마다 다섯 기관의 자료를 확인하고 보고서를 만드는 일을 예로 들어 볼게요.</p>
+            <p>먼저 수집, 정리, 보고로 일을 나눕니다. 어느 기관에서 무엇을 모을지, 언제 보고서가 필요한지 정합니다. 다음 월요일 오전 9시, 새로 올라온 자료만 담은 보고서가 준비되면 더는 버튼을 누를 필요가 없습니다.</p>
+            <a class="journal-ref" href="/inside/?view=design">주간 보고서 자동화 체험하기</a>
+          </details>
+          <details>
+            <summary><span>디자인</span>같은 문장이 두 번 나오면 출처도 두 개일까?</summary>
+            <p id="note-citations">local-vllm에서 찾은 일곱 개의 검색 결과 중 두 문장이 같은 문단에서 왔다고 해 볼게요. 번호가 둘이면 읽는 사람은 근거도 두 개라고 생각할 수 있습니다.</p>
+            <p>문서, 판본, 문단 위치, 본문이 모두 같을 때만 인용 번호를 합쳤습니다. 일곱 개의 검색 결과가 여섯 개의 인용으로 정리됐습니다. 문서나 판본을 알 수 없다면 따로 표시합니다.</p>
+          </details>
+          <details>
+            <summary><span>컨설팅</span>언제 AI가 답을 쓰지 않아도 될까?</summary>
+            <p id="note-sources">“그 기준이 어디 적혀 있죠?”라는 질문에 필요한 건 원문이 있는 곳입니다. 요약문을 먼저 건네면 담당자는 결국 문서를 다시 찾아 대조하게 됩니다.</p>
+            <p>그래서 자료를 찾는 과정과 답변을 만드는 과정을 분리했습니다. 출처만 필요하면 문서 검색에서 마치고, 설명이나 초안이 필요할 때 생성 모델을 호출합니다.</p>
+          </details>
+          <details>
+            <summary><span>개발</span>검색 결과의 순위를 어떻게 확인할까?</summary>
+            <p id="note-ranking">vector-engine을 점검할 때는 방향이 뚜렷한 화살표 세 개부터 넣어 봅니다. 오른쪽을 기준으로 같은 방향, 직각, 정반대 방향의 코사인 거리는 각각 0, 1, 2입니다.</p>
+            <p>가까운 두 개를 요청하면 오른쪽과 위쪽이 차례로 나와야 합니다. 기준을 반대로 바꿔 왼쪽이 첫 번째가 되는지 확인하면 모델 없이도 정렬 순서를 검증할 수 있습니다.</p>
+          </details>
+        </div>
+        <div class="note-list">
+          <h3 id="journal-life"><a href="/journal/life/" data-i18n>일상 노트<span lang="en">Page ↗</span></a></h3>
+          <details>
+            <summary><span>기록</span>배운 것을 내 말로 정리하는 습관</summary>
+            <p id="note-reading">책을 덮거나 강의를 다 듣고 나면 노트를 펴고, 방금 배운 내용을 누군가에게 설명하듯 써 봅니다. 쓰다가 자꾸 막히는 대목이 있으면 그 부분을 다시 찾아봅니다.</p>
+          </details>
+          <details>
+            <summary><span>일상</span>자전거에서 내려 잠깐 멈춘 곳</summary>
+            <p id="note-ride">자전거를 타거나 산에 오르는 날엔 얼마나 멀리 갔는지보다 어디서 쉬었는지, 그때 무엇이 눈에 들어왔는지를 남기려 합니다.</p>
+          </details>
+        </div>
+      </section>

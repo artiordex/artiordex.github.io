@@ -1,0 +1,106 @@
+<!--
+파일명: studio.html
+경로: src/partials/studio.html
+목적: 직접 만드는 이유를 담은 메모와 고객의 질문을 연결함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+-->
+<defs>
+  <pattern id="graph-paper" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M0 24V0H24" fill="none" stroke="#14213d" stroke-width="1" opacity=".28"/>
+  </pattern>
+  <pattern id="fleck" width="19" height="23" patternUnits="userSpaceOnUse">
+    <path fill="none" stroke="#715028" opacity=".3" stroke-width=".7" d="M0 1l3 1m5 5l1 -1M16 18l1 1M11 22h-2M1 14l.5 2"/>
+  </pattern>
+  <linearGradient id="pulp" x2=".85" y2="1">
+    <stop stop-color="#fff7de"/><stop offset=".44" stop-color="#eddbb9"/><stop offset=".49" stop-color="#e7cfaa"/>
+    <stop offset=".505" stop-color="#fff4d9"/><stop offset="1" stop-color="#f3e0bc"/>
+  </linearGradient>
+  <path id="tear" d="M-176 -105L-120 -107 -118 -103 -101 -104 -59 -105 -28 -101 3 -105 65 -104 79 -108 172 -107 174 -60 171 -45 177 -40 173 18 176 36 173 101 152 105 147 101 95 104 65 99 59 105 40 103 32 108 20 102 -23 103 -29 98 -39 106 -107 99 -141 107 -175 104 -170 47 -177 40 -172 9 -175 -50 -170 -68Z"/>
+  <g id="pin-hole">
+    <circle fill="var(--sheet)" r="7"/><path d="M-7 0A7 7 0 0 1 7 0" stroke="#513311" fill="none" opacity=".4" stroke-width="2.5"/>
+  </g>
+  <path id="paper-tape" d="M-56 -16H58L54 -11 59 -6 54 2 57 7 51 10 57 17H-61L-57 15 -61 9 -56 2 -60 -5 -54 -11Z" fill="#daa154" opacity=".65"/>
+  <clipPath id="pen-reveal"><rect id="pen-width" x="-6" y="-12" width="192" height="90"/></clipPath>
+  <path id="small-star" d="M-18 0H18M0 -18V18M-13 -13L13 13M-13 13L13 -13" stroke="#fca311" stroke-width="7" fill="none"/>
+</defs>
+<g id="thought-space" opacity="0">
+  <g id="threads" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <path/><path/><path/><path/>
+  </g>
+  <g id="question-title" text-anchor="middle">
+    <g id="pen-word" fill="currentColor" text-anchor="start" font-size="48" font-weight="900" letter-spacing="-2">
+      <title id="what-if">What if?</title>
+      <g id="pen-print" clip-path="url(#pen-reveal)">
+        <text y="42" textLength="43" lengthAdjust="spacingAndGlyphs">W</text>
+        <text x="44" y="42" textLength="31" lengthAdjust="spacingAndGlyphs">H</text>
+        <text id="pen-if" x="76" y="42" textLength="106" lengthAdjust="spacingAndGlyphs">AT IF?</text>
+        <g id="pen-why" opacity="0">
+          <text x="76" y="42" textLength="32" lengthAdjust="spacingAndGlyphs">Y</text>
+          <text x="109" y="42" textLength="23" lengthAdjust="spacingAndGlyphs">?</text>
+        </g>
+      </g>
+      <rect id="type-caret" width="2.5" height="36" y="7" fill="#fca311" opacity="0"/>
+      <path id="highlighter" d="M0 52H182" pathLength="1" stroke-dasharray="1" stroke="#fca311" stroke-width="4"/>
+    </g>
+    <text id="idea-question" font-size="39" y="155" letter-spacing="-1.8" font-weight="780">왜 기획부터 코드까지 직접 할까요?</text>
+    <text id="idea-answer" font-size="32" y="207" letter-spacing="-1.3" font-weight="570">만들어 써 봐야 놓친 게 보이거든요.</text>
+  </g>
+  <g id="papers" fill="#14213d">
+    <g><g id="memo-plan">
+      <use href="#tear" x="6" y="9" fill="#59371a" opacity=".17"/>
+      <use href="#tear" fill="url(#pulp)"/>
+      <use href="#tear" fill="url(#fleck)"/>
+      <use href="#tear" fill="url(#graph-paper)"/>
+      <text font-size="28" font-weight="800" x="-139" y="-40" letter-spacing="-.7">무엇부터 풀까?</text>
+      <path d="M-118 41C-45 48 -68 8 -27 9S44 95 119 -40" fill="none" stroke="#14213d" stroke-dasharray="5 9" stroke-linecap="round" stroke-width="4"/>
+      <circle cx="-118" cy="41" r="13" fill="#fca311" stroke="#14213d" stroke-width="3"/>
+      <circle cx="-27" cy="9" r="9" fill="#fff4de" stroke="#14213d" stroke-width="3"/>
+      <circle cx="47" cy="42" r="9" fill="#fff4de" stroke="#14213d" stroke-width="3"/>
+      <use href="#small-star" x="119" y="-40"/>
+      <use href="#paper-tape" transform="translate(-37 -103) rotate(6)"/>
+    </g></g>
+    <g><g id="memo-build">
+      <use href="#tear" x="6" y="9" fill="#59371a" opacity=".2"/>
+      <use href="#tear" fill="#202024"/>
+      <use href="#tear" fill="url(#speckle)"/>
+      <g fill="#fff4de" font-size="25" font-weight="620">
+        <text x="-140" y="-50"><tspan fill="#ffb32c">function</tspan> solve() {</text>
+        <text x="-113" y="-12">const idea = ask()</text>
+        <text x="-113" y="26"><tspan fill="#ffb32c">return</tspan> build(idea)</text>
+        <text x="-140" y="64">}</text>
+      </g>
+      <use href="#small-star" x="127" y="-58"/>
+    </g></g>
+    <g><g id="memo-ask">
+      <use href="#tear" x="6" y="9" fill="#59371a" opacity=".2"/>
+      <use href="#tear" fill="#ffc459"/>
+      <use href="#tear" fill="url(#fleck)"/>
+      <use href="#pin-hole" x="-150" y="-75"/><use href="#pin-hole" x="-150" y="-36"/>
+      <use href="#pin-hole" x="-150" y="3"/><use href="#pin-hole" x="-150" y="42"/><use href="#pin-hole" x="-150" y="81"/>
+      <g font-size="28" font-weight="790" letter-spacing="-.7">
+        <text x="-69" y="-42">누가 쓰지?</text>
+        <text x="-69" y="11">어디서 막히지?</text>
+        <text x="-69" y="64">왜 그럴까?</text>
+      </g>
+      <path stroke="#14213d" fill="none" stroke-width="3" d="M-107 -63h21v21h-21zm0 53h21v21h-21zm0 53h21v21h-21z"/>
+      <path stroke="#14213d" fill="none" stroke-width="4" d="M-107 -58l9 10 24 -31M-107 -5l9 10 24 -31M-107 48l9 10 24 -31"/>
+    </g></g>
+  </g>
+</g>
+<g id="studio" opacity="0" fill="#101f39">
+  <g id="prototype-plane">
+    <rect x="-169" y="-93" width="355" height="211" fill="#392610" opacity=".19"/>
+    <rect x="-178" y="-106" width="355" height="211" fill="url(#pulp)"/>
+    <rect x="-178" y="-106" width="355" height="211" fill="url(#graph-paper)"/>
+    <g id="draft-lines" stroke="#14213d" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-143 -73l85 -2M-143 -61h51" stroke-width="5"/>
+      <path d="M-143 -26l52 -1m-52 38h52m-52 38 52 1M-65 -40l203 -2v30l-203 1zM-65 -3h203l1 29 -204 -1zM-65 35l204 -1 -1 29H-65z"/>
+      <path d="M-52 -25h63m-63 36 64 1m-64 37h64M73 81l65 -1" stroke-width="5"/>
+      <path d="M35 -25q-28 29 1 37m-1 0 -6 -9m6 9 -10 3M35 12q-28 29 1 37m-1 0 -5 -9m5 9 -10 3" stroke="#e18100" stroke-width="4"/>
+    </g>
+    <path id="circle-note" d="M172 61C60 183 -216 137 -225 15S-43 -153 128 -121C253 -98 283 83 88 125" fill="none" stroke="#fca311" stroke-width="9" pathLength="1" stroke-dasharray="1"/>
+  </g>
+  <!-- partial:study -->
+</g>

@@ -1,0 +1,88 @@
+<!--
+파일명: index.html
+경로: projects/insight/index.html
+목적: Kinsight의 과제와 설계 판단, 동작 예시를 설명함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-25
+-->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14213d" />
+    <title>Kinsight — 가입자 수와 가입률을 구분하기 · 민시우</title>
+    <meta name="description" content="가입자 수만 보면 방문자가 많은 화면이 유리합니다. Kinsight에서 다루는 A/B 테스트를 예로 들어, 같은 행동을 기준으로 두 집단의 가입률 차이를 비교해 봤습니다." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Kinsight — 가입자 수와 가입률을 구분하기 · 민시우" />
+    <meta property="og:description" content="가입자 수만 보면 방문자가 많은 화면이 유리합니다. Kinsight에서 다루는 A/B 테스트를 예로 들어, 같은 행동을 기준으로 두 집단의 가입률 차이를 비교해 봤습니다." />
+    <meta property="og:url" content="https://artiordex.github.io/projects/insight/" />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/scss/project.scss" />
+  </head>
+  <body>
+    <!-- partial:icons -->
+    <!-- partial:project-header -->
+    <main id="main">
+      <div class="case-banner">
+        <div class="wrap">
+          <div>
+            <p class="case-category">데이터 컨설팅 · 시각화</p>
+            <h1 lang="en">Kinsight</h1>
+            <p class="case-lead">가입자 수와 가입률을 구분하기</p>
+            <a class="pill primary" href="#try">직접 체험하기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <div class="cover"><img data-art src="/images/insight.svg" width="640" height="358" alt="" /></div>
+        </div>
+      </div>
+      <div class="wrap case-layout">
+        <aside>
+          <nav aria-label="프로젝트 목차">
+            <a href="#question">문제</a>
+            <a href="#solution">설계</a>
+            <a href="#try">체험</a>
+            <a href="#review">검증</a>
+          </nav>
+          <p class="tools">Python · Pandas · SciPy · Statsmodels</p>
+          <a id="repository" class="text-link" href="https://github.com/artiordex/insight" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </aside>
+        <article>
+          <section id="question">
+            <h2>어떤 문제였나요?</h2>
+            <p>방문자가 1,000명인 화면에서 100명이 가입했고, 방문자가 500명인 화면에서는 60명이 가입했다고 가정해 볼게요. 어떤 화면에서 가입이 더 잘 일어났을까요?</p>
+          </section>
+          <section id="solution">
+            <h2>방문자 수가 다른 두 화면을 어떻게 비교할까요?</h2>
+            <p>가입자 수만 보면 방문자가 많은 화면이 유리합니다. Kinsight에서 다루는 A/B 테스트를 예로 들어, 같은 행동을 기준으로 두 집단의 가입률 차이를 비교해 봤습니다.</p>
+            <p>두 집단의 방문자 수를 분모로 두고 가입자 수를 나눕니다. 결과는 두 비율의 차이를 나타내는 퍼센트포인트(%p)로 읽습니다.</p>
+          </section>
+          <section id="try">
+            <h2>직접 체험하기</h2>
+            <p>B 화면의 가입자 수를 바꾸면서 A와 B의 가입률이 같아지는 지점을 찾아보세요.</p>
+            <div class="demo" hidden>
+              <p>계산 예시 · 가상 방문자 데이터</p>
+              <label for="signup">B 화면 가입자 수 <b id="signup-count">60명</b></label>
+              <input type="range" id="signup" min="0" max="100" value="60" />
+              <div class="bar-row">A <meter aria-label="A 화면 가입률(%)" min="0" max="20" value="10"></meter> <span>100 / 1,000명</span></div>
+              <div class="bar-row">B <meter aria-label="B 화면 가입률(%)" id="signup-bar" min="0" max="20" value="12"></meter> <span id="signup-label">60 / 500명</span></div>
+              <output for="signup" id="rate-result"></output>
+            </div>
+            <noscript>이 예시를 조작하려면 JavaScript가 필요합니다. 아래에서 결과를 확인할 수 있습니다.</noscript>
+          </section>
+          <section id="review">
+            <h2>결과 읽기</h2>
+            <p>B에서 50명이 가입하면 두 화면의 가입률은 모두 10%입니다. 60명이면 B가 2%p 높습니다. 이 차이만으로 화면의 효과라고 단정할 수는 없습니다. 실험 기간과 표본 크기, 집단을 나눈 방식도 살펴야 합니다.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap next-case">
+        <a href="/#work">전체 프로젝트</a>
+        <a href="/projects/connectwon/"><span>다음 프로젝트</span> ConnectWon <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </footer>
+    <script type="module" src="/src/scripts/project.ts"></script>
+  </body>
+</html>

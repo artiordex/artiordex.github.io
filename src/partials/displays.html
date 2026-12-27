@@ -1,0 +1,98 @@
+<!--
+파일명: displays.html
+경로: src/partials/displays.html
+목적: 맥북의 웹 시안과 가로 모니터의 슬라이드, 피벗 모니터의 에디터를 원화에 맞춰 배치함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+-->
+<g id="display-ink" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <clipPath id="slide-frame"><rect x="540" y="333" width="463" height="239"/></clipPath>
+  </defs>
+  <!-- 맥북 화면: 다섯 출처의 새 항목을 모아 주간 보고서로 전달함 -->
+  <g id="web-preview">
+    <path d="M57 333L359 343L374 519L70 524Z" fill="#fff5e3" stroke="#101f39" stroke-width="2"/>
+    <path d="M60 356L361 365" stroke="#101f39" stroke-width="2"/>
+    <g transform="translate(81 346) scale(.34)"><use href="#small-star"/></g>
+    <path d="M96 346l46 1M259 351h22m15 1h20m15 -3 13 .4m-13 4h13m-13 4 13 .2" stroke="#14213d" stroke-width="3"/>
+    <g id="web-scale" fill="#14213d">
+      <text x="86" y="417" font-family="Shiwoo Text, Pretendard, sans-serif" font-weight="920" font-size="40" letter-spacing="-2.2">Weekly<tspan fill="#fca311">.</tspan></text>
+      <g id="web-selection" fill="#fca311" stroke="#14213d" stroke-width="3">
+        <rect x="85" y="373" width="119" height="52" fill="none"/>
+        <rect x="80" y="368" width="10" height="10"/><rect x="199" y="368" width="10" height="10"/>
+        <rect x="80" y="420" width="10" height="10"/><rect x="199" y="420" width="10" height="10"/>
+      </g>
+    </g>
+    <g transform="translate(94 447) skewX(4)">
+      <path d="M0 0h98M0 10h59" stroke="#101f39" stroke-width="3"/>
+      <rect y="27" width="76" height="24" rx="12" fill="#101f39"/>
+      <path d="M18 39H55m-7 -7 7 7 -7 7" stroke="#fca311" fill="none" stroke-width="3"/>
+    </g>
+    <g transform="translate(222 375) skewX(4)" stroke="#101f39" stroke-width="2" fill="#101f39">
+      <rect x="6" y="6" width="126" height="123" rx="5" fill="#fca311"/>
+      <rect width="126" height="123" rx="5" fill="#fff9ed"/>
+      <path d="M0 0H126V26H0Z"/>
+      <text x="10" y="18" fill="#fff9ed" stroke="none" font-size="13" font-weight="800">주간 보고서</text>
+      <text x="12" y="43" stroke="none" font-size="10" font-weight="700">5개 출처</text>
+      <path d="M14 52H112" fill="none" stroke="#d5c9b5" stroke-width="1.4"/>
+      <g fill="#fca311" stroke="none">
+        <circle cx="22" cy="63" r="5"/><circle cx="43" cy="63" r="5"/><circle cx="63" cy="63" r="5"/>
+        <circle cx="83" cy="63" r="5"/><circle cx="104" cy="63" r="5"/>
+      </g>
+      <path d="M13 74H113" fill="none"/>
+      <text x="12" y="89" stroke="none" font-size="10.5" font-weight="760">새 항목만 정리</text>
+      <rect x="12" y="96" width="102" height="17" rx="8.5" fill="#ffde9f" stroke="none"/>
+      <text x="63" y="108" text-anchor="middle" stroke="none" font-size="9" font-weight="800">월요일 09:00</text>
+    </g>
+  </g>
+  <!-- 가로 모니터는 다섯 출처에서 새 항목을 모아 월요일 보고서로 보내는 흐름을 보여 줌 -->
+  <g id="slide-deck" fill="#101f39">
+    <rect x="538" y="331" width="466" height="241" fill="#fff5e3"/>
+    <g clip-path="url(#slide-frame)">
+      <path d="M567 354H619" stroke="#fca311" stroke-width="5"/>
+      <text x="989" y="359" font-size="12" font-weight="850" text-anchor="end" letter-spacing="1.6">WEEKLY REPORT</text>
+      <g id="slide-final">
+        <g id="slide-reveal">
+          <path d="M566 538H662Q690 538 690 513V486Q690 462 715 462H770Q797 462 797 435Q797 411 824 411H970" stroke="#101f39" stroke-width="4" fill="none"/>
+          <circle cx="567" cy="538" r="7" fill="#fff5e3" stroke="#101f39" stroke-width="4"/>
+          <circle cx="740" cy="462" r="7" fill="#fff5e3" stroke="#101f39" stroke-width="4"/>
+          <circle cx="970" cy="411" r="9" fill="#fca311" stroke="#101f39" stroke-width="4"/>
+          <g font-size="19" font-weight="780">
+            <text x="567" y="513">5개 출처</text>
+            <text x="716" y="502">새 항목</text>
+            <text x="976" y="451" text-anchor="end" font-size="16">월요일 09:00</text>
+          </g>
+          <rect id="chart-cover" y="394" width="456" height="162" fill="#fff5e3"/>
+        </g>
+        <text x="563" y="412" font-size="29" font-weight="850" letter-spacing="-1">주간 보고서 자동화</text>
+      </g>
+    </g>
+    <g id="slide-overview">
+      <rect x="421.5" y="345" width="89" height="64" fill="none" stroke="#c6ad96" stroke-width="5"/>
+      <rect x="421" y="420" width="91" height="65" fill="none" stroke="#ec8700" stroke-width="5"/>
+      <g clip-path="url(#slide-frame)">
+        <g id="slide-content">
+          <text x="565" y="410" font-size="29" font-weight="850" letter-spacing="-1.4">주간 보고서가 준비되는 과정</text>
+          <rect x="570" y="445" width="114" height="84" rx="5" fill="#101f39"/>
+          <rect x="718" y="445" width="114" height="84" rx="5" fill="#fff9ed" stroke="#101f39" stroke-width="3"/>
+          <rect x="866" y="445" width="114" height="84" rx="5" fill="#fca311" stroke="#101f39" stroke-width="3"/>
+          <path d="M684 487H716M832 487H865M705 477l10 10 -10 10M852 477l10 10 -10 10" fill="none" stroke="#101f39" stroke-width="3"/>
+          <g font-size="21" font-weight="800" text-anchor="middle">
+            <text x="626" y="495" fill="#fff9ed" font-size="19">5개 출처</text>
+            <text x="774" y="495" font-size="20">새 항목</text>
+            <text x="922" y="487" font-size="16">월요일</text>
+            <text x="922" y="510" font-size="16">09:00</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <circle id="chart-pulse" cx="970" cy="411" stroke="#ff9400" fill="none" stroke-width="5"/>
+  </g>
+  <!-- partial:editor -->
+  <g id="key-presses" transform="matrix(1 -.073 .39 .74 189 728)" fill="#fca311" stroke="#ffe4ad" stroke-width="1" opacity="0">
+    <path d="M74 32h18v11H74Z"/><path d="M163 16h18v11h-18Z"/>
+    <path d="M204 32h18v11h-18Z"/><path d="M90 48h18v11H90Z"/>
+    <path d="M263 32h39v11h-39Z"/>
+  </g>
+</g>

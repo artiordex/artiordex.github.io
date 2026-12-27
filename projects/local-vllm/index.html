@@ -1,0 +1,88 @@
+<!--
+파일명: index.html
+경로: projects/local-vllm/index.html
+목적: local-vllm의 과제와 설계 판단, 동작 예시를 설명함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-22
+-->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14213d" />
+    <title>local-vllm — 답변에서 원문까지 한 번에 · 민시우</title>
+    <meta name="description" content="AI 답변에서 같은 문단을 여러 번 인용하면 근거가 더 많아 보입니다. 문서와 판본, 문단 위치, 본문이 모두 같을 때만 하나로 묶고, 인용 번호를 다시 매겼습니다." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="local-vllm — 답변에서 원문까지 한 번에 · 민시우" />
+    <meta property="og:description" content="AI 답변에서 같은 문단을 여러 번 인용하면 근거가 더 많아 보입니다. 문서와 판본, 문단 위치, 본문이 모두 같을 때만 하나로 묶고, 인용 번호를 다시 매겼습니다." />
+    <meta property="og:url" content="https://artiordex.github.io/projects/local-vllm/" />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/scss/project.scss" />
+  </head>
+  <body>
+    <!-- partial:icons -->
+    <!-- partial:project-header -->
+    <main id="main">
+      <div class="case-banner">
+        <div class="wrap">
+          <div>
+            <p class="case-category">정보 설계 · AI 개발</p>
+            <h1 lang="en">local-vllm</h1>
+            <p class="case-lead">답변에서 원문까지 한 번에</p>
+            <a class="pill primary" href="#try">직접 체험하기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <div class="cover"><img data-art src="/images/local-vllm.svg" width="640" height="358" alt="" /></div>
+        </div>
+      </div>
+      <div class="wrap case-layout">
+        <aside>
+          <nav aria-label="프로젝트 목차">
+            <a href="#question">문제</a>
+            <a href="#solution">설계</a>
+            <a href="#try">체험</a>
+            <a href="#review">검증</a>
+          </nav>
+          <p class="tools">Python · PostgreSQL · pgvector · vLLM</p>
+          <a id="repository" class="text-link" href="https://github.com/artiordex/local-vllm" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+        </aside>
+        <article>
+          <section id="question">
+            <h2>어떤 문제였나요?</h2>
+            <p>AI가 같은 문단을 두 번 찾아냈을 때 두 인용이 서로 다른 근거처럼 보였습니다. 원문 한 곳을 가리키는 문장에는 인용 번호도 하나만 필요했습니다.</p>
+          </section>
+          <section id="solution">
+            <h2>검색 결과와 인용 번호를 분리했습니다.</h2>
+            <p>AI 답변에서 같은 문단을 여러 번 인용하면 근거가 더 많아 보입니다. 문서와 판본, 문단 위치, 본문이 모두 같을 때만 하나로 묶고, 인용 번호를 다시 매겼습니다.</p>
+            <p>출처가 필요한 질문은 검색 결과에서 바로 원문으로 연결합니다. 설명이나 요약을 부탁받을 때만 로컬 모델을 호출합니다.</p>
+          </section>
+          <section id="try">
+            <h2>직접 체험하기</h2>
+            <p>같은 문단을 묶기 전후로 인용 개수를 비교해 보세요. 문자 하나가 원문의 한 문단을 나타냅니다.</p>
+            <div class="demo" hidden>
+              <p>동작 예시 · 검색 결과 7개</p>
+              <div class="citations" aria-label="문단별 인용 표시">
+                <span>A</span><span>B</span><span>C</span><span class="repeat">B</span><span>D</span><span>E</span><span>F</span>
+              </div>
+              <label class="check"><input id="merge" type="checkbox" /> 같은 문단 묶기</label>
+              <output for="merge" id="citation-result">문단 B를 두 번 인용해 총 7개입니다.</output>
+            </div>
+            <noscript>이 예시를 조작하려면 JavaScript가 필요합니다. 아래에서 결과를 확인할 수 있습니다.</noscript>
+          </section>
+          <section id="review">
+            <h2>결과 읽기</h2>
+            <p>일곱 개의 결과 중 같은 문단을 가리키는 두 건을 묶자 인용이 여섯 개로 줄었습니다. 제목이 같더라도 문서나 판본이 다르거나 불명확하면 각각 별도의 근거로 남깁니다.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap next-case">
+        <a href="/#work">전체 프로젝트</a>
+        <a href="/projects/insight/"><span>다음 프로젝트</span> Kinsight <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </footer>
+    <script type="module" src="/src/scripts/project.ts"></script>
+  </body>
+</html>

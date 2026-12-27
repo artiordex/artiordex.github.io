@@ -1,33 +1,63 @@
-name: Deploy Vite to GitHub Pages
+# 파일명: deploy.yml
+# 경로: .github/workflows/deploy.yml
+# 목적: 읽기 권한으로 검증한 정적 결과만 main 푸시에서 gh-pages에 게시함
+# 작성자: AI전략팀
+# 작성일: 2026-12-27
+# 수정일: 2026-12-27
+name: Verify and deploy portfolio
 
 on:
+  pull_request:
+    branches: [main]
   push:
-    branches: ["main"] # main에 push될 때마다 자동 배포
+    branches: [main]
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  verify:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run verify
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: verified-site
+          path: .verify/site/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
 
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Build
-        run: npm run build
-
-      - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-site
+          path: dist
+      - uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
           folder: dist

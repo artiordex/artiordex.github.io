@@ -1,0 +1,82 @@
+<!--
+파일명: editor.html
+경로: src/partials/editor.html
+목적: 피벗 모니터에 주간 보고 자동화의 다섯 출처와 발행 시간을 표시함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-27
+-->
+<g id="code-preview" font-family="Shiwoo Text, Pretendard, sans-serif" font-size="12" font-weight="530" letter-spacing="0">
+  <defs>
+    <clipPath id="editor-panel">
+      <path d="M1036 128Q1036 117 1046 115L1342 72Q1356 70 1356 84L1353 630Q1353 641 1342 640L1045 618Q1036 617 1036 607Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#editor-panel)" fill="#ccced6">
+    <path d="M1034 68H1360V645H1034Z" fill="#1f2026"/>
+    <path d="M1035 118L1072 112V621H1035Z" fill="#191a20"/>
+    <path d="M1072 144V598M1338 127V618" stroke="#34373d" fill="none"/>
+    <!-- 제목 표시줄 -->
+    <g transform="matrix(1 -.14 0 1 1036 115)">
+      <path d="M0 -2H322V31H0Z" fill="#18191e"/>
+      <circle cx="14" cy="16" r="3.8" fill="#ff685f"/>
+      <circle cx="26" cy="16" r="3.8" fill="#fdbc43"/>
+      <circle cx="38" cy="16" r="3.8" fill="#36c64e"/>
+      <path d="M61 12l-4 5 4 4M57 17H68M78 12l4 5-4 4M72 17H82" fill="none" stroke="#a4abb6" stroke-width="1.5"/>
+      <rect x="94" y="6" width="159" height="21" rx="5" fill="#27282e" stroke="#44464e" stroke-width="1.2"/>
+      <circle cx="139" cy="15" r="4.4" fill="none" stroke="#bdbfc6" stroke-width="1.3"/>
+      <path d="M142 19l3 3" stroke="#bdbfc6" stroke-width="1.3"/>
+      <text x="153" y="20" font-size="11.5">weekly-report</text>
+      <path d="M270 10h13v12h-13zM275 10v12M291 10h13v12h-13zM291 18h13" fill="none" stroke="#afb5bf" stroke-width="1.6"/>
+    </g>
+    <!-- 활동 표시줄 -->
+    <g transform="matrix(1 -.09 0 1 1054 167)" fill="none" stroke="#aeb2ba" stroke-width="1.9">
+      <path d="M-17 -16V16" stroke="#54adff" stroke-width="3"/>
+      <path d="M-5 -10H4L9 -5V5H-5ZM4 -10V-5H9M-9 -6V9H4" stroke="#f1f3f7"/>
+      <circle cx="-2" cy="35" r="7.6"/><path d="M4 41l6 6"/>
+      <circle cx="-6" cy="66" r="2.6"/><circle cx="6" cy="70" r="2.6"/><circle cx="-6" cy="82" r="2.6"/>
+      <path d="M-6 69V79M-6 78C-6 74 6 77 6 72"/>
+      <path d="M-7 113V101L8 111L-2 118M-11 119H-3M-12 114H-2M-7 112V122"/>
+      <path d="M-9 140h7v7h-7zM-9 150h7v7h-7zM1 150h7v7H1zM5 137l5 5-5 5-5-5z"/>
+      <circle cy="372" r="9"/><circle cy="369" r="3.2"/><path d="M-6 379Q0 370 6 379"/>
+      <circle cy="410" r="7.5"/><circle cy="410" r="3.2"/>
+      <path d="M0 400v2M0 418v2M-10 410h2M8 410h2M-7 403l1.5 1.5M5.5 415.5l1.5 1.5M-7 417l1.5-1.5M5.5 404.5l1.5-1.5" stroke-width="3"/>
+    </g>
+    <!-- 파일 탭과 현재 위치 -->
+    <g transform="matrix(1 -.119 0 1 1072 140)">
+      <rect width="287" height="36" fill="#17181d"/>
+      <rect width="116" height="36" fill="#1f2026"/>
+      <path d="M0 1H116" stroke="#48a4f2" stroke-width="2.6"/>
+      <text x="10" y="23" fill="#56b3ff" font-size="12" font-weight="850">TS</text>
+      <text x="31" y="23" fill="#f6f6f8" font-size="14">weekly.ts</text>
+      <g id="editor-close" stroke="#c1c2ca" stroke-width="1.6"><path d="M98 15l8 8m-8 0 8-8"/></g>
+      <circle id="editor-modified" cx="102" cy="19" r="4.4" fill="#fff" opacity="0"/>
+      <text x="126" y="23" fill="#4999d6" font-weight="840">TS</text>
+      <text x="148" y="23" fill="#a0a1aa" font-size="13.5">report.ts</text>
+      <path d="M226 12h14v14h-14zM233 12v14" fill="none" stroke="#b9bbc6" stroke-width="1.6"/>
+      <path d="M253 19h.2M259 19h.2M265 19h.2" stroke="#b9bbc6" stroke-width="3.2"/>
+    </g>
+    <g transform="matrix(1 -.103 0 1 1072 176)" font-size="11.2" fill="#abb0bc">
+      <path d="M0 23H280" stroke="#11131a" stroke-width="2"/>
+      <text x="10" y="15">src　›　reports　›　<tspan fill="#59b3fd" font-weight="780">TS</tspan> weekly.ts　›　<tspan fill="#cd9eec">ƒ</tspan> <tspan>collect</tspan></text>
+    </g>
+    <path d="M1346 152V604" stroke="#2c2d33" stroke-width="12"/>
+    <path d="M1346 235V341" stroke="#55555e" stroke-width="10" stroke-linecap="butt"/>
+    <g id="editor-code" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13.7" font-weight="540" fill="#d4d4d4" style="white-space:pre">
+      <rect id="editor-line" x="1073" y="-15.4" width="264" height="21" fill="#2b303b"/>
+      <g id="source-lines"></g>
+      <path id="editor-caret" d="M0 -13.5V3" stroke="#ffe0a1" stroke-width="2.4"/>
+    </g>
+    <g transform="matrix(1 .069 0 1 1036 595)" fill="#ffffff" font-size="11.5">
+      <rect width="323" height="27" fill="#116aa6"/>
+      <path d="M16 4v7q0 3-7 3M8 9v8" stroke="#fff" fill="none" stroke-width="1.3"/>
+      <g fill="none" stroke="#fff" stroke-width="1.3">
+        <circle cx="8" cy="7" r="1.9"/><circle cx="16" cy="4" r="1.9"/><circle cx="8" cy="18" r="1.9"/>
+      </g>
+      <text x="25" y="16">feat/report…</text>
+      <text id="editor-status" text-anchor="end" x="169" y="16"></text>
+      <text x="181" y="16">UTF-8</text>
+      <text x="229" y="16">{ } TypeScript</text>
+    </g>
+  </g>
+</g>

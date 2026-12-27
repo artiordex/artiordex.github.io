@@ -1,0 +1,181 @@
+/*
+파일명: _archive-list.scss
+경로: src/scss/components/_archive-list.scss
+목적: 프로젝트 탐색 도구와 반응형 표지 그리드를 구성함
+작성자: AI전략팀
+작성일: 2026-12-25
+수정일: 2026-12-28
+*/
+@use "./gallery-motion";
+
+.gallery-wrap { padding-top: clamp(30px, 3vw, 52px); }
+.index-controls, .role-picks, .find-tools, .total, .end, .gallery-motion {
+  display: flex;
+  align-items: center;
+}
+.index-controls, .end { justify-content: space-between; gap: 16px; }
+.role-picks {
+  gap: 6px;
+  button {
+    min-height: 42px;
+    padding-inline: clamp(12px, 1.34vw, 22px);
+    border: 1px solid var(--rule);
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 650;
+    transition: border-color .2s, color .2s, background-color .2s;
+    &:hover { border-color: var(--ink); }
+    &[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  }
+}
+.find-tools {
+  gap: 12px;
+  label, select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    font-size: 15px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background-color: var(--paper);
+    padding: 0 12px;
+    min-width: 0;
+  }
+  label:focus-within { outline: 2px solid var(--ink); outline-offset: 1px; }
+  input {
+    border: none;
+    background: none;
+    min-width: 0;
+    width: clamp(165px, 16vw, 290px);
+    padding: 0;
+    outline: none;
+    &::placeholder { color: var(--subtle); }
+  }
+}
+.total {
+  font-size: 14px;
+  font-weight: 600;
+  gap: 16px;
+  margin: 15px 0 12px;
+  color: var(--subtle);
+  strong { font-variant-numeric: tabular-nums; color: var(--ink); }
+  button { min-height: 36px; }
+}
+#reset { text-decoration: underline; text-underline-offset: 4px; }
+.gallery-motion {
+  margin-left: auto;
+  gap: 5px;
+  svg { fill: currentColor; width: 15px; }
+  &[aria-pressed="false"] path + path, &[aria-pressed="true"] path:first-child { display: none; }
+  &:hover { color: var(--ink); }
+}
+.works {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(18px, 1.8vw, 30px) clamp(16px, 1.55vw, 26px);
+}
+.project {
+  min-width: 0;
+  --inset: clamp(14px, 1.15vw, 20px);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #14213d06;
+  transition: border-color .22s, box-shadow .22s;
+  &:has(> .project-link:is(:hover, :focus-visible)), &[open] {
+    border-color: var(--gold);
+    box-shadow: 0 6px 20px #14213d12;
+  }
+  &:not([open]) > .project-link { height: 100%; }
+  .project-link {
+    cursor: pointer;
+    border-radius: inherit;
+    padding-bottom: var(--inset);
+    display: block;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+  }
+  .cover {
+    display: block;
+    aspect-ratio: 640/358;
+    border-radius: 14px 14px 0 0;
+    margin-bottom: var(--inset);
+  }
+  .art { height: 100%; }
+  [data-drawing] {
+    background-color: var(--base-art);
+    background-image: radial-gradient(color-mix(in srgb, var(--ink-art) 13%, transparent) .7px, transparent .95px);
+    background-size: 9px 9px;
+  }
+  h2, h3, h4, .description, p { margin-inline: var(--inset); overflow-wrap: anywhere; }
+  h2, h3, h4 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: clamp(17px, 1.38vw, 22px);
+    letter-spacing: -.035em;
+    font-weight: 760;
+    line-height: 1.26;
+    text-wrap: pretty;
+    svg { flex: none; width: 1em; margin-top: .025em; transition: transform .25s; }
+  }
+  .description, p {
+    display: block;
+    margin-top: 6px;
+    color: var(--subtle);
+    font-size: clamp(14px, 1.02vw, 16px);
+    line-height: 1.52;
+    text-wrap: pretty;
+  }
+  p {
+    color: var(--ink);
+    padding-top: 12px;
+    margin-block: 0 var(--inset);
+    border-top: 1px solid var(--rule);
+  }
+  > .project-link:is(:hover, :focus-visible) .icon { transform: translate(2px, -2px); }
+  &[open] > summary.project-link .icon { transform: rotate(135deg); }
+}
+html:not(.preparing) #archive:not(.defer-art) [data-drawing] {
+  background-image: var(--still);
+  background-size: cover;
+}
+#gallery-end:focus { outline: none; }
+#empty { padding: 64px 16px; text-align: center; border-block: 1px solid var(--rule); }
+.end { border-top: 1px solid var(--rule); padding-block: 32px 50px; margin-top: 60px; font-weight: 650; }
+
+@media (max-width: 1140px) {
+  .works { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1024px) {
+  .works { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 810px) {
+  .index-controls { align-items: stretch; flex-direction: column; gap: 12px; }
+  .find-tools label { flex: 1; }
+  .find-tools input { width: 100%; }
+  .role-picks button { flex: auto; padding-inline: 6px; }
+}
+@media (max-width: 640px) {
+  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+  .total { gap: 9px; margin: 9px 0 8px; font-size: 13px; }
+  .role-picks button { font-size: 14px; }
+  .project {
+    --inset: 10px;
+    h2, h3, h4 { font-size: clamp(15px, 4vw, 17px); }
+    .description, p { font-size: 13px; }
+  }
+  .find-tools { gap: 8px; }
+  .find-tools label, .find-tools select { font-size: 14px; padding-inline: 8px; gap: 4px; }
+  .find-tools input { font-size: 16px; }
+  .find-tools input::placeholder { font-size: 13px; }
+  .find-tools select { max-width: 39%; }
+}
+@media (max-width: 375px) {
+  .total { gap: 6px; font-size: 12px; flex-wrap: wrap; }
+  .find-tools label .icon { display: none; }
+  .works { column-gap: 10px; }
+}

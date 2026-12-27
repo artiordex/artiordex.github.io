@@ -1,0 +1,552 @@
+/*
+파일명: inside.scss
+경로: inside/inside.scss
+목적: 타이포그래피 포스터와 노트 콜라주에 동일한 지면과 조작부를 제공함
+작성자: AI전략팀
+작성일: 2026-12-26
+수정일: 2026-12-27
+*/
+@use "../executive/executive";
+:root:not([data-theme="dark"]) {
+  --accent-ink: #a45500;
+  --sheet: #fbf8f1;
+  --executive: #101f39;
+}
+.header-inner,
+.folio {
+  width: min(91%, 1530px);
+}
+.header-inner {
+  border-bottom: 0;
+}
+.brand {
+  flex-direction: row-reverse;
+  justify-self: start;
+  gap: 4px;
+  font-weight: 810;
+  letter-spacing: -0.04em;
+}
+.brand svg {
+  align-self: flex-start;
+  width: 0.72em;
+  height: 0.72em;
+  margin-top: 0.17em;
+}
+.hero {
+  min-height: calc(100svh - var(--header));
+}
+.hero h1.sr-only {
+  position: absolute;
+  margin: 0;
+}
+.spread {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 6px 0;
+}
+#identity {
+  width: min(91vw, 1530px, calc((100svh - var(--header) - 94px) * 1.89874));
+  min-width: min(83vw, 900px);
+  aspect-ratio: 1500/790;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+}
+.print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+[data-theme="dark"] #desk-wiring {
+  --lead-glint: #e7dcc8;
+  --lead-width: 3.4;
+}
+#leaders {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#leaders circle {
+  fill: var(--gold);
+  stroke-width: 1.5;
+}
+#leaders g.hot {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.statement,
+.mind-kicker,
+.identities button {
+  position: absolute;
+  font-family: Shiwoo Text, Pretendard, sans-serif;
+  color: inherit;
+}
+.statement {
+  font-size: 2.35cqw;
+  letter-spacing: -0.048em;
+  font-weight: 750;
+  line-height: 1.28;
+  white-space: nowrap;
+  left: 61%;
+  top: 69%;
+  translate: 0 -50%;
+}
+.mind-kicker {
+  opacity: 0;
+  font-size: 2cqw;
+  line-height: 1;
+  font-weight: 770;
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+.identities button {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: max(12px, 1.32cqw);
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  padding: 10px 0;
+  translate: -50% -50%;
+  &:hover,
+  &[aria-pressed="true"] {
+    color: var(--accent-ink, var(--accent));
+  }
+
+}
+.folio {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 26px;
+  padding-block: 8px 22px;
+  .motion-toggle {
+    color: inherit;
+  }
+  .motion-toggle:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+}
+.editions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  button {
+    color: inherit;
+    font-size: 15px;
+    font-weight: 680;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+  }
+  span {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  button::before {
+    content: "";
+    height: 2px;
+    width: 17px;
+    background: var(--fine);
+  }
+  button[aria-pressed="true"]::before,
+  button:hover::before {
+    background: var(--accent);
+  }
+  button[aria-pressed="true"]::before {
+    width: 44px;
+  }
+}
+[data-motion="on"] .editions button::before {
+  transition:
+    width 0.5s,
+    background 0.5s;
+}
+@media (max-width: 740px) {
+  #identity {
+    width: min(90vw, calc((100svh - var(--header) - 88px) / 1.49));
+    min-width: min(88vw, 380px);
+    aspect-ratio: 1000/1490;
+  }
+  .mind-kicker {
+    font-size: 3.4cqw;
+  }
+  .identities button {
+    font-size: max(10px, 3.1cqw);
+    paint-order: stroke fill;
+    -webkit-text-stroke: 4px var(--sheet);
+  }
+  .folio {
+    gap: 12px;
+    padding-block: 8px 16px;
+  }
+  .editions {
+    gap: 12px;
+    button {
+      font-size: 13px;
+      gap: 4px;
+    }
+    button[aria-pressed="true"]::before {
+      width: 24px;
+    }
+  }
+}
+
+// 스크롤 위치에 맞춰 앞 지면이 물러나고 다음 제목의 마침표가 먼저 들어옴
+@supports (animation-timeline: view()) {
+  [data-motion="on"] {
+    .hero {
+      view-timeline-name: --cover;
+      .spread {
+        animation: close-cover linear both;
+        animation-timeline: --cover;
+        animation-range: exit 0% exit 90%;
+        transform-origin: 50% 75%;
+      }
+    }
+    main > section:not(.hero) {
+      view-timeline-name: --reading;
+      .title:not(#about-title, #work-title),
+      .profile-owl,
+      .profile-links {
+        animation: open-section linear both;
+        animation-timeline: --reading;
+        animation-range: entry 0% entry 45%;
+      }
+      .title:not(#about-title, #work-title) span {
+        display: inline-block;
+        animation: land-point linear both;
+        animation-timeline: --reading;
+        animation-range: entry 0% entry 52%;
+      }
+    }
+  }
+}
+@keyframes close-cover {
+  to {
+    transform: translateY(15%) scale(0.89);
+    opacity: 0.14;
+  }
+}
+@keyframes open-section {
+  from {
+    transform: translateY(26px);
+    opacity: 0.8;
+  }
+}
+@keyframes land-point {
+  from {
+    transform: translate(-1.65em, -0.6em) scale(2);
+  }
+  70% {
+    transform: translate(0.07em, -0.12em);
+  }
+}
+
+// 검색에서 숨긴 카드를 빼고 각 줄의 왼쪽부터 조금씩 늦게 올라오게 함
+@mixin work-columns($count) {
+  @for $column from 1 to $count {
+    &:nth-child(#{$count}n + #{$column + 1} of .listing:not([hidden])) {
+      --lead: #{$column * 14px};
+    }
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0px entry 120px) {
+  @media (prefers-reduced-motion: no-preference) {
+    #work:has(.motion-active) {
+      // 탐색 버튼은 스크롤 도중에도 누른 위치가 바뀌지 않도록 밝기만 조절함
+      .work-head, .index-controls, .total {
+        animation: work-unfold linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0px entry 96px;
+        &:focus-within { animation: none; }
+      }
+      .works > .listing {
+        --lead: 0px;
+        @media (width > 1140px) { @include work-columns(5); }
+        @media (1024px < width <= 1140px) { @include work-columns(4); }
+        @media (640px < width <= 1024px) { @include work-columns(3); }
+        @media (width <= 640px) { @include work-columns(2); }
+        animation: work-lift linear backwards;
+        animation-timeline: view();
+        animation-range: entry var(--lead) entry calc(var(--lead) + min(156px, 22vh));
+        &:has(:focus-visible), &[open] { animation: none; }
+      }
+    }
+  }
+}
+@keyframes work-unfold {
+  from { opacity: .15; }
+  80%, to { opacity: 1; }
+}
+@keyframes work-lift {
+  from { opacity: 0; transform: translateY(58px) scale(.965); }
+  65% { opacity: .96; transform: translateY(7px) scale(.996); }
+  to { opacity: 1; transform: none; }
+}
+
+.editions {
+  button {
+    position: relative;
+  }
+  button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    height: 2px;
+    background: var(--accent);
+    width: 100%;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+}
+.editions button[aria-pressed="true"]::after {
+  transform: scaleX(var(--read, 0));
+}
+#identity {
+  touch-action: pan-y pinch-zoom;
+}
+@media (max-width: 740px) {
+  .folio {
+    gap: 6px;
+    width: 94%;
+  }
+  .editions {
+    gap: 0;
+    flex: 1;
+    justify-content: space-around;
+    button {
+      flex-direction: column;
+      gap: 1px;
+      font-size: 12px;
+      justify-content: center;
+      min-width: 36px;
+      line-height: 1.4;
+    }
+    button::before {
+      display: none;
+    }
+    span {
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+    button[aria-pressed="true"] span {
+      color: var(--accent-ink, var(--accent));
+    }
+  }
+}
+
+#identity {
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--accent-ink, var(--accent));
+    outline-offset: 5px;
+  }
+  .paper-link {
+    position: absolute;
+    left: 50%;
+    top: 6%;
+    width: 47%;
+    height: 88%;
+    border-radius: 44%;
+    color: var(--executive);
+    &[data-stage="0"] {
+      left: 79.5%;
+      top: 10%;
+      width: 20.5%;
+      height: 39%;
+    }
+    &[data-stage="1"] {
+      top: 5%;
+      width: 48%;
+      height: 89%;
+    }
+    &::after {
+      content: "↗";
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 50%;
+      position: absolute;
+      top: 66%;
+      right: 5%;
+      width: clamp(34px, 3.8cqw, 64px);
+      aspect-ratio: 1;
+      font-size: clamp(20px, 2.2cqw, 36px);
+      opacity: 0;
+      transform: scale(0.72);
+      transition:
+        transform 0.26s,
+        opacity 0.26s;
+    }
+    &:focus-visible::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+    @media (hover: hover) {
+      &:hover::after {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  }
+  .follow-role,
+  .signoff a {
+    color: var(--ink);
+    font-size: clamp(14px, 1.24cqw, 21px);
+    font-weight: 670;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    padding: 10px 0 5px;
+    border-bottom: 2px solid var(--accent-ink, var(--accent));
+    &:hover {
+      color: var(--accent-ink, var(--accent));
+    }
+  }
+  .follow-role {
+    position: absolute;
+    translate: 0 -4px;
+    width: max-content;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 740px) {
+  #identity {
+    .paper-link {
+      left: 5%;
+      width: 90%;
+      top: 37%;
+      height: 61%;
+      &[data-stage="0"] {
+        left: 79%;
+        top: 22%;
+        width: 21%;
+        height: 15%;
+      }
+      &[data-stage="1"] {
+        left: 5%;
+        top: 37%;
+        width: 90%;
+        height: 60%;
+      }
+    }
+    .follow-role,
+    .signoff a {
+      font-size: clamp(12px, 3.7cqw, 17px);
+      padding: 5px 0 4px;
+    }
+  }
+  .follow-role {
+    transform: translateY(-0.25em);
+  }
+}
+.statement,
+.mind-kicker {
+  pointer-events: none;
+}
+.print {
+  font-family: Shiwoo Text, Pretendard, sans-serif;
+}
+.identities .lit {
+  color: var(--accent-ink, var(--accent));
+}
+.motion-toggle {
+  .replay {
+    display: none;
+  }
+  &.finished {
+    .play,
+    .pause {
+      display: none;
+    }
+    .replay {
+      display: block;
+    }
+  }
+}
+.signoff {
+  position: absolute;
+  left: 63.4%;
+  top: 57%;
+  font-size: 3.35cqw;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  font-weight: 820;
+  a {
+    display: inline-flex;
+    gap: 1em;
+    margin-top: 0.5em;
+    align-items: baseline;
+  }
+}
+@media (max-width: 740px) {
+  .signoff {
+    left: 1%;
+    top: 58%;
+    font-size: 7.5cqw;
+  }
+}
+#principle-titles path {
+  stroke: #fca311;
+  stroke-width: 31px;
+  stroke-dasharray: 1;
+  fill: none;
+}
+[data-theme="dark"] #principle-titles path { stroke: #ab5e00; }
+.study-switch {
+  position: absolute;
+  border-radius: 100px;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+#identity:has(.study-switch:is(:hover, :focus-visible)) #study-button rect {
+  fill: #244061;
+}
+#identity {
+  transform: translateZ(0);
+}
+#identity .paper-link[data-stage="2"] {
+  left: 67%;
+  width: 25%;
+  top: 60%;
+  height: 31%;
+  cursor: zoom-in;
+  @media (max-width: 740px) {
+    left: 51%;
+    width: 42%;
+    top: 67%;
+    height: 19%;
+  }
+}
+
+.inside-static {
+  width: min(86vw, 1170px);
+  padding-block: 6vh;
+  strong { display: block; font-size: min(19vw, 28vh, 235px); letter-spacing: -.065em; line-height: .9; font-weight: 910; }
+  span { color: var(--gold); }
+  p { margin: 2em 0 1em; font-weight: 720; font-size: clamp(18px, 2vw, 28px); }
+}
+.hero:not(.story-ready) {
+  #identity, .editions, .transport { display: none; }
+}
+.hero.story-ready .inside-static { display: none; }
+
+.hero:is(:lang(de), :lang(es)) {
+  .signoff { font-size: 2.9cqw; }
+  .identities button { font-size: max(10px, 1.14cqw); }
+  @media (max-width: 740px) {
+    .signoff { font-size: 6.4cqw; }
+    .identities button { font-size: max(9px, 2.65cqw); }
+    .editions button { font-size: 11px; }
+  }
+}

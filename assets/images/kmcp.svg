@@ -1,0 +1,46 @@
+<!--
+파일명: kmcp.svg
+경로: assets/images/kmcp.svg
+목적: 하나의 게이트웨이와 여러 데이터 연결을 나타냄
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" width="640" height="358">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.25" fill="#14213d" opacity=".18"/>
+    </pattern>
+    <g id="node" stroke="#14213d" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 11L56 -17L0 -45L-56 -17Z" fill="white"/>
+      <path d="M-56 -17V7L0 35V11Z" fill="#e5e5e5"/>
+      <path d="M0 11V35L56 7V-17Z" fill="#14213d"/>
+      <path d="M22 10l23-12" stroke="#fff" stroke-linecap="round"/>
+      <path d="M-44 -1L-23 10" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path d="M0 0H640V358H0Z" fill="#e5e5e5"/>
+  <path d="M0 0H640V358H0Z" fill="url(#grid)"/>
+  <g fill="none" stroke="#14213d" stroke-width="4" stroke-linejoin="round">
+    <path d="M147 88V124L320 201L492 120V88M148 266V238L320 157L493 237V275M320 61V300"/>
+    <path d="M150 68L320 21L492 68M150 283L320 332L492 283" stroke-dasharray="6 6" stroke-width="2"/>
+    <path class="signal" d="M173 135L253 171M388 189L468 226" stroke="#fca311" stroke-width="7"/>
+    <g class="gateway-nodes">
+      <use href="#node" x="147" y="84"/>
+      <use href="#node" x="492" y="84"/>
+      <use href="#node" x="147" y="271"/>
+      <use href="#node" x="492" y="271"/>
+      <use href="#node" x="320" y="59"/>
+      <use href="#node" x="320" y="297"/>
+    </g>
+    <g class="gateway-core" transform="translate(320 177)">
+      <path d="M-100-25V29L0 82L100 29V-25Z" fill="#fca311"/>
+      <path d="M0 29V82L100 29V-25Z" fill="#14213d"/>
+      <path d="M0 -80L100 -25L0 30L-100 -25Z" fill="#fca311"/>
+      <path d="M-77 2L-43 20M-77 14L-43 32" stroke-linecap="round"/>
+      <path d="M-12 -9L-36 -25L-12 -41M12 -9L36 -25L12 -41" stroke-width="7"/>
+      <path d="M6 -48L-6 -2" stroke-width="6"/>
+      <path d="M40 37L80 16M40 49L80 28" stroke="white" stroke-linecap="round" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

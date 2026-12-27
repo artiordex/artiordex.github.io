@@ -1,0 +1,139 @@
+/*
+파일명: executive.scss
+경로: executive/executive.scss
+목적: 대표 개인 사이트의 편집형 타이포그래피와 제품 카드 연출을 정의함
+작성자: AI전략팀
+작성일: 2026-12-26
+수정일: 2026-12-27
+*/
+@use "../src/scss/main";
+@use "../src/scss/abstracts/viewport" as v;
+
+:root {
+  --executive: var(--navy);
+  --sheet: #f8f7f3;
+  --fine: #14213d30;
+  --accent: #e48605;
+  --poster: Shiwoo Text, Pretendard, sans-serif;
+  &[data-theme="dark"] {
+    --sheet: #0c1424;
+    --executive: #f8f7f3;
+    --fine: #ffffff40;
+    --accent: var(--gold);
+  }
+}
+.hero, .site-header {
+  --ink: var(--executive);
+  color: var(--ink);
+  background: var(--sheet);
+}
+.header-inner { border-color: var(--fine); }
+.brand { font-weight: 740; }
+.brand svg { color: var(--accent); }
+#site-nav a:is(:hover,[aria-current]), .icon-button:hover { color: var(--ink); }
+#site-nav a:hover { text-decoration: underline var(--accent) 2px; text-underline-offset: 7px; }
+.contact-link, .explore { color: var(--sheet); background: var(--ink); border: none; }
+.contact-link:is(:hover,[aria-current]), .explore:hover { color: var(--navy); background: var(--gold); }
+.hero { display: flex; flex-direction: column; min-height: calc(96svh - var(--header)); }
+.hero-inner { grid-template-columns: 49% 51%; flex: 1; padding-block: clamp(48px, 5.3vw, 85px); }
+.byline {
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  font: 650 clamp(11px, .95vw, 14px)/1.3 Shiwoo Text, Pretendard, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  span { color: var(--accent); }
+  &::before { content: ""; background: var(--accent); width: 28px; height: 2px; }
+}
+.hero h1 {
+  font: 740 min(10.2vw, 150px)/.91 Shiwoo Text, Pretendard, sans-serif;
+  letter-spacing: -.055em;
+  text-transform: none;
+  margin: .24em 0 .22em -.045em;
+  span { color: var(--accent); }
+}
+.intro { margin: 0; color: var(--subtle); font-size: clamp(16px, 1.36vw, 20px); letter-spacing: -.03em; line-height: 1.65; }
+.explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 30px;
+  border-radius: 60px;
+  margin-top: clamp(22px, 2.3vw, 36px);
+  padding: 15px 24px;
+  font-size: 16px;
+  font-weight: 650;
+  transition: background .25s, color .25s;
+}
+.portrait {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  touch-action: pan-y pinch-zoom;
+}
+#film {
+  width: min(100%, 68svh, 640px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.hero-inner { padding-block: clamp(22px, 3vh, 56px); }
+.reel { gap: 7%; padding-bottom: clamp(26px, 3vw, 45px); }
+.scene-list button {
+  color: var(--subtle);
+  &::before { background: var(--fine); }
+  &::after { background: var(--accent); }
+  &:hover::before { background: currentColor; }
+  &:hover, &[aria-pressed="true"] { color: var(--ink); }
+  &[aria-pressed="true"] span { color: var(--ink); }
+}
+.transport .icon-button { border-color: var(--fine); }
+.title, .contact-main h2 {
+  font: 740 clamp(46px, 4.8vw, 72px)/1.1 Shiwoo Text, Pretendard, sans-serif;
+  letter-spacing: -.035em;
+  text-transform: none;
+  span { color: var(--accent); }
+}
+.about, .expertise {
+  background: var(--hero-bg);
+  color: white;
+  --ink: white;
+  --subtle: #e5e5e5;
+  --rule: #ffffff38;
+  h3 { font-size: clamp(23px, 2.25vw, 34px); font-weight: 630; margin-bottom: 22px; }
+  .text-link { color: white; }
+}
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  margin-top: 48px;
+  article, article + article {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 25px;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+  p { margin: 0 0 20px; }
+  .text-link { margin-top: auto; }
+}
+.work { padding-top: clamp(64px, 7vw, 110px); }
+@include v.below(tablet) {
+  .hero-inner { min-height: 490px; }
+  .intro { font-size: 15px; }
+  .roles { grid-template-columns: 1fr; gap: 32px; }
+  .roles p { margin-bottom: 12px; }
+  .roles h3 { margin-bottom: 10px; }
+}
+@include v.below(phone) {
+  .enhanced #site-nav { background: var(--sheet); }
+  .hero-inner { grid-template-columns: 1fr; gap: 14px; padding-block: 32px 14px; }
+  .hero h1 { font-size: min(19vw, 110px); }
+  .intro { font-size: clamp(14px, 3.75vw, 17px); }
+  .explore { margin-top: 18px; font-size: 14px; padding: 11px 18px; }
+  #film { width: min(90%, 44svh, 400px); }
+  .reel { gap: 12px; }
+  .title { font-size: 42px; }
+}
+
+[data-motion="on"] .hero-copy h1 { animation: rise .85s var(--ease-out) both; }

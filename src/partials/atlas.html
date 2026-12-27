@@ -1,0 +1,92 @@
+<!--
+파일명: atlas.html
+경로: src/partials/atlas.html
+목적: 책상 위 탐구 도구와 기록하는 인물을 레이어로 구성함
+작성자: AI전략팀
+작성일: 2026-12-26
+수정일: 2026-12-27
+-->
+<svg id="atlas" viewBox="0 0 800 700" role="img" aria-label="지구본과 카메라, 돋보기와 나침반이 놓인 책상에서 책에 메모하는 여성">
+<defs>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffce65"/><stop offset="1" stop-color="#f99508"/></linearGradient>
+ <linearGradient id="silk"><stop stop-color="#354d74"/><stop offset="1" stop-color="#101a31"/></linearGradient>
+ <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0V6" stroke="#14213d" stroke-opacity=".25" stroke-width="2"/></pattern>
+ <clipPath id="sphere"><circle cx="191" cy="289" r="94"/></clipPath>
+ <clipPath id="frame"><rect width="800" height="700" rx="30"/></clipPath>
+</defs>
+<g clip-path="url(#frame)"><g id="view" fill="#14213d">
+<circle cx="415" cy="355" r="296" fill="url(#sun)"/>
+<g stroke="#bb8542" fill="none"><circle cx="415" cy="355" r="317" stroke-dasharray="1 7" stroke-width="6"/>
+<ellipse cx="410" cy="350" rx="388" ry="159" transform="rotate(-31 410 350)"/></g>
+<path fill="#fff6d9" d="M342 123q0 27 22 28-22 1-22 28-2-27-23-28 22-2 23-28M677 219q0 14 14 15-14 1-14 15-2-14-14-15 14-1 14-15"/>
+<path d="M20 594L112 465H705L787 594 673 645H126Z" fill="#dfb278"/>
+<path d="M20 594H787L673 645H126Z" fill="url(#lines)"/>
+<ellipse cx="187" cy="456" rx="104" ry="14" opacity=".25"/>
+<path d="M179 381H202L205 431Q207 442 248 445V455H131V445Q174 444 176 431Z"/>
+<path d="M234 177A120 120 0 0 0 148 401M238 168L221 211M145 410L162 367" fill="none" stroke="#14213d" stroke-width="8"/>
+<g clip-path="url(#sphere)">
+<circle cx="191" cy="289" r="94" fill="url(#silk)"/>
+<g id="world" fill="#ffda8c"><path d="M94 243L130 211 169 222 152 235 168 250 140 261 128 280 143 295 158 292 187 315 178 326 167 332 151 367 145 348 148 327 133 316 138 300 113 285Z M189 210L277 207 319 245 302 277 282 261 270 288 252 267 241 277 231 268 212 275 232 281 247 303 234 315 222 349 209 345 201 315 182 311 177 289 187 275 202 271 189 261 206 248 200 238 219 230Z M272 327L298 307 311 336 286 347Z"/></g>
+<g fill="none" stroke="#fff5ce" opacity=".53" transform="rotate(20 191 289)">
+<ellipse cx="191" cy="289" rx="43" ry="94"/><ellipse cx="191" cy="289" rx="76" ry="94"/><path d="M191 195V383M97 289H285M97 249Q191 278 285 249M97 329Q191 300 285 329M118 221Q191 247 264 221M118 357Q191 331 264 357"/></g>
+</g>
+<circle cx="191" cy="289" r="95" stroke="#10192d" stroke-width="4" fill="none"/>
+<!-- 인물 -->
+<path fill="#0a1427" d="M417 221C367 151 461 64 547 103S589 232 662 256Q718 280 696 358L528 390Z"/>
+<path fill="#dc7951" d="M476 271L512 376 602 302 525 209Z"/>
+<path fill="#ffba86" d="M422 181Q406 208 422 250L414 280 435 282Q458 327 474 315L526 263 513 166Z"/>
+<path d="M421 240Q431 245 442 231Q434 249 421 240M418 229Q425 214 442 219Z"/>
+<path fill="#b34a35" d="M441 293L455 286 445 296Z"/>
+<path fill="#0b1529" d="M387 246Q422 220 456 166C447 250 536 257 551 313L619 267 572 161 474 123Q385 117 387 246"/>
+<path d="M409 198Q458 80 529 150T623 259M454 146Q474 230 555 268M469 151Q501 230 575 257M523 115Q576 140 588 197" stroke="#415172" fill="none" stroke-width="2"/>
+<path d="M491 227Q499 208 511 224T502 251L498 247" fill="#ffba86"/>
+<circle cx="504" cy="249" r="6" fill="#ffdc8b"/><path stroke="#fff5d6" stroke-width="3" d="M504 253V273"/>
+<path fill="#fff5dd" d="M494 324L520 353 555 282 605 318 519 501 458 481Z"/>
+<path fill="url(#silk)" d="M341 496L427 359Q442 335 495 324L474 455 566 286Q665 287 693 376L738 523 537 542 454 481Z"/>
+<path d="M462 475L464 368 447 365 497 318ZM566 286L613 324 567 345 585 360 481 472Z" fill="#455c82"/>
+<path fill="#fffdf3" d="M506 365L568 273 586 293 536 372 523 352Z"/>
+<path d="M604 465L646 367 653 470 701 495Z" fill="#0c182e"/>
+<!-- 책 -->
+<path d="M273 486L564 476 624 579 412 605 239 567Z"/>
+<path fill="#edcf9d" d="M271 485L561 472 618 570 412 599 249 562Z"/>
+<path fill="#fff8e4" d="M246 549L290 466Q357 455 412 487Q467 453 551 465L613 557Q505 548 412 590Q344 550 246 549Z"/>
+<path fill="#f5dfb6" d="M412 487L398 481 412 590 432 582Z"/>
+<g stroke="#bd9b73" stroke-width="2" fill="none">
+<path d="M438 556L530 533M438 566L501 549"/>
+</g>
+<g transform="translate(335 518) skewY(11)">
+<path fill="#ffca64" d="M-36 -35H50L56 31H-61Z"/>
+<circle cx="12" cy="-10" r="13" fill="#fff4c9"/>
+<path fill="#4b6683" d="M-54 13L-20 -18 6 10 33 -15 54 9 56 31H-61Z"/>
+<path fill="#14213d" d="M-61 31L-46 -8 -20 11 -13 6 1 31ZM14 31L51 -5 56 31Z"/>
+</g>
+<path fill="#ca5827" d="M379 572L358 614 375 610 387 625 394 580Z"/>
+<g id="writing">
+<path fill="#101a31" d="M354 367L367 361 414 506 413 531 400 511Z"/>
+<path fill="#fca311" d="M358 379L370 374 413 505 401 510Z"/>
+<path fill="#ffc18f" d="M526 482L470 466 433 445Q416 438 403 445L381 460Q375 472 391 469L410 460 423 466 395 483Q382 490 396 498L409 490Q402 503 421 502L435 510 476 511 514 526Z"/>
+<path stroke="#cf7453" stroke-width="2" fill="none" d="M407 491L432 477M419 502L442 488"/>
+</g>
+<path fill="#fff8e4" d="M493 462L534 462 528 534 483 523Z"/>
+<path fill="url(#silk)" d="M513 455Q608 443 677 465Q746 483 738 524Q732 581 504 539Z"/>
+<path fill="url(#lines)" d="M505 520Q698 566 738 502Q745 583 504 539Z"/>
+<g fill="#ffce78"><circle cx="538" cy="474" r="5"/><circle cx="557" cy="473" r="5"/></g>
+<!-- 나침반 -->
+<circle cx="245" cy="438" r="42"/><circle cx="245" cy="435" r="37" stroke="#ffcd70" stroke-width="5"/>
+<circle cx="245" cy="435" r="30" stroke="#fff2c2" stroke-dasharray="1 4.23" stroke-width="5" fill="none"/>
+<g id="atlas-needle"><path d="M245 404L252 435H238Z" fill="#ff9224"/><path d="M245 466L252 435H238Z" fill="#fff6da"/></g>
+<circle cx="245" cy="435" r="4"/>
+<!-- 카메라 -->
+<path d="M60 550V464H106L118 443H161L172 464H216V550Z"/>
+<path fill="#fbe5bc" d="M60 464H109L118 445H160L172 464H216V482H60Z"/>
+<rect x="70" y="455" width="24" height="9"/><path d="M126 453H153V465H126Z"/>
+<circle cx="139" cy="510" r="49" stroke="#fae3b4" stroke-width="4"/>
+<g id="iris" fill="none" stroke="#647b99" stroke-width="2"><circle cx="139" cy="510" r="40"/>
+<path d="M99 510L139 487 179 510 139 533Z M119 476V521L159 544V499Z"/></g>
+<circle cx="139" cy="510" r="22" fill="#080f20"/><circle cx="131" cy="502" r="7" fill="#fff" opacity=".75"/>
+<!-- 돋보기 -->
+<path d="M249 594L156 630" stroke="#14213d" stroke-width="18" stroke-linecap="round"/>
+<circle cx="277" cy="580" r="39" fill="#e4f7ff" fill-opacity=".6" stroke="#14213d" stroke-width="8"/>
+<path d="M252 575Q255 558 275 554" fill="none" stroke="white" stroke-width="4"/>
+<path id="thread" d="M413 531C398 570 316 574 277 580S82 605 139 510S273 505 245 435S157 359 191 289C248 165 384 318 356 408S307 529 389 547" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" stroke="#ffac16" stroke-width="3" fill="none"/>
+</g></g></svg>

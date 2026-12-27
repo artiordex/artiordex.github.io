@@ -1,0 +1,134 @@
+<!--
+파일명: about.html
+경로: src/partials/about.html
+목적: 기본 홈과 모션 소개에 개인 소개와 노트북을 쓰는 부엉이를 함께 배치함
+작성자: AI전략팀
+작성일: 2026-12-27
+수정일: 2026-12-28
+-->
+          <h2 class="title" id="about-title" lang="en">About<span>.</span></h2>
+          <div class="profile-owl">
+            <svg id="profile-portrait" viewBox="0 0 320 270" role="img" aria-label="헤드셋을 쓰고 노트북을 타이핑하는 민시우의 부엉이" stroke="#14213d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#fff6e5">
+              <defs>
+                <linearGradient id="owl-mantle" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset=".08" stop-color="#14213d"/>
+                  <stop offset="1" stop-color="#273f63"/>
+                </linearGradient>
+                <pattern id="owl-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <path d="M0 6L6 0" stroke-width="1.5"/>
+                </pattern>
+                <clipPath id="owl-irises">
+                  <circle cx="137" cy="100" r="22"/>
+                  <circle cx="201" cy="100" r="22"/>
+                </clipPath>
+              </defs>
+              <path d="M103 116Q84 93 105 46L129 51Q172 30 220 51L245 46Q254 76 246 111C313 191 275 245 192 245C103 253 43 203 103 116Z" fill="#14213d" stroke="#fff6e5" stroke-width="8"/>
+              <path d="M91 202C79 147 134 121 171 123C228 122 263 182 236 227Q209 251 130 233Z"/>
+              <path d="M142 158l7 4 7-4m14 0 7 4 7-4m-31 13 7 4 7-4m12 0 7 4 7-4m-28 13 7 4 7-4" fill="none" stroke-width="3"/>
+              <g stroke-width="4" stroke-linejoin="round">
+                <path d="M12 247H308V254Q308 259 302 259H18Q12 259 12 254Z" fill="#fca311"/>
+                <path d="M12 247L47 194H277L308 247Z" fill="#fff6e5"/>
+                <path d="M18 247L51 197H274L302 247Z" fill="url(#owl-hatch)" stroke="none" opacity=".14"/>
+                <path d="M38 241H174L257 202H135Z" fill="#14213d" stroke="none" opacity=".17"/>
+                <path d="M238 236H279M253 230H270" stroke-width="2.5"/>
+              </g>
+              <!-- 경첩 양 끝에서 상판과 하판의 폭은 모두 127 -->
+              <g stroke-width="4">
+                <path d="M42 233H169L249 197V204L169 241H49Q42 241 42 233Z" fill="#fca311"/>
+                <path d="M42 233H169L249 197H122Z"/>
+                <path d="M64 231H168L226 205H120Z" fill="#14213d" stroke-width="2"/>
+                <path d="M161 203H204L215 198H172Z" fill="#ffdda4" stroke-width="1.2"/>
+              </g>
+              <g transform="translate(153 206) skewX(-55)" stroke="none">
+                <rect width="46" height="4.5" rx="1.3"/>
+                <rect x="49" width="12" height="4.5" rx="1.2"/>
+                <defs><g id="owl-key-row">
+                  <rect width="9" height="4" rx="1"/>
+                  <rect x="12" width="9" height="4" rx="1"/>
+                  <rect x="24" width="9" height="4" rx="1"/>
+                  <rect x="36" width="9" height="4" rx="1"/>
+                </g></defs>
+                <use href="#owl-key-row" transform="translate(3 6)"/>
+                <use href="#owl-key-row" transform="translate(0 12)"/>
+                <use href="#owl-key-row" transform="translate(-3 18)"/>
+                <rect class="key-left" x="15" y="6" width="9" height="4" rx="1" fill="#fca311"/>
+                <rect class="key-right" x="51" y="6" width="9" height="4" rx="1" fill="#fca311"/>
+              </g>
+              <g transform="translate(0 -7)">
+              <!-- 왼쪽 끝깃은 상판 뒤로 숨기고 오른쪽은 마이크까지 같은 어깨를 축으로 회전함 -->
+              <g class="owl-left">
+                <path d="M102 158Q135 161 162 200Q171 216 151 212L107 193" fill="#fff6e5"/>
+                <path d="M102 158Q135 161 162 200Q148 184 112 179Z" fill="url(#owl-mantle)" stroke="none"/>
+                <path d="M131 176L156 202" stroke="#fca311" stroke-width="3.5"/>
+              </g>
+              <g class="owl-right">
+                <path d="M218 147C253 150 275 184 216 211Q203 217 200 211Q192 208 200 197Q211 186 216 174L221 165Z" stroke="none"/>
+                <path d="M218 147C253 150 275 184 216 211Q200 215 209 208Q225 196 225 186L220 190Q234 166 218 147Z" fill="url(#owl-mantle)" stroke="none"/>
+                <path d="M218 147C253 150 275 184 216 211Q203 217 200 211Q192 208 200 197Q211 186 216 174" stroke-width="4.5" fill="none"/>
+                <path d="M203 204Q213 197 217 190" stroke="#fca311" stroke-width="3.5" fill="none"/>
+              </g>
+              </g>
+              <g class="owl-head">
+                <path d="M97 98C79-8 264-13 255 98" fill="none" stroke="#fff6e5" stroke-width="21"/>
+                <path d="M97 98C79-8 264-13 255 98" fill="none" stroke-width="14"/>
+                <path d="M97 98C79-8 264-13 255 98" fill="none" stroke="#fca311" stroke-width="6"/>
+                <path fill="#fca311" d="M99 45L130 55Q170 36 214 55L246 45L236 85H108Z"/>
+                <path d="M169 79C126 39 88 74 105 113Q116 137 169 146Q233 135 235 104C243 68 205 51 169 79Z"/>
+                <g class="owl-eyes">
+                  <circle cx="137" cy="100" r="23" fill="#fca311" stroke-width="3"/>
+                  <circle cx="201" cy="100" r="23" fill="#fca311" stroke-width="3"/>
+                  <g clip-path="url(#owl-irises)">
+                    <g class="owl-gaze" stroke="none">
+                      <g fill="#14213d"><circle cx="133" cy="104" r="15"/><circle cx="197" cy="104" r="15"/></g>
+                      <g fill="white"><circle cx="138" cy="98" r="5"/><circle cx="202" cy="98" r="5"/></g>
+                    </g>
+                    <path class="owl-lids" stroke-width="3.5" d="M111 45H163V75Q137 68 111 72ZM175 45H227V72Q201 68 175 75Z"/>
+                  </g>
+                </g>
+                <path class="owl-jaw" fill="#e57c00" d="M159 123Q169 147 179 123Z" stroke-width="3"/>
+                <path fill="#fca311" d="M157 121Q169 106 181 121L169 134Z" stroke-width="4"/>
+                <g fill="#14213d" stroke="#fff6e5" stroke-width="3">
+                  <rect x="85" y="76" width="24" height="50" rx="11"/>
+                  <rect x="231" y="74" width="33" height="55" rx="14"/>
+                </g>
+                <path d="M93 88V113M254 88V114" stroke="#fca311" stroke-width="7"/>
+              </g>
+              <!-- 날개 앞에서도 헤드셋과 같은 축으로 움직임 -->
+              <g class="owl-headset">
+                <g class="owl-mic">
+                  <path d="M243 106Q238 145 196 146" fill="none" stroke="#fff6e5" stroke-width="9"/>
+                  <path d="M243 106Q238 145 196 146" fill="none" stroke-width="5"/>
+                  <rect x="182" y="139" width="27" height="14" rx="7" fill="#14213d" stroke="#fff6e5" stroke-width="2"/>
+                  <circle cx="189" cy="146" r="3" stroke="none" fill="#fca311"/>
+                </g>
+                <circle cx="243" cy="106" r="5" fill="#fca311" stroke-width="2"/>
+              </g>
+              <path d="M42 233L19 155Q17 148 24 148H139Q145 148 147 155L169 233Z"/>
+              <path d="M29 156H139L159 225H49Z" stroke="none" fill="url(#owl-hatch)" opacity=".42"/>
+              <use href="#mark" x="79" y="176" width="29" height="29" color="#14213d"/>
+              <g fill="#fca311" stroke="#fca311" stroke-width="2">
+                <g transform="translate(48 87)">
+                  <g class="spark-a">
+                    <path d="M0-22Q2-2 17 0Q2 2 0 22Q-2 2-17 0Q-2-2 0-22Z"/>
+                    <path class="rays" d="M11-12l5-5m-27 29-5 5M11 12l5 5M-11-12l-5-5"/>
+                  </g>
+                </g>
+                <g transform="translate(288 122) scale(.73)">
+                  <g class="spark-b">
+                    <path d="M0-22Q2-2 17 0Q2 2 0 22Q-2 2-17 0Q-2-2 0-22Z"/>
+                    <path class="rays" d="M11-12l5-5m-27 29-5 5M11 12l5 5M-11-12l-5-5"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <h3 class="greeting">안녕하세요, 민시우 Pro예요.</h3>
+          <p class="profile-intro">좋은 도구는 사람에게 시간을 돌려준다고 믿어요.</p>
+          <div class="bio">
+            <p>혼자 일하다 보니 상담도 하고, 화면도 그리고, 코드도 짜요.<br />궁금한 게 생기면 일단 만들어 보는 편이에요.</p>
+            <p>책을 읽거나 강의를 듣고 나면 제 말로 정리해 둬요.<br />예전에 적어 둔 메모가 뜻밖에 쓸모 있을 때가 참 좋아요.</p>
+            <p>쉬는 날엔 Codex, Gemini와 놀거나 자전거를 타고, 가끔은 산에 올라요. <a class="journal-ref" href="#journal-life">일상 노트</a></p>
+            <div class="profile-tags">
+              <span>#지적호기심</span><span>#자동화</span><span>#실험</span><span>#자전거</span><span>#등산</span>
+            </div>
+          </div>

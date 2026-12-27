@@ -1,0 +1,144 @@
+/*
+파일명: curiosity.scss
+경로: curiosity/curiosity.scss
+목적: 탐구하는 인물과 재생 막대를 배치함
+작성자: AI전략팀
+작성일: 2026-12-26
+수정일: 2026-12-27
+*/
+@use "../executive/executive";
+.hero {
+  min-height: max(620px, calc(100svh - var(--header)));
+  --ink: #fff9ed;
+  --accent: var(--gold);
+  color: var(--ink);
+  background: #0a172d;
+}
+.voyage,
+#journey {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+#atlas {
+  position: absolute;
+  width: min(54%, 84svh, 830px);
+  left: 70%;
+  top: 46%;
+  translate: -50% -50%;
+  transform-origin: 41.875% 74%;
+}
+.composition {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: 38px 10px;
+  .hero-copy {
+    transform-origin: top left;
+  }
+  .byline {
+    color: #ffca72;
+  }
+  .intro {
+    color: #f6f0e7;
+  }
+  .explore {
+    color: var(--navy);
+    background: var(--gold);
+  }
+  .explore:hover {
+    background: #fff;
+  }
+}
+.timeline {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 16px;
+  padding-block: 14px 28px;
+  font:
+    550 14px Shiwoo Text, Pretendard,
+    sans-serif;
+  .icon-button {
+    border-color: #ffffff60;
+  }
+  .icon-button:hover,
+  .replay:hover {
+    color: var(--gold);
+  }
+  .replay {
+    width: 36px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+  }
+  button:focus-visible,
+  input:focus-visible {
+    outline-color: var(--gold);
+  }
+}
+.track {
+  --played: 0%;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--gold) var(--played), #ffffff50 var(--played)) center / 100% 2px
+    no-repeat;
+  @mixin handle {
+    background: #ffbc43;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    border: 0;
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    @include handle;
+  }
+  &::-moz-range-thumb {
+    @include handle;
+  }
+}
+#chapter {
+  min-width: 110px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .composition {
+    align-items: flex-start;
+    padding-top: 30px;
+  }
+  .composition h1 {
+    font-size: min(15vw, 80px);
+    br {
+      display: none;
+    }
+  }
+  .composition .intro {
+    font-size: 14px;
+  }
+  .composition .explore {
+    margin-top: 12px;
+    padding: 10px 18px;
+  }
+  #atlas {
+    left: 50%;
+    top: 65%;
+    width: min(96%, 54svh, 450px);
+  }
+  .timeline {
+    gap: 6px;
+    padding-block: 8px 18px;
+  }
+  #chapter {
+    min-width: 94px;
+    font-size: 12px;
+  }
+}

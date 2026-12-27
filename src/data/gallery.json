@@ -1,0 +1,254 @@
+[
+  {
+    "slug": "local-vllm",
+    "name": "local-vllm",
+    "topic": "AI·검색",
+    "roles": "디자인 개발",
+    "description": "AI 답변의 근거를 문서와 문단까지 추적하는 로컬 검색 도구",
+    "keywords": "RAG Python pgvector PostgreSQL 인용 local-vllm",
+    "url": "/projects/local-vllm/"
+  },
+  {
+    "slug": "insight",
+    "name": "Kinsight",
+    "topic": "데이터·자동화",
+    "roles": "컨설팅 디자인",
+    "description": "제품 변경 전후의 행동을 비교하는 데이터 분석 도구",
+    "keywords": "통계 Python pandas SciPy 가입률 A/B 테스트 insight",
+    "url": "/projects/insight/"
+  },
+  {
+    "slug": "connectwon",
+    "name": "ConnectWon",
+    "topic": "디지털 서비스",
+    "roles": "디자인 개발",
+    "description": "취업·창업 준비자를 위한 공유 공간 예약과 AI 프로그램 매칭",
+    "keywords": "커넥트원 멘토링 connectwon",
+    "url": "/projects/connectwon/"
+  },
+  {
+    "slug": "ars-archive",
+    "name": "ARTIORDEX",
+    "topic": "시각화·웹",
+    "roles": "디자인 개발",
+    "description": "옵시디언에 지식을 연결하고 선별한 노트를 웹에 발행하는 아카이브",
+    "keywords": "Obsidian GitHub Pages 지식 지도 ars-archive",
+    "url": "/projects/ars-archive/"
+  },
+  {
+    "slug": "kmcp",
+    "name": "KMCP",
+    "topic": "AI·검색",
+    "roles": "컨설팅 개발",
+    "description": "AI 도구에서 공공데이터와 내부 문서를 함께 찾는 게이트웨이",
+    "keywords": "MCP TypeScript Node.js KIPRIS DART mcp-stack",
+    "url": "/projects/kmcp/"
+  },
+  {
+    "slug": "agape-care",
+    "name": "AgapeCare",
+    "topic": "디지털 서비스",
+    "roles": "컨설팅 개발",
+    "description": "요양원의 입소자 관리와 근태, 프로그램 운영, 가족 소통을 연결",
+    "keywords": "돌봄 요양시설 agape-care",
+    "url": "/projects/agape-care/"
+  },
+  {
+    "slug": "vector-engine",
+    "name": "vector-engine",
+    "topic": "AI·검색",
+    "roles": "개발",
+    "description": "벡터 간 거리를 계산해 의미가 가까운 문장을 찾는 검색 엔진",
+    "keywords": "Rust C++ 코사인 벡터 vector-engine",
+    "url": "/projects/vector-engine/"
+  },
+  {
+    "slug": "haevoyage",
+    "name": "Haevoyage",
+    "topic": "디지털 서비스",
+    "roles": "디자인 개발",
+    "description": "작은 일상 과제로 청년의 사회적 관계 회복을 돕는 플랫폼",
+    "keywords": "커뮤니티 소셜 haevoyage",
+    "url": "https://github.com/artiordex/haevoyage"
+  },
+  {
+    "slug": "motion-craft",
+    "name": "Kmotion",
+    "topic": "시각화·웹",
+    "roles": "디자인 개발",
+    "description": "장면과 시간을 편집하는 모션그래픽 제작 도구",
+    "keywords": "영상 애니메이션",
+    "note": "화면 요소가 들어오고 나가는 시점을 맞추고 장면이 이어지는 흐름을 조정합니다. 개별 장면과 전체 재생을 오가며 편집합니다."
+  },
+  {
+    "slug": "data-nexus",
+    "name": "Kgraph",
+    "topic": "데이터·자동화",
+    "roles": "디자인 개발",
+    "description": "기관·지역·주제로 공공데이터를 연결한 지식 그래프",
+    "keywords": "지역 출처 탐색",
+    "note": "같은 자료가 여러 목록에 등장해도 원래 출처와 기관을 따라갈 수 있습니다. 지역과 주제를 바꾸며 관련 자료의 연결을 살펴봅니다."
+  },
+  {
+    "slug": "bid-craft",
+    "name": "Kbid",
+    "topic": "디지털 서비스",
+    "roles": "컨설팅 개발",
+    "description": "공고 탐색부터 입찰 참여 결정까지 돕는 도구",
+    "keywords": "공공 입찰 제안서",
+    "note": "관심 분야의 공고를 찾아 자격과 제출 요건을 확인합니다. 참여하기로 결정한 공고의 자료는 제안 준비로 이어집니다."
+  },
+  {
+    "slug": "data-prep",
+    "name": "Kdata",
+    "topic": "데이터·자동화",
+    "roles": "개발",
+    "description": "분석을 위한 데이터 정제와 가공 도구",
+    "keywords": "변환 전처리",
+    "note": "열의 형식과 값의 분포를 확인하고 분석에 쓸 표로 가공합니다. 가공 결과의 구조를 요약해 다음 분석 단계에 전달합니다."
+  },
+  {
+    "slug": "dq-diag",
+    "name": "KDQ",
+    "topic": "데이터·자동화",
+    "roles": "컨설팅 개발",
+    "description": "데이터의 품질을 진단하고 개선할 항목을 찾는 도구",
+    "keywords": "품질 점검",
+    "note": "어떤 값에서 오류가 생겼는지 진단한 뒤 근거와 함께 살펴봅니다. 점검 결과는 데이터를 정제할 때 다시 활용합니다."
+  },
+  {
+    "slug": "market-gambit",
+    "name": "GAMBIT",
+    "topic": "실험·학습",
+    "roles": "디자인 컨설팅",
+    "description": "사업 전략과 시장의 변화를 실험하는 시뮬레이션",
+    "keywords": "시장 경영 게임",
+    "note": "시장 상황에 따라 다른 전략을 선택하고 결과를 비교하는 실험실입니다. 같은 조건에서 의사결정이 바뀌면 어떤 차이가 생기는지 탐색합니다."
+  },
+  {
+    "slug": "task-flow",
+    "name": "Kflow",
+    "topic": "디지털 서비스",
+    "roles": "컨설팅 개발",
+    "description": "업무 요청부터 검수와 승인까지 연결하는 작업 관리 도구",
+    "keywords": "태스크 워크플로",
+    "note": "작업을 시작하기 전에 할 일과 완료 조건을 정리합니다. 실행 결과와 검수, 승인 상태를 같은 작업에서 확인합니다."
+  },
+  {
+    "slug": "web-pick",
+    "name": "Kpick",
+    "topic": "데이터·자동화",
+    "roles": "개발",
+    "description": "웹 문서와 첨부 자료를 수집하는 데스크톱 앱",
+    "keywords": "크롤링 웹 매크로",
+    "note": "반복되는 검색과 수집 과정을 기록해 다시 실행합니다. 목록과 본문, 첨부 자료의 출처를 함께 정리해 이후 검토에 활용합니다."
+  },
+  {
+    "slug": "doc-craft",
+    "name": "Kdoc",
+    "topic": "디지털 서비스",
+    "roles": "컨설팅 개발",
+    "description": "분석 자료를 보고서로 만드는 문서 편집 환경",
+    "keywords": "문서 기획",
+    "note": "분석 결과를 문서의 목차와 본문으로 정리합니다. 보고서의 구성과 근거를 함께 검토하며 초안을 다듬습니다."
+  },
+  {
+    "slug": "web-spec",
+    "name": "Kspec",
+    "topic": "시각화·웹",
+    "roles": "디자인 컨설팅",
+    "description": "웹 화면을 검토하고 개선 전후를 대조하는 도구",
+    "keywords": "웹 접근성 품질",
+    "note": "한 화면에서 발견한 사용성 문제를 근거와 함께 정리합니다. 수정 후에는 처음 정해 둔 완료 조건을 기준으로 같은 화면을 다시 확인합니다."
+  },
+  {
+    "slug": "model-forge",
+    "name": "Model Forge",
+    "topic": "AI·검색",
+    "roles": "개발",
+    "description": "로컬 모델의 크기와 실행 성능을 비교하는 도구",
+    "keywords": "CPU 경량화",
+    "note": "실행할 기기의 자원에 맞춰 후보 모델의 용량을 비교합니다. 경량화 전후의 크기와 CPU에서의 실행 결과를 확인합니다."
+  },
+  {
+    "slug": "ai-audit",
+    "name": "Kguard",
+    "topic": "디지털 서비스",
+    "roles": "컨설팅 개발",
+    "description": "지원사업 신청부터 사업계획서 작성과 선정 후 관리까지 돕는 도구",
+    "keywords": "사업계획서 지원사업 신청 심사 ai-audit",
+    "url": "https://github.com/artiordex/ai-audit"
+  },
+  {
+    "slug": "web-demos",
+    "name": "WebDemos",
+    "topic": "시각화·웹",
+    "roles": "디자인 개발",
+    "description": "데이터 시각화와 인터랙티브 웹 데모를 모은 갤러리",
+    "keywords": "판 PAN 시각화 갤러리 web-demos",
+    "url": "https://artiordex.github.io/web-demos/"
+  },
+  {
+    "slug": "edge-aiot",
+    "name": "Kedge",
+    "topic": "데이터·자동화",
+    "roles": "개발",
+    "description": "센서 데이터의 상태와 품질을 점검하는 도구",
+    "keywords": "AIoT 엣지",
+    "note": "센서에서 들어오는 측정값을 점검하고 품질 문제를 찾습니다. 현장의 장치와 수집 데이터 사이의 관계를 살펴봅니다."
+  },
+  {
+    "slug": "tech-handbook",
+    "name": "TechHandbook",
+    "topic": "실험·학습",
+    "roles": "개발",
+    "description": "개발과 DevOps, 자료구조, 데이터 과학 기술 면접을 위한 노트",
+    "keywords": "기술 면접 알고리즘 tech-handbook",
+    "url": "https://github.com/artiordex/tech-handbook"
+  },
+  {
+    "slug": "algo-play",
+    "name": "LUDUS",
+    "topic": "실험·학습",
+    "roles": "개발",
+    "description": "알고리즘을 게임으로 풀어낸 전략 시뮬레이션",
+    "keywords": "전략 알고리즘 시뮬레이션",
+    "url": "https://github.com/artiordex/algo-play"
+  },
+  {
+    "slug": "problem-solving",
+    "name": "Ksolve",
+    "topic": "실험·학습",
+    "roles": "개발",
+    "description": "사회문제의 원인을 진단하고 해결 방안을 비교하는 시뮬레이터",
+    "keywords": "문제 진단 시나리오 시뮬레이션",
+    "url": "https://github.com/artiordex/problem-solving"
+  },
+  {
+    "slug": "quant-trade",
+    "name": "Ktrade",
+    "topic": "실험·학습",
+    "roles": "개발",
+    "description": "가상 주문과 체결 과정을 되짚어 보는 실험 환경",
+    "keywords": "퀀트 시뮬레이션",
+    "note": "시장 호가를 바탕으로 가상 주문의 체결과 비용을 기록합니다. 주문 시점부터 잔고 변화까지 하나의 흐름으로 복기합니다."
+  },
+  {
+    "slug": "toolkit",
+    "name": "Toolkit",
+    "topic": "디지털 서비스",
+    "roles": "개발",
+    "description": "문서·데이터·미디어 작업을 위한 공용 라이브러리",
+    "keywords": "자동화 도구",
+    "note": "자주 반복하는 처리를 작은 기능으로 나눴습니다. 문서와 데이터, 미디어 작업에 필요한 기능만 골라 설치하고 재사용합니다."
+  },
+  {
+    "slug": "cast",
+    "name": "CAST",
+    "topic": "AI·검색",
+    "roles": "개발",
+    "description": "요청에 맞는 도구와 모델의 선택을 돕는 서비스",
+    "keywords": "AI 라우팅",
+    "note": "정해진 규칙을 따르는 작업과 모델의 판단이 필요한 작업을 구분합니다. 요청에 맞는 실행 방법을 제안하고 검토가 필요한 경우에는 보류합니다."
+  }
+]

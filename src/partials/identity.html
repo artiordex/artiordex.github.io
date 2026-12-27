@@ -1,0 +1,94 @@
+<!--
+파일명: identity.html
+경로: src/partials/identity.html
+목적: 이름의 자형과 벡터 편집선, 콜라주를 독립된 모션 요소로 구성함
+작성자: AI전략팀
+작성일: 2026-12-26
+수정일: 2026-12-27
+-->
+<svg class="print" viewBox="0 0 1500 790" aria-hidden="true" fill="currentColor">
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <circle cx="2" cy="2" r="1.35" fill="currentColor"/>
+    </pattern>
+    <pattern id="speckle" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#fff" stroke-opacity=".19" d="M0 0L2 1M6 4L5 5M1 7L2 6"/>
+    </pattern>
+    <path id="em" d="M0 290V0H108L181 147 252 0H360V290H270V130L206 261H154L90 130V290Z"/>
+    <clipPath id="m-cut"><path id="m-mask" d="M360 0Q213 0 160 290H360Z"/></clipPath>
+    <clipPath id="last-circle"><circle r="152"/></clipPath>
+    <clipPath id="first-circle"><circle cx="1102" cy="145" r="152"/></clipPath>
+  </defs>
+  <g id="overture" opacity="0" font-weight="900" text-anchor="middle" font-size="370" letter-spacing="0">
+    <g id="landing" fill="none" stroke="var(--gold)" stroke-linecap="round">
+      <path d="M-94 0L-192 -38M-104 12L-225 24M94 0L192 -38M104 12L225 24" stroke-width="9"/>
+      <ellipse rx="130" ry="11" stroke-width="3"/>
+    </g>
+    <text textLength="229" lengthAdjust="spacingAndGlyphs">S</text>
+    <text textLength="262" lengthAdjust="spacingAndGlyphs">H</text>
+    <text textLength="86" lengthAdjust="spacingAndGlyphs">i</text>
+    <text textLength="370" lengthAdjust="spacingAndGlyphs">W</text>
+    <text textLength="218" lengthAdjust="spacingAndGlyphs">o</text>
+    <text textLength="218" lengthAdjust="spacingAndGlyphs">o</text>
+  </g>
+  <!-- partial:workspace -->
+  <g id="letters" transform="translate(0 93)">
+    <path data-glyph="" d="M1 196H86C88 222 103 235 130 235C149 235 164 228 164 213C164 197 141 192 97 181C36 166 7 144 7 92C7 33 53 -6 127 -6C199 -6 241 29 242 92H161C159 70 146 58 124 58C106 58 92 66 92 79C92 92 106 97 157 109C223 124 250 151 250 202C250 266 198 296 128 296C48 296 2 262 1 196Z"/>
+    <path data-glyph="" d="M260 0H348V107H424V0H512V290H424V181H348V290H260Z"/>
+    <path data-glyph="" d="M530 0H618V290H530Z"/>
+    <g transform="translate(75 0) scale(.88 1)"><path data-glyph="" d="M626 0H712L749 166 790 0H853L897 166 931 0H1014L935 290H863L822 139 782 290H708Z"/></g>
+    <path data-glyph="" fill-rule="evenodd" d="M1102 -7a152 152 0 1 0 0 304a152 152 0 1 0 0-304M1102 73a66 72 0 1 0 0 144a66 72 0 1 0 0-144"/>
+    <g id="second-o" transform="translate(1344 145)">
+      <path fill-rule="evenodd" d="M0 -152a152 152 0 1 0 0 304a152 152 0 1 0 0-304M0 -72a66 72 0 1 0 0 144a66 72 0 1 0 0-144"/>
+      <g id="snippet" clip-path="url(#last-circle)">
+        <circle r="152" fill="var(--sheet)"/>
+        <circle r="152" fill="url(#dots)"/>
+        <g id="code-paper" transform="rotate(-12)">
+          <path fill="#272526" d="M-158 -98L-104 -94 -82 -89 -74 -94 -46 -91 -25 -96 2 -93 19 -87 26 -92 58 -89 84 -96 108 -90 141 -94 165 -87V88L141 93 124 88 99 93 85 88 72 97 51 91 26 96 8 90 -28 96 -45 91 -72 95 -113 91 -158 98Z"/>
+          <path fill="url(#speckle)" d="M-146 -88H146V88H-146Z"/>
+          <g fill="#fffaf1" font-size="19" font-weight="540" letter-spacing="1">
+            <text x="-77" y="-47"><tspan fill="#ffbd45">function</tspan> build() {</text>
+            <text x="-59" y="-18">const idea = ask()</text>
+            <text x="-59" y="11">const plan = design(idea)</text>
+            <text x="-59" y="40"><tspan fill="#ffbd45">return</tspan> develop(plan)</text>
+            <text x="-77" y="69">}</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g clip-path="url(#first-circle)"><circle id="overlap" cx="1344" cy="145" r="152" fill="#fca311"/></g>
+    <g id="signature" fill="var(--gold)" transform="translate(1421 145)" opacity="0">
+      <path d="M0 -56V56M-56 0H56M-40 -40L40 40M-40 40L40 -40" fill="none" stroke="var(--gold)" stroke-width="18"/>
+    </g>
+    <g transform="translate(10 318)">
+      <g id="draft">
+        <use href="#em" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M-26 0H379M-26 290H379M-22 145H297M0 -22V318M90 -8V298M360 -8V297M0 0L181 261 360 0" stroke="currentColor" stroke-width="1.1" stroke-dasharray="7 5" fill="none"/>
+        <use href="#em" fill="url(#dots)" opacity=".44"/>
+      </g>
+      <use href="#em" clip-path="url(#m-cut)"/>
+      <g id="handles" fill="#fca311" stroke="currentColor">
+        <path id="bezier" d="M90 290C210 290 183 0 360 0" fill="none" stroke="#fca311" stroke-width="5"/>
+        <path d="M-6 -6H6V6H-6ZM-6 284H6V296H-6ZM84 284H96V296H84Z"/>
+        <circle id="anchor" cx="360" r="9"/>
+      </g>
+      <path data-glyph="" d="M378 0H466V290H378Z"/>
+      <path data-glyph="" d="M484 0H566L673 146V0H759V290H677L570 144V290H484Z"/>
+      <circle id="period" cx="833" cy="242" r="49" fill="#fca311"/>
+    </g>
+  </g>
+  <g id="crossing" opacity="0">
+    <use href="#code-paper"/>
+  </g>
+  <g id="leaders" fill="none" stroke="currentColor" stroke-width="1.85">
+    <g><path pathLength="1" stroke-dasharray="1"/><circle r="5.5"/></g><g><path pathLength="1" stroke-dasharray="1"/><circle r="5.5"/></g>
+    <g><path pathLength="1" stroke-dasharray="1"/><circle r="5.5"/></g><g><path pathLength="1" stroke-dasharray="1"/><circle r="5.5"/></g>
+  </g>
+  <!-- partial:studio -->
+  <g id="pen-pointer" opacity="0">
+    <circle id="click-ring" r="10" stroke="#fca311" stroke-width="5" fill="none"/>
+    <path d="M0 0L10 65 25 48 41 75 54 68 38 42 61 39Z" transform="translate(3 4)" fill="#101f39" opacity=".2"/>
+    <path d="M0 0L10 65 25 48 41 75 54 68 38 42 61 39Z" fill="#fca311" stroke="#101f39" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M9 15L14 49" stroke="#ffdc83" stroke-width="3"/>
+  </g>
+</svg>

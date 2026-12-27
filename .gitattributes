@@ -1,0 +1,8 @@
+# 파일명: .gitattributes
+# 경로: .gitattributes
+# 목적: 기존 npm 입력 파일의 Windows 줄바꿈을 유지해 공백을 검사함
+# 작성자: AI전략팀
+# 작성일: 2026-12-27
+# 수정일: 2026-12-27
+/package.json whitespace=cr-at-eol
+/package-lock.json whitespace=cr-at-eol

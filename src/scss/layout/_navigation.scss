@@ -1,0 +1,106 @@
+/*
+파일명: _navigation.scss
+경로: src/scss/layout/_navigation.scss
+목적: 홈 메뉴와 좁은 화면의 탐색 영역을 배치함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+*/
+
+@use "../abstracts/viewport" as v;
+
+.header-inner {
+  min-height: var(--header);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid #ffffff29;
+}
+#site-nav {
+  display: flex;
+  gap: clamp(18px, 2.25vw, 36px);
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 580;
+  a {
+    position: relative;
+    padding-block: 12px;
+    transition: color .2s;
+    &:hover, &[aria-current] { color: var(--gold); }
+    &[aria-current]::after {
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      content: "";
+      transform: translateX(-50%);
+    }
+  }
+}
+
+.utilities { display: flex; align-items: center; justify-self: end; gap: 2px; }
+.utilities .contact-link { margin-left: clamp(10px, 1.2vw, 18px); }
+.contact-link {
+  padding: 0 19px;
+  min-height: 42px;
+  font-size: 14px;
+  border-color: #ffffffad;
+  &:hover, &[aria-current] { background: var(--white); border-color: var(--white); color: var(--navy); }
+  &:hover svg { transform: translate(2px, -2px); }
+}
+.menu-toggle { display: none; }
+
+@include v.below(tablet) {
+  #site-nav { font-size: 14px; gap: 14px; }
+  .utilities { gap: 0; }
+  .utilities .contact-link { margin-left: 4px; }
+  .contact-link { padding-inline: 14px; gap: 6px; }
+}
+
+@include v.below(phone) {
+  .site-header { position: relative; }
+  .enhanced .site-header { position: sticky; }
+  .preparing:not(.enhanced) #site-nav { display: none; }
+  .header-inner { grid-template-columns: auto 1fr; }
+  .utilities .contact-link { margin-inline: 5px; }
+  .menu-toggle { display: grid; font-size: 20px; }
+  .menu-toggle[aria-expanded="true"] { color: var(--gold); }
+  .menu-toggle[aria-expanded="true"] path, .menu-toggle[aria-expanded="false"] use { display: none; }
+  :root:not(.enhanced) .utilities { padding-block: 12px; }
+  #site-nav { grid-area: 2 / 1 / 3 / 3; flex-wrap: wrap; row-gap: 0; }
+  .enhanced #site-nav {
+    display: none;
+    position: absolute;
+    inset: var(--header) 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    max-height: calc(100dvh - var(--header));
+    overflow: auto;
+    padding: 12px 6% 24px;
+    font-size: 17px;
+    gap: 0;
+    background: var(--stage);
+    box-shadow: 0 14px 22px #0002;
+    a { padding-block: 14px; }
+    a[aria-current]::after { bottom: 47%; left: auto; right: 8px; }
+    &.open { display: flex; }
+  }
+}
+
+@include v.below(small) {
+  .utilities .icon-button { width: 36px; }
+  .utilities .contact-link { margin-inline: 4px; }
+  .contact-link svg { display: none; }
+  .contact-link { font-size: 13px; padding-inline: 12px; min-height: 36px; }
+}
+
+@include v.below(compact) {
+  .utilities .icon-button { width: 32px; }
+  .utilities .contact-link { margin-inline: 1px; padding-inline: 9px; }
+}

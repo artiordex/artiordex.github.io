@@ -1,0 +1,46 @@
+<!--
+파일명: ars-archive.svg
+경로: assets/images/ars-archive.svg
+목적: 지식 노트를 모으고 연결하는 아카이브를 도해함
+작성자: AI전략팀
+작성일: 2026-12-25
+수정일: 2026-12-27
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" width="640" height="358">
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 36V0H36" stroke="#fff" fill="none" opacity=".26"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M0 0V6" stroke="#14213d" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#14213d" d="M0 0H640V358H0Z"/>
+  <path fill="url(#grid)" d="M0 0H640V358H0Z"/>
+  <g stroke-width="4" stroke="#14213d" stroke-linejoin="round">
+    <path fill="#fff" d="M154 292L107 114Q104 97 120 97H207L240 119H443L477 270L448 298H168Q156 298 154 292Z"/>
+    <path fill="#fca311" d="M164 287L120 107H203L235 129H436L470 269L447 290Z"/>
+    <g class="archive-leaves">
+      <g class="folder-back" transform="rotate(-16 294 191)">
+        <rect x="190" y="60" width="190" height="208" rx="6" fill="#e5e5e5"/>
+        <path d="M212 85H349M212 104H319M212 122H269" fill="none" stroke-linecap="round" stroke-width="7"/>
+      </g>
+      <g class="folder-front" transform="rotate(8 340 181)">
+        <rect x="257" y="43" width="187" height="204" rx="6" fill="#fff"/>
+        <path d="M277 65h52M277 76h32" stroke-width="5"/>
+        <path d="M287 145L337 106L400 130L413 84M337 106L372 160" fill="none" stroke-width="3"/>
+        <g fill="#fca311">
+          <circle cx="287" cy="145" r="8"/><circle cx="337" cy="106" r="11"/><circle cx="400" cy="130" r="8"/>
+          <circle cx="413" cy="84" r="8"/><circle cx="372" cy="160" r="8"/>
+        </g>
+      </g>
+    </g>
+    <path fill="#e5e5e5" d="M158 288L190 164Q193 152 206 152H296L321 170H519L485 293Q482 305 468 305H176Q155 305 158 288Z"/>
+    <path fill="#fca311" d="M166 290L198 174Q200 165 210 165H291L316 183H515Q527 183 523 196L490 303Q488 311 478 311H170L152 290Q159 298 166 290Z"/>
+    <path d="M416 300H478L508 195Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M213 217H302L297 238H208Z" fill="#fff" stroke-width="3"/>
+    <path d="M220 227h57" stroke-width="4"/>
+  </g>
+  <path fill="#fff" d="M511 54Q511 85 539 85Q511 85 511 115Q511 85 482 85Q511 85 511 54Z"/>
+  <path d="M95 213v26M82 226h26M477 121v14M470 128h14" stroke="#fca311" stroke-width="4"/>
+</svg>

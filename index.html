@@ -2,245 +2,274 @@
 =============================================================================
 파일명: index.html
 경로: index.html
-목적: 민시우의 AI 활용·지식 축적 방식과 공개 작업을 소개함
+목적: 민시우의 대표 작업과 소개, 노트 및 채널을 소개함
 작성자: AI전략팀
 작성일: 2025-12-12
-수정일: 2026-12-20
+수정일: 2026-12-27
 =============================================================================
 -->
 <!doctype html>
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f1e9" />
-    <meta
-      name="description"
-      content="민시우는 AI로 탐구하고 배운 것을 기록해 다시 쓰는 사람입니다. 지식이 도구가 된 작업과 생각을 소개합니다."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14213d" />
+    <title>Shiwoo Min.</title>
+    <meta name="description" content="민시우의 포트폴리오. 디자인과 업무 컨설팅, AI 에이전트 개발을 연결한 프로젝트와 일하는 방식, 책과 일상에 관한 기록을 소개합니다." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="민시우 — AI로 탐구하고, 배운 것을 기록합니다" />
-    <meta
-      property="og:description"
-      content="AI와 함께 탐구하고, 근거를 확인하고, 다음 일에 다시 쓰기 위해 기록합니다."
-    />
-    <title>민시우 — AI로 탐구하고, 배운 것을 기록합니다</title>
-    <link rel="preload" href="/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon/favicon_io/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="/favicon/favicon_io/apple-touch-icon.png" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://artiordex.github.io/" />
+    <meta property="og:title" content="민시우 · Shiwoo Min — 디자이너, 컨설턴트, 개발자" />
+    <meta property="og:description" content="일하는 사람의 고민을 듣고, 화면을 설계하고, 코드로 구현합니다. 민시우의 프로젝트와 작업 노트를 만나 보세요." />
+    <!-- partial:head -->
+    <link rel="preload" href="/fonts/Anton-Latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/scss/main.scss" />
   </head>
   <body>
-    <a class="skip-link" href="#main">본문으로 이동</a>
+    <!-- partial:icons -->
+    <a href="#main" class="skip">본문 바로가기</a>
 
     <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="민시우 홈">
-        <span class="wordmark__stamp" aria-hidden="true">SM</span>
-        <span class="wordmark__name">SHIWOO MIN<span>PERSONAL INDEX</span></span>
-      </a>
-      <nav class="site-nav" aria-label="주요 메뉴">
-        <a href="#method">기록 방식</a>
-        <a href="#work">작업 기록</a>
-        <a class="site-nav__contact" href="#contact">연락하기 <span aria-hidden="true">↗</span></a>
-      </nav>
+      <div class="wrap header-inner">
+        <div class="brand-row">
+          <div class="mood">
+          <span class="status-avatar" tabindex="0" role="img" aria-describedby="mood-tip" aria-label="오늘의 기분">
+            <span><img src="/assets/images/status-bird.webp" width="240" height="239" alt="" /></span>
+            <svg class="mood-emoji" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="12" fill="#fff9ed"/>
+              <g fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="#14213d" d="M12 8Q8 5 4 6v11q4-1 8 2q4-3 8-2V6q-4-1-8 2v11"/>
+                <path stroke="#ed8800" d="M16 6v5"/>
+              </g>
+            </svg>
+          </span>
+          <span role="tooltip" id="mood-tip">오늘의 기분</span>
+          </div>
+          <a class="brand" href="#top" aria-label="Shiwoo Min · 민시우 홈"><span lang="en" class="brand-name"><span>S</span><span>h</span><span>i</span><span>w</span><span>o</span><span>o</span> <span>M</span><span>i</span><span>n</span></span></a>
+        </div>
+        <nav id="site-nav" aria-label="주요 메뉴">
+          <a href="#about">소개</a>
+          <a href="#work">포트폴리오</a>
+          <a href="#expertise">일하는 방식</a>
+          <a href="#method">기록</a>
+          <a href="#channels">채널</a>
+        </nav>
+        <div class="utilities">
+          <!-- partial:theme -->
+          <a class="pill contact-link" href="#contact">연락하기 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+          <!-- partial:language -->
+          <button class="icon-button menu-toggle" type="button" aria-label="메뉴" aria-controls="site-nav" aria-expanded="false" hidden>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20" /><use href="#close" /></svg>
+          </button>
+        </div>
+      </div>
     </header>
 
     <main id="main">
-      <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
-        <div class="hero__copy">
-          <p class="eyebrow"><span class="eyebrow__dot"></span> 민시우 · 개인 기록</p>
-          <h1 id="hero-title">AI로 탐구하고,<br /><em>배운 것을</em><br />기록합니다</h1>
-          <p class="hero__intro">
-            다음에 같은 질문을 만났을 때 어디서부터 이어갈 수 있을까요? 저는 답을 찾은 과정과 출처를 한곳에 모읍니다.
-          </p>
-          <div class="hero__actions">
-            <a class="button button--ink" href="#method">기록 한 편 읽기 <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#work">공개 작업 보기 <span aria-hidden="true">↗</span></a>
+      <section class="hero" id="top" aria-labelledby="hero-title" data-role="design">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <h1 id="hero-title" lang="en" aria-label="Shiwoo Min — Product Designer, Digital Consultant, Full-stack Developer">
+              <a href="#work" data-field="design" aria-label="Product Designer. 디자인 프로젝트 보기">
+                <span class="role-line">Product</span>
+                <span class="role-line">Designer.</span>
+              </a>
+              <a href="#work" data-field="consulting" aria-label="Digital Consultant. 컨설팅 프로젝트 보기" hidden>
+                <span class="role-line">Digital</span>
+                <span class="role-line">Consultant.</span>
+              </a>
+              <a href="#work" data-field="development" aria-label="Full-stack Developer. 개발 프로젝트 보기" hidden>
+                <span class="role-line">Full-stack</span>
+                <span class="role-line">Developer.</span>
+              </a>
+            </h1>
+            <div class="descriptions">
+              <p class="intro" data-intro="design">AI가 인용한 문장은 어디에서 왔을까요?<br />답변에서 원문까지 한 번에 이어지도록 설계합니다.</p>
+              <p class="intro" data-intro="consulting" hidden>가입자가 늘면 새 화면이 더 좋은 걸까요?<br />팀이 판단할 수 있도록 비교 기준부터 정합니다.</p>
+              <p class="intro" data-intro="development" hidden>검색 결과의 첫 줄은 어떻게 정해질까요?<br />문장의 의미를 비교하고 순위를 매기는 엔진을 만듭니다.</p>
+            </div>
+            <div class="hero-actions">
+              <a class="pill primary" href="#work">프로젝트 보기 <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a>
+              <div class="social">
+                <a href="https://github.com/artiordex" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github" /></svg></a>
+                <a href="https://www.linkedin.com/in/shiwoo-min-a493aa263/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#linkedin" /></svg></a>
+                <a href="https://www.youtube.com/@artiordex" aria-label="YouTube · @artiordex" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#youtube" /></svg></a>
+                <a href="https://artiordex.notion.site/Shiver-Digital-Log-23f92a86c03b8073abbbfb5ee14be57e" aria-label="Notion · Shiver Digital Log" title="Shiver | Digital Log" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#notion" /></svg></a>
+                <a href="mailto:artiordex@gmail.com" aria-label="이메일 보내기"><svg class="icon" aria-hidden="true"><use href="#mail" /></svg></a>
+              </div>
+            </div>
           </div>
-          <p class="hero__note"><span>현재 관심</span> AI가 인용한 문장을 원문에서 찾는 법</p>
+          <div class="studio">
+            <div class="deck">
+            <a href="/projects/local-vllm/" class="sample" data-position="0">
+              <img src="/images/local-vllm.svg" width="640" height="358" alt="" draggable="false" />
+              <span class="caption"><span class="sample-number">01</span><strong>local-vllm</strong><span>정보 설계</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+            </a>
+            <a href="/projects/insight/" class="sample" data-position="1" inert>
+              <img src="/images/insight.svg" width="640" height="358" alt="" draggable="false" />
+              <span class="caption"><span class="sample-number">02</span><strong>Kinsight</strong><span>데이터 컨설팅</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+            </a>
+            <a href="/projects/vector-engine/" class="sample" data-position="2" inert>
+              <img src="/images/vector-engine.svg" width="640" height="358" alt="" draggable="false" />
+              <span class="caption"><span class="sample-number">03</span><strong>vector-engine</strong><span>검색 엔진 개발</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+            </a>
+            </div>
+          </div>
         </div>
-
-        <figure class="archive-art" aria-labelledby="archive-art-caption">
-          <div class="archive-art__topline">
-            <span>FIELD NOTE <b>001</b></span>
-            <span>HUMAN × AI</span>
+        <div class="wrap reel" hidden>
+          <div class="scene-list" role="group" aria-label="직무별 장면 선택">
+            <button type="button" data-scene="design" aria-pressed="true"><span>01</span> 디자인</button>
+            <button type="button" data-scene="consulting" aria-pressed="false"><span>02</span> 컨설팅</button>
+            <button type="button" data-scene="development" aria-pressed="false"><span>03</span> 개발</button>
           </div>
-          <svg class="archive-art__routes" viewBox="0 0 560 470" fill="none" aria-hidden="true">
-            <path d="M85 130C154 56 227 77 280 154s119 108 200 30" />
-            <path d="M94 322c91 46 143 21 191-62s112-114 197-83" />
-            <circle cx="85" cy="130" r="4" />
-            <circle cx="480" cy="184" r="4" />
-            <circle cx="94" cy="322" r="4" />
-          </svg>
-          <div class="archive-art__paper archive-art__paper--back" aria-hidden="true"></div>
-          <div class="archive-art__note archive-art__note--query">
-            <span class="mini-label"><b>01</b> QUESTION</span>
-            <strong>무엇을 알고 싶은가</strong>
-            <span class="note-mark note-mark--blue" aria-hidden="true"></span>
+          <div class="transport" role="group" aria-label="장면 재생">
+            <button type="button" class="icon-button prev" aria-label="이전 장면"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+            <button type="button" class="icon-button motion-toggle" aria-label="자동 움직임 멈추기" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="pause" d="M9.5 8.5v7m5-7v7" stroke-width="2.5"/>
+                <path class="play" fill="currentColor" stroke="none" d="M9 7v10l8-5Z"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-button next" aria-label="다음 장면"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
           </div>
-          <div class="archive-art__note archive-art__note--source">
-            <span class="mini-label"><b>02</b> SOURCE</span>
-            <strong>어디서 확인했는가</strong>
-            <span class="source-lines" aria-hidden="true"><i></i><i></i><i></i></span>
-          </div>
-          <div class="archive-art__note archive-art__note--reuse">
-            <span class="mini-label"><b>04</b> REUSE</span>
-            <strong>다음 일의 재료로</strong>
-            <span class="reuse-arrow" aria-hidden="true">↗</span>
-          </div>
-          <div class="archive-art__card">
-            <div class="archive-art__cardhead">
-              <span class="archive-art__pin" aria-hidden="true"></span>
-              <span>03 / RECORD</span>
-              <span>SM</span>
-            </div>
-            <div class="archive-art__glyph" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-              <b>·</b>
-            </div>
-            <p class="archive-art__question">Q. 무엇을 AI에 맡기고,<br />무엇을 남길까?</p>
-            <p class="archive-art__answer"><span>NOTE</span><em>반복은 코드로<br />기준은 기록으로<br />새 판단은 AI와</em></p>
-            <div class="archive-art__cardfoot">
-              <span>탐구 → 확인 → 기록</span>
-              <span>2026</span>
-            </div>
-          </div>
-          <figcaption id="archive-art-caption">질문에서 시작해, 확인한 것을 다음에 쓸 수 있도록 남기는 과정</figcaption>
-        </figure>
-      </section>
-
-      <div class="running-line" aria-label="탐구, 출처 확인, 기록, 재사용">
-        <span>EXPLORE</span><i></i><span>VERIFY</span><i></i><span>KEEP</span><i></i><span>REUSE</span><i></i><span>EXPLORE</span>
-      </div>
-
-      <section class="method section-wrap" id="method" aria-labelledby="method-title">
-        <div class="section-index">
-          <span>01 / APPROACH</span>
-          <span class="section-index__line"></span>
-          <span>나의 기록 방식</span>
-        </div>
-        <div class="method__main">
-          <div class="method__intro">
-            <p class="eyebrow">FIELD NOTE 001 · LOCAL-VLLM</p>
-            <h2 id="method-title">두 번 찾으면<br />근거도 두 개일까?</h2>
-            <p>
-              AI가 찾아온 두 문장이 같은 문단에서 나온다면, 두 문장을 각각 근거로 세어도 될까? 원문으로 돌아가 확인하는 규칙을 만들었습니다.
-            </p>
-          </div>
-          <ol class="method-flow">
-            <li>
-              <span class="method-flow__number">01</span>
-              <div><h3>탐구</h3><p>검색에 걸린 두 문장이 어느 문단에서 왔는지 찾습니다</p></div>
-              <span class="method-flow__mark" aria-hidden="true">↗</span>
-            </li>
-            <li>
-              <span class="method-flow__number">02</span>
-              <div><h3>확인</h3><p>문서와 판본, 문단 위치와 본문을 대조합니다</p></div>
-              <span class="method-flow__mark" aria-hidden="true">⌕</span>
-            </li>
-            <li>
-              <span class="method-flow__number">03</span>
-              <div><h3>기록</h3><p>넷이 모두 같을 때만 원문을 한 번 인용합니다</p></div>
-              <span class="method-flow__mark" aria-hidden="true">⌁</span>
-            </li>
-            <li>
-              <span class="method-flow__number">04</span>
-              <div><h3>재사용</h3><p>다음 검색에도 같은 기준을 적용하고 인용 번호를 맞춥니다</p></div>
-              <span class="method-flow__mark" aria-hidden="true">↻</span>
-            </li>
-          </ol>
-        </div>
-        <details class="method-result">
-          <summary>직접 확인한 결과 <span>검색 결과 7개 → 인용 6개</span></summary>
-          <p>local-vllm 테스트에서 일곱 개 중 두 개가 같은 판본의 같은 문단을 가리켜 하나로 묶었습니다. 이름이 같아도 다른 문서이거나 개정본인 경우, 문서나 판본을 확인할 수 없는 경우에는 따로 남겼습니다.</p>
-        </details>
-      </section>
-
-      <section class="work" id="work" aria-labelledby="work-title">
-        <div class="section-wrap">
-          <div class="section-index section-index--light">
-            <span>02 / OPEN WORK</span>
-            <span class="section-index__line"></span>
-            <span>공개 저장소</span>
-          </div>
-          <div class="work__heading">
-            <div>
-              <p class="eyebrow">NOTES BECOME TOOLS</p>
-              <h2 id="work-title">기록이 도구가 된 곳</h2>
-            </div>
-            <p>생각을 데이터·검색·연결 도구로 옮긴 공개 작업입니다. 진행 중인 프로젝트도 포함합니다.</p>
-          </div>
-
-          <ol class="work-list">
-            <li class="work-item">
-              <span class="work-item__number">01</span>
-              <div class="work-item__symbol work-item__symbol--mcp" aria-hidden="true"><span>↗</span><i></i><i></i><i></i></div>
-              <div class="work-item__body">
-                <p class="work-item__type">TOOL CONNECTION · KMCP</p>
-                <h3>필요한 도구를 한곳에서 연결하기</h3>
-                <p>공공데이터와 로컬 프로젝트 도구를 MCP 게이트웨이로 묶어, AI 클라이언트가 필요한 기능을 찾아 쓰도록 구성합니다</p>
-              </div>
-              <a class="work-item__link" href="https://github.com/artiordex/mcp-stack" target="_blank" rel="noopener noreferrer" aria-label="KMCP 공개 저장소 열기">저장소 <span aria-hidden="true">↗</span></a>
-            </li>
-            <li class="work-item">
-              <span class="work-item__number">02</span>
-              <div class="work-item__symbol work-item__symbol--search" aria-hidden="true"><span></span><i></i></div>
-              <div class="work-item__body">
-                <p class="work-item__type">LOCAL SEARCH · LOCAL-VLLM</p>
-                <h3>답변에 참고한 자료를 함께 남기기</h3>
-                <p>문서 검색과 로컬 모델 호출을 구분해, 출처만 필요할 때는 검색으로 답을 찾고 설명이 필요할 때 생성 모델을 사용합니다</p>
-              </div>
-              <a class="work-item__link" href="https://github.com/artiordex/local-vllm" target="_blank" rel="noopener noreferrer" aria-label="Local VLLM 공개 저장소 열기">저장소 <span aria-hidden="true">↗</span></a>
-            </li>
-            <li class="work-item">
-              <span class="work-item__number">03</span>
-              <div class="work-item__symbol work-item__symbol--vector" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></div>
-              <div class="work-item__body">
-                <p class="work-item__type">SIMILARITY · VECTOR-ENGINE</p>
-                <h3>비슷한 자료를 점수와 함께 찾기</h3>
-                <p>문장 임베딩을 입력받아 C++와 Rust에서 유사도를 계산하고, 검색 순위와 점수를 반환하는 엔진을 다룹니다</p>
-              </div>
-              <a class="work-item__link" href="https://github.com/artiordex/vector-engine" target="_blank" rel="noopener noreferrer" aria-label="Vector Engine 공개 저장소 열기">저장소 <span aria-hidden="true">↗</span></a>
-            </li>
-            <li class="work-item">
-              <span class="work-item__number">04</span>
-              <div class="work-item__symbol work-item__symbol--insight" aria-hidden="true"><i></i><i></i><i></i><span>∿</span></div>
-              <div class="work-item__body">
-                <p class="work-item__type">DATA ANALYSIS · INSIGHT</p>
-                <h3>분석 방법을 실제 데이터에 적용하기</h3>
-                <p>데이터 처리·통계 분석 라이브러리를 조합해 분석 절차를 실행하고 결과를 살펴보는 프로젝트입니다</p>
-              </div>
-              <a class="work-item__link" href="https://github.com/artiordex/insight" target="_blank" rel="noopener noreferrer" aria-label="Insight 공개 저장소 열기">저장소 <span aria-hidden="true">↗</span></a>
-            </li>
-          </ol>
-          <a class="all-work-link" href="https://github.com/artiordex" target="_blank" rel="noopener noreferrer">GitHub에서 공개 작업 더 보기 <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
-      <section class="closing section-wrap" aria-labelledby="closing-title">
-        <div class="closing__label"><span class="closing__spark" aria-hidden="true">✳</span><span>THE NEXT NOTE</span></div>
-        <div class="closing__content">
-          <h2 id="closing-title">지식을 쌓고,<br /><em>함께 쓸 방법을</em><br />찾고 있습니다</h2>
-          <p>AI 활용, 지식 기록, 자료 정리에 관해 이야기 나눠요.</p>
-          <a class="button button--accent" href="mailto:artiordex@gmail.com">이야기 나누기 <span aria-hidden="true">↗</span></a>
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="wrap section profile-layout">
+          <!-- partial:about -->
+          <div class="profile-links">
+            <a class="text-link" href="#work">포트폴리오 보기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="text-link motion-intro" href="/inside/">모션으로 보는 자기소개 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </div>
-        <div class="closing__stamp" aria-hidden="true"><span>KEEP</span><b>GOOD<br />QUESTIONS</b><span>2026 · SM</span></div>
+      </section>
+
+      <!-- partial:now -->
+      <section class="wrap section work" id="work" aria-labelledby="work-title">
+        <div class="work-head">
+          <h2 class="title" id="work-title" lang="en">Portfolio<span>.</span></h2>
+          <a href="/projects/" data-archive-link class="text-link">모아보기 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <!-- partial:archive -->
+      </section>
+
+      <section class="expertise" id="expertise" aria-labelledby="expertise-title">
+        <div class="wrap section split">
+          <div>
+            <h2 class="title" id="expertise-title" lang="en">How I Work<span>.</span></h2>
+            <p>한 장의 보고서가 완성되기까지<br />세 가지 역할을 오갑니다.</p>
+          </div>
+          <div class="roles">
+            <article>
+              <svg class="role-icon" viewBox="0 0 52 52" aria-hidden="true">
+                <path d="M5 6l30 9 5 16-11 10-16-5Z" /><path d="M5 6l15 15M29 41l6 6 12-12-7-5"/>
+                <circle cx="23" cy="24" r="4" fill="#fca311" />
+              </svg>
+              <div><h3>디자인</h3><p>사용자가 가장 먼저 확인할 내용을 찾습니다. 보고서라면 중요한 숫자 곁에 원문 링크를 두고, 근거를 찾기 쉬운지 살펴봅니다.</p>
+                <p class="skill-set">정보 설계 · 프로토타이핑 · 데이터 시각화</p>
+                <a class="text-link" href="#work" data-field="design">디자인 작업 보기 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+              </div>
+            </article>
+            <article>
+              <svg class="role-icon" viewBox="0 0 52 52" aria-hidden="true">
+                <path d="M6 32v13h40M7 26l12-12 10 9L45 7M35 7h10v10"/><rect fill="#fca311" x="33" y="25" width="8" height="20" rx="1"/><path d="M15 45V32h8v13"/>
+              </svg>
+              <div><h3>컨설팅</h3><p>담당자와 함께 자료가 오가는 경로를 그립니다. 자동으로 처리할 단계와 사람의 판단이 필요한 단계를 나누고, 무엇부터 바꿀지 정합니다.</p>
+                <p class="skill-set">업무 분석 · 자동화 설계 · A/B 테스트</p>
+                <a class="text-link" href="#work" data-field="consulting">컨설팅 작업 보기 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+              </div>
+            </article>
+            <article>
+              <svg class="role-icon" viewBox="0 0 52 52" aria-hidden="true">
+                <path d="M17 15 5 26l12 11m18-22 12 11-12 11"/><path d="M30 7 22 45" stroke="#fca311" stroke-width="5"/>
+              </svg>
+              <div><h3>개발</h3><p>보고서 한 장에 필요한 기능부터 구현합니다. 원문을 검색해 수치를 가져오고, 같은 문단을 여러 번 참조해도 출처는 한 번만 표시하도록 만듭니다.</p>
+                <p class="skill-set">TypeScript · Python · PostgreSQL · Rust</p>
+                <a class="text-link" href="#work" data-field="development">개발 작업 보기 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- partial:journal -->
+      <section class="channels" id="channels" aria-labelledby="channels-title">
+        <div class="wrap section">
+          <h2 class="title" lang="en" id="channels-title">Channels<span>.</span></h2>
+          <div class="channel-links">
+            <a class="youtube" href="https://www.youtube.com/@artiordex" target="_blank" rel="noopener noreferrer">
+              <span class="yt-title"><svg aria-hidden="true" viewBox="0 0 32 24"><path fill="currentColor" fill-rule="evenodd" d="M1 6Q1 2 6 2Q16 1 26 2Q31 2 31 6Q32 12 31 18Q31 22 26 22Q16 23 6 22Q1 22 1 18Q0 12 1 6M13 7.5V17L21 12Z"/></svg>YouTube</span>
+              <span class="yt-name"><strong>(주)아티올덱스</strong>@artiordex</span>
+              <svg class="yt-star" aria-hidden="true"><use href="#mark"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+            <div class="networks">
+              <a href="https://github.com/artiordex" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <span>artiordex</span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/shiwoo-min-a493aa263/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg> LinkedIn <span>Shiwoo Min</span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+              <a href="https://www.instagram.com/artiordex/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="2.1" y="2.1" width="19.8" height="19.8" rx="5.8"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.8" cy="6.3" r="1.3" fill="currentColor" stroke="none"/>
+                </svg> Instagram <span>@artiordex</span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+              <a href="https://www.threads.com/@artiordex" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M20.5 8C19.4 3.7 16.8 2 12 2 6.1 2 3.2 5.7 3.2 12S6 22 12.2 22c4.4 0 8-2.1 8-5.9 0-3.5-3.5-5.1-7.4-5.1-2.9 0-4.2 1.1-4.2 3s1.5 2.9 3.3 2.9c2.6 0 4.1-1.9 4.1-5.8 0-3.3-1.5-4.7-4-4.7-1.5 0-2.7.6-3.5 1.7"/>
+                </svg> Threads <span>@artiordex</span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+              <a href="https://artiordex.notion.site/Shiver-Digital-Log-23f92a86c03b8073abbbfb5ee14be57e" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#notion"/></svg> Notion <span>Shiver | Digital Log</span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
-
-    <footer class="site-footer" id="contact">
-      <a class="wordmark wordmark--footer" href="#top" aria-label="페이지 위로 이동">
-        <span class="wordmark__stamp" aria-hidden="true">SM</span>
-        <span class="wordmark__name">SHIWOO MIN<span>PERSONAL INDEX</span></span>
-      </a>
-      <p>배운 것을 기록하고, 다시 쓸 수 있게</p>
-      <div class="site-footer__links">
-        <a href="mailto:artiordex@gmail.com">Email</a>
-        <a href="https://github.com/artiordex" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://www.linkedin.com/in/shiwoo-min-a493aa263/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contact-main">
+          <div>
+            <h2 lang="en">Contact<span>.</span></h2>
+            <p>함께 풀고 싶은 문제를 메일로 들려주세요.</p>
+          </div>
+          <div class="contact-address">
+            <a class="email" href="mailto:artiordex@gmail.com"><span>artiordex@gmail.com</span> <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <div class="email-actions">
+              <button type="button" hidden data-copy-email>이메일 주소 복사</button>
+              <span role="status" class="copy-status"></span>
+            </div>
+          </div>
+        </div>
+        <div class="credits">
+          <span>© 2026 Shiwoo Min</span>
+          <nav class="quick-menu" aria-label="빠른 메뉴">
+            <button class="quick-toggle" type="button" aria-expanded="false" aria-controls="quick-links" aria-label="빠른 메뉴">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+            </button>
+            <div id="quick-links">
+              <button type="button" data-card hidden aria-label="디지털 명함" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M5 16q3-5 6 0M14 10h5m-5 4h4"/></svg></button>
+              <a data-coffee href="mailto:artiordex@gmail.com?subject=Coffee%20chat" aria-label="커피챗"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 1 1 0 6h-2M7 3v2m4-2v2M3 22h16"/></svg></a>
+              <a href="#top" class="to-top" aria-label="맨 위로"><svg class="icon" aria-hidden="true"><use href="#up" /></svg></a>
+            </div>
+          </nav>
+        </div>
       </div>
-      <span class="site-footer__copyright">© 2026 SHIWOO MIN</span>
     </footer>
 
+    <dialog class="case-reader" aria-labelledby="reader-title">
+      <div class="reader-head"><h2 id="reader-title" tabindex="-1"></h2><button type="button" class="reader-close">닫기 <svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+      <div class="reader-body"></div>
+    </dialog>
+    <!-- project-templates -->
     <script type="module" src="/src/scripts/main.ts"></script>
   </body>
 </html>
