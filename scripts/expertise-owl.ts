@@ -7,7 +7,7 @@
 수정일: 2026-12-28
 */
 
-import { cycle, hold, ramp, owlPose } from "../src/scripts/animations/film-layout";
+import { cycle, hold, ramp, owlPose, portraitScale, portraitTop, walkDistance } from "../src/scripts/animations/film-layout";
 
 const { sin, cos, PI } = Math;
 const round = (n: number) => Math.round(n * 1000) / 1000;
@@ -33,8 +33,9 @@ function greetingWing(t:number, typing:number) {
   const lift=wave+.70*explain;
   const flick=wave*hold(t,.08,32.14,.78)*(7*cycle(t,7.1)+3*cycle(t,3.8));
   const swing=(122-163*lift+flick)*rad;
-  const x=232+(47+18*lift)*cos(swing);
-  const y=154+(49+32*lift**3)*sin(swing)+typing;
+  const folded=(1-lift)**2;
+  const x=232+(47+18*lift)*cos(swing)-9*folded;
+  const y=154+(49+32*lift**3)*sin(swing)+(2+5.6*typing)*folded;
   const twist=swing+(20-48*lift)*rad;
   const point=(along:number,across:number)=>
     `${round(x+along*cos(twist)-across*sin(twist))} ${round(y+along*sin(twist)+across*cos(twist))}`;
@@ -42,7 +43,7 @@ function greetingWing(t:number, typing:number) {
     Q${point(8,-11)} ${point(3,-3)}`;
   const edge=`${ridge} Q${point(9,4)} ${point(1,9)}
     Q${point(0,16)} ${point(-13,15)}
-    Q${point(-24,15+12*lift)} ${214+29*lift} ${171+5*lift}`;
+    Q${point(-20,14+13*lift)} ${218+25*lift} ${169+7*lift}`;
   // 접으면 등이 더 드러나고 들어 올리면 안쪽 깃이 관객을 향함
   const roll=1-lift;
   const mantle=`${ridge} Q${point(-4,1+roll)} ${point(-19,2+roll)}
@@ -70,9 +71,9 @@ function presentSketch(t: number, note: number) {
   return `
     ${plumage(`${penSide}
         Q${x-17} ${y-7} ${x-10} ${y+5}
-        C${x-2} ${y+22} ${x+14} ${y+16} 90 185`,
-      "L110 178 L141 137",`M${x+13} ${y+7} Q${x+22} ${y+9} ${x+30} ${y+5}`,
-      `${penSide} Q${x} ${y-1} ${x+21} ${y-3} L${x+16} ${y-6} Q${x+32} ${y-10} 142 131`)}
+        C${x-2} ${y+24} 85 171 90 192`,
+      "L109 170L141 137",`M${x+13} ${y+8} Q${x+22} ${y+10} ${x+30} ${y+6}`,
+      `${penSide} Q${x+2} ${y+1} ${x+25} ${y-1} L${x+20} ${y-4} Q${x+46} ${y-4} 142 131`)}
     <g transform="${move(x,y)} ${rotate(angle,0,0)}" stroke-width="4">
       <rect x="-9" y="-43" width="18" height="80" rx="7" fill="${ink}"/>
       <path d="M-3 -38V30" stroke="${gold}" stroke-width="6"/>
@@ -84,11 +85,11 @@ function presentSketch(t: number, note: number) {
       <path d="M13 2Q6 -1 -3 0" stroke-width="3" fill="none"/>
     </g>
     <path d="${shoulder} L203 177 L187 135" fill="${paper}" stroke="none"/>
-    <g transform="${move(7*note-5*show,4*note-9*show)} ${rotate(10-13*note-11*show,211,188)}" stroke-width="4">
+    <g transform="${move(7*note-5*show,-2+note-9*show)} ${rotate(10-13*note-11*show,211,188)}" stroke-width="4">
       <rect x="153" y="156" width="65" height="78" rx="5" fill="${gold}" transform="rotate(-14 185 195)"/>
       <rect x="166" y="148" width="65" height="81" rx="5"/>
       <path d="M177 161H209M177 171H197" stroke-width="3"/>
-      <path d="M178 213V199H186V213ZM191 213V192H199V213ZM204 213V181H212V213Z" fill="${gold}" stroke-width="3"/>
+      <path d="M174 212V198H181V212ZM185 212V191H192V212ZM196 212V180H203V212Z" fill="${gold}" stroke-width="3"/>
     </g>
     ${plumage(`${shoulder}
       Q${grip} ${210-rise} ${grip-4} ${204-rise}
@@ -135,8 +136,8 @@ function openBook(t: number, offer: number) {
       ${side < 0 ? `<use href="#mark" x="${width/2-13}" y="8" width="29" height="29" color="${ink}"/>`
         : `<path d="M17 14Q36 8 ${width-18} 8V34Q38 34 17 40Z" stroke="none" fill="url(#owl-hatch)" opacity=".54"/>`}`;
     const badge = outward && side===1 ? `
-      <circle cx="46" cy="23" r="23" fill="${gold}" stroke-width="4"/>
-      <path d="M35 23L43 31 57 14" fill="none"/>` : decoration;
+      <circle cx="40" cy="23" r="21" fill="${gold}" stroke-width="4"/>
+      <path d="M30 23L38 31 51 15" fill="none"/>` : decoration;
     return `<g transform="${scale(side,1)}">
       <path d="${strip(top,bottom)}" fill="${paper}" stroke-width="4"/>
       <path d="${strip(top+edge*.47,bottom-edge*.47)}" fill="none" stroke-width="1.5"/>
@@ -213,9 +214,10 @@ export function animatePortrait(source: string, mark: string) {
   const jaw = find(".owl-jaw");
   const beak = find(".owl-jaw + path");
   const left = find(".owl-left"), right = find(".owl-right");
+  const keys = [find(".key-left"), find(".key-right")];
   const stars = [find(".spark-a"), find(".spark-b")];
   const desk = find('path[d^="M12 247H308"]').parentElement!;
-  const seated = [desk, desk.nextElementSibling!, desk.nextElementSibling!.nextElementSibling!,
+  const seated = [desk, desk.nextElementSibling!, find(".owl-keyboard"),
     left.parentElement!, find('path[d^="M42 233L19"]'),find('path[d^="M29 156H139"]'),find('use[href="#mark"]')];
   const pose = xml.createElementNS(root.namespaceURI, "g");
   const feet = xml.createElementNS(root.namespaceURI, "g");
@@ -271,14 +273,17 @@ export function animatePortrait(source: string, mark: string) {
     forehead((x, y) => project(x, y, 28 - (x - 169) ** 2 / 236));
     face(surface);
     for (const { cx, eye, gaze: dots, lids, aperturePath, crease } of halves) {
-      const [ex, ey] = surface(cx, 100);
+      // 눈 중심을 뺨보다 안으로 넣어 측면에서도 먼 쪽 홍채와 얼굴 테두리 사이에 여백을 둠
+      const [ex, ey] = project(cx, 100, 42);
       const width = cos(yaw) - (cx - 169) / 113 * sin(yaw);
       transform(eye, move(ex, ey) + rotate(tilt/rad,0,0) + scale(width,1) + move(-cx,-100));
-      transform(dots, move(4 + 5.2*gaze - 3.4*focus + 6*study + reading*(3.4+(169-cx)*.057),
-        -4 + 5.4 * focus + 2.4*reading + .65 * cycle(clock,2.7)));
+      const dx = 5.1*gaze - 2.4*focus + 4.2*study + reading*(2.4+(169-cx)*.057);
+      const dy = 4.6*focus + 1.8*reading + .65*cycle(clock,2.7);
+      const limit = 5.8 / Math.max(5.8, Math.hypot(dx,dy));
+      transform(dots, move(4 + dx*limit, -4 + dy*limit));
       const lid = 72 + 14 * focus;
       lids.setAttribute("d", `M${cx-27} 40h54V${lid}Q${cx} ${lid-6} ${cx-27} ${lid}Z`);
-      //  눈꺼풀이 위아래에서 만나도 동공의 종횡비와 하이라이트는 유지함
+      // 눈꺼풀이 위아래에서 만나도 동공의 종횡비와 하이라이트는 유지함
       const gap = 30 * (1-blink);
       const upper = `M${cx-25} ${100-gap}Q${cx} ${108-gap} ${cx+25} ${100-gap}`;
       aperturePath.setAttribute("d", upper + `V${100+gap}Q${cx} ${108+gap} ${cx-25} ${100+gap}Z`);
@@ -288,16 +293,28 @@ export function animatePortrait(source: string, mark: string) {
     transform(beak,bill);
     transform(jaw,bill);
     if (chapter === 0) {
-      const tap = (offset:number) => focus * focus * (.5 + .5 * sin(17 * clock + offset));
-      const key=205-4*tap(PI);
-      left.innerHTML=plumage(`M125 171 Q149 177 165 ${key-9} Q176 ${key+4} 160 ${key+4} L123 ${key-2}`,
-        "L121 159",`M140 183 L161 ${key-6}`,`M125 171 Q149 177 165 ${key-9} Q151 184 137 180`);
-      right.innerHTML = greetingWing(t,-3.8*tap(0));
+      const beat = .5 + .5 * cycle(clock,17);
+      const taps = [1-beat, beat].map(tap => tap * focus * focus);
+      transform(left, move(6*taps[0],-7) + rotate(-4+7*taps[0],105,163));
+      right.innerHTML = greetingWing(t,taps[1]);
+      keys.forEach((key,index) => {
+        const press = ramp(taps[index]-.72,.28);
+        transform(key,move(2*press,.9*press));
+        key.setAttribute("fill",press>.5 ? "#ffda8c" : gold);
+      });
     }
     for (const node of seated) node.setAttribute("display", chapter ? "none" : "inline");
+    // 그림자와 디딘 발은 같은 바닥에 두고 들린 발만 다음 착지점으로 넘김
+    const ground = (portraitTop-originY)/portraitScale;
+    const foot = (side:number) => {
+      const stride = ramp(advance-(side<0 ? 0 : .5),.5);
+      const x = 174+side*48+walkDistance*(advance-stride)/portraitScale;
+      const y = 238+ground-Math.max(0,-step*side*9);
+      return move(x,y) + scale(side,1);
+    };
     feet.innerHTML = chapter ? `
-      <ellipse cx="175" cy="256" rx="105" ry="6" fill="url(#owl-hatch)" stroke="none"/>
-      ${[-1,1].map(side=>`<g transform="${move(174+side*48+step*side*7,238-Math.max(0,step*side*11))} ${scale(side,1)}" stroke-width="4">
+      <ellipse cx="175" cy="${256+ground}" rx="105" ry="6" fill="url(#owl-hatch)" stroke="none"/>
+      ${[-1,1].map(side=>`<g transform="${foot(side)}" stroke-width="4">
         <path d="M-18 3Q-25 7 -22 16H26Q31 5 17 3Q10 -9 -3 0Q-11 -6 -18 3Z" fill="${gold}"/>
         <path d="M-9 15L-8 10M7 15V10" stroke-width="3"/>
       </g>`).join("")}` : "";
@@ -306,15 +323,15 @@ export function animatePortrait(source: string, mark: string) {
       const glint = hold(clock, 1.3 + i*.54, 1.61 + i*.54, .31)
         + hold(clock, 26.6 + i*.53, 26.92 + i*.53, .31);
       const offset = chapter===1 && i===0 ? move(-15+advance*32,-23)
-        : chapter===0 && i===1 ? move(0,-59) : "";
+        : chapter===0 && i===1 ? move(5,-74) : "";
       transform(star, offset + scale(.84 + .24*glint));
       star.querySelector(".rays")!.setAttribute("opacity", String(glint));
     }
     root.setAttribute("overflow", "visible");
     root.setAttribute("x", String(originX));
     root.setAttribute("y", String(originY));
-    root.setAttribute("width", "688");
-    root.setAttribute("height", "580.5");
+    root.setAttribute("width", String(320*portraitScale));
+    root.setAttribute("height", String(270*portraitScale));
     return serializer.serializeToString(root);
   };
 }

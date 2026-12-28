@@ -6,7 +6,7 @@
 작성일: 2026-12-28
 수정일: 2026-12-28
 */
-import { filmLayout, owlPose, ramp } from "./film-layout";
+import { filmLayout, owlPose, portraitScale, ramp } from "./film-layout";
 import copy from "../../data/expertise-translations.json";
 
 export function createLettering(frame:HTMLElement, chapter:number) {
@@ -93,7 +93,7 @@ export function createLettering(frame:HTMLElement, chapter:number) {
     beak.setAttribute("visibility",opening>.06?"visible":"hidden");
     if (opening>.06) {
       const {bill,x,y} = owlPose(chapter,t);
-      beak.setAttribute("transform",`translate(${x} ${y}) scale(2.15) ${bill}`);
+      beak.setAttribute("transform",`translate(${x} ${y}) scale(${portraitScale}) ${bill}`);
       jaw.setAttribute("transform",`translate(0 ${5.8*opening})`);
     }
   };

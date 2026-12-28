@@ -21,10 +21,14 @@
                   <circle cx="137" cy="100" r="22"/>
                   <circle cx="201" cy="100" r="22"/>
                 </clipPath>
+                <clipPath id="owl-blink">
+                  <circle cx="137" cy="100" r="25"/>
+                  <circle cx="201" cy="100" r="25"/>
+                </clipPath>
               </defs>
               <path d="M103 116Q84 93 105 46L129 51Q172 30 220 51L245 46Q254 76 246 111C313 191 275 245 192 245C103 253 43 203 103 116Z" fill="#14213d" stroke="#fff6e5" stroke-width="8"/>
               <path d="M91 202C79 147 134 121 171 123C228 122 263 182 236 227Q209 251 130 233Z"/>
-              <path d="M142 158l7 4 7-4m14 0 7 4 7-4m-31 13 7 4 7-4m12 0 7 4 7-4m-28 13 7 4 7-4" fill="none" stroke-width="3"/>
+              <path d="M142 158l7 4 7-4m14 0 7 4 7-4m-30 12 7 4 7-4m9 0 7 4 7-4m-20 12 6 4 6-4" fill="none" stroke-width="3"/>
               <g stroke-width="4" stroke-linejoin="round">
                 <path d="M12 247H308V254Q308 259 302 259H18Q12 259 12 254Z" fill="#fca311"/>
                 <path d="M12 247L47 194H277L308 247Z" fill="#fff6e5"/>
@@ -39,34 +43,37 @@
                 <path d="M64 231H168L226 205H120Z" fill="#14213d" stroke-width="2"/>
                 <path d="M161 203H204L215 198H172Z" fill="#ffdda4" stroke-width="1.2"/>
               </g>
-              <g transform="translate(153 206) skewX(-55)" stroke="none">
-                <rect width="46" height="4.5" rx="1.3"/>
-                <rect x="49" width="12" height="4.5" rx="1.2"/>
+              <!-- 키 열을 하판의 기울기 80:36에 맞추고 양쪽 입력 키의 위치를 고정함 -->
+              <g class="owl-keyboard" transform="matrix(1 0 -2.22222 1 119 206)" stroke="none">
                 <defs><g id="owl-key-row">
-                  <rect width="9" height="4" rx="1"/>
-                  <rect x="12" width="9" height="4" rx="1"/>
-                  <rect x="24" width="9" height="4" rx="1"/>
-                  <rect x="36" width="9" height="4" rx="1"/>
+                  <rect x="35" width="11" height="4.5" rx="1.2"/>
+                  <rect x="49" width="11" height="4.5" rx="1.2"/>
+                  <rect x="63" width="11" height="4.5" rx="1.2"/>
+                  <rect x="77" width="11" height="4.5" rx="1.2"/>
+                  <rect x="91" width="11" height="4.5" rx="1.2"/>
                 </g></defs>
-                <use href="#owl-key-row" transform="translate(3 6)"/>
+                <rect x="18" width="31" height="4.5" rx="1.2"/>
+                <rect class="key-left" x="52" width="11" height="4.5" rx="1.2" fill="#fca311"/>
+                <rect x="66" width="11" height="4.5" rx="1.2"/>
+                <rect class="key-right" x="80" width="11" height="4.5" rx="1.2" fill="#fca311"/>
+                <rect x="94" width="8" height="4.5" rx="1.2"/>
+                <use href="#owl-key-row" transform="translate(-3 6)"/>
                 <use href="#owl-key-row" transform="translate(0 12)"/>
-                <use href="#owl-key-row" transform="translate(-3 18)"/>
-                <rect class="key-left" x="15" y="6" width="9" height="4" rx="1" fill="#fca311"/>
-                <rect class="key-right" x="51" y="6" width="9" height="4" rx="1" fill="#fca311"/>
+                <use href="#owl-key-row" transform="translate(1 18)"/>
               </g>
-              <g transform="translate(0 -7)">
               <!-- 왼쪽 끝깃은 상판 뒤로 숨기고 오른쪽은 마이크까지 같은 어깨를 축으로 회전함 -->
-              <g class="owl-left">
-                <path d="M102 158Q135 161 162 200Q171 216 151 212L107 193" fill="#fff6e5"/>
-                <path d="M102 158Q135 161 162 200Q148 184 112 179Z" fill="url(#owl-mantle)" stroke="none"/>
-                <path d="M131 176L156 202" stroke="#fca311" stroke-width="3.5"/>
-              </g>
-              <g class="owl-right">
-                <path d="M218 147C253 150 275 184 216 211Q203 217 200 211Q192 208 200 197Q211 186 216 174L221 165Z" stroke="none"/>
-                <path d="M218 147C253 150 275 184 216 211Q200 215 209 208Q225 196 225 186L220 190Q234 166 218 147Z" fill="url(#owl-mantle)" stroke="none"/>
-                <path d="M218 147C253 150 275 184 216 211Q203 217 200 211Q192 208 200 197Q211 186 216 174" stroke-width="4.5" fill="none"/>
-                <path d="M203 204Q213 197 217 190" stroke="#fca311" stroke-width="3.5" fill="none"/>
-              </g>
+              <g transform="translate(0 -7)">
+                <g class="owl-left">
+                  <path d="M102 158Q137 159 164 194Q178 212 163 211L108 195" stroke-width="4.5"/>
+                  <path d="M102 158Q137 159 164 194Q148 182 112 179Z" fill="url(#owl-mantle)" stroke="none"/>
+                  <path d="M136 176Q153 188 164 203" stroke="#fca311" stroke-width="3.5" fill="none"/>
+                </g>
+                <g class="owl-right">
+                  <path d="M229 166C239 178 231 198 210 211Q201 215 197 211Q189 207 196 198Q208 186 214 174Q221 178 229 166Z" stroke="none"/>
+                  <path d="M223 147C252 149 272 183 210 211Q197 215 205 207Q221 196 222 185L217 189Q232 162 223 147Z" fill="url(#owl-mantle)" stroke="none"/>
+                  <path d="M235 150C256 161 260 188 210 211Q201 215 197 211Q189 207 196 198Q208 186 214 174" stroke-width="4.5" fill="none"/>
+                  <path d="M200 204Q210 196 214 189" stroke="#fca311" stroke-width="3.5" fill="none"/>
+                </g>
               </g>
               <g class="owl-head">
                 <path d="M97 98C79-8 264-13 255 98" fill="none" stroke="#fff6e5" stroke-width="21"/>
@@ -83,6 +90,16 @@
                       <g fill="white"><circle cx="138" cy="98" r="5"/><circle cx="202" cy="98" r="5"/></g>
                     </g>
                     <path class="owl-lids" stroke-width="3.5" d="M111 45H163V75Q137 68 111 72ZM175 45H227V72Q201 68 175 75Z"/>
+                  </g>
+                </g>
+                <g class="owl-blink" visibility="hidden" clip-path="url(#owl-blink)" stroke-width="3.5">
+                  <g class="owl-bottom-lid">
+                    <path stroke="none" d="M108 100Q137 108 166 100V163H108ZM172 100Q201 108 230 100V163H172Z"/>
+                    <path d="M115 101.7Q137 106.3 159 101.7M179 101.7Q201 106.3 223 101.7" fill="none"/>
+                  </g>
+                  <g class="owl-top-lid">
+                    <path stroke="none" d="M108 100Q137 108 166 100V37H108ZM172 100Q201 108 230 100V37H172Z"/>
+                    <path d="M115 101.7Q137 106.3 159 101.7M179 101.7Q201 106.3 223 101.7" fill="none"/>
                   </g>
                 </g>
                 <path class="owl-jaw" fill="#e57c00" d="M159 123Q169 147 179 123Z" stroke-width="3"/>

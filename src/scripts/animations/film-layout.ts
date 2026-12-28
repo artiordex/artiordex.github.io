@@ -24,6 +24,10 @@ export function hold(t: number, from: number, to: number, width = .57) {
 
 // 한 편의 첫 프레임과 마지막 자세를 같은 위상에 두어 표지와 이어지게 함
 export const filmSeconds=33;
+// 320×270 원화의 배율과 걸음 폭을 발화 레이어와 프레임 렌더러가 공유함
+export const portraitScale = 2.15;
+export const walkDistance = 72;
+export const portraitTop = -16;
 export const framesPerFilm=filmSeconds*30;
 export function cycle(t:number, frequency:number, phase=0) {
   const cycles=Math.round(frequency*filmSeconds/(2*PI));
@@ -46,13 +50,15 @@ export function owlPose(chapter:number,t:number) {
     + hold(t,12.52,14.91,.68) + hold(t,16,19.05,.77) + hold(t,23.42,25.45,.73) : 0;
   const offer = chapter === 2 ? hold(t,25.6,30.48,2.32) : 0;
   const scan = -.45*cycle(t,2.12);
-  const turn = look(0) * (1-study-reading) + study*.42 + reading*scan*.56;
-  const gaze = look(.16) * (1-study-reading) + study*.6 + reading*scan;
-  const focus = chapter === 0 ? hold(t,8.19,10.25) + hold(t,14.52,16.4) + hold(t,18.17,19.31) : study + reading;
+  const typing = chapter === 0 ? hold(t,8.19,10.25) + hold(t,14.52,16.4) + hold(t,18.17,19.31) : 0;
+  const focus = study + reading + typing;
+  // 자료를 보거나 입력할 때는 상대를 향하던 시선을 손 앞의 물체로 옮김
+  const turn = look(0) * (1-focus) + study*.42 + reading*scan*.56 - typing*.25;
+  const gaze = look(.16) * (1-focus) + study*.6 + reading*scan - typing*.34;
   const blink = [1.84, 5.08, 8.71, 12.79, 16.54, 19.93, 24.76, 28.33, 31.61].reduce(
     (sum, start) => sum + hold(clock, start, start + .116, .102), 0);
   const nod = hold(t, 1.08, 1.37, .34) + hold(t, 26.75, 27.06, .37) + hold(t,30.36,30.7,.47);
-  const yaw = turn * .46;
+  const yaw = turn * .415;
   const tilt = (1.25 * cycle(clock,1.42) + turn * 3.1 - 4.3 * hold(t, 2.4, 3.86)
     + 4.6 * study - 2.6 * reading + 4.1 * offer) * rad;
   const rise = 4.2 * focus + 2.8 * nod + .56 * cycle(clock,2.4) - 4 * offer;
@@ -63,11 +69,12 @@ export function owlPose(chapter:number,t:number) {
     const v = cos(pitch)*dy + sin(pitch)*depth;
     return [169 + cos(tilt) * u - sin(tilt) * v, 115 + rise + sin(tilt) * u + cos(tilt) * v];
   };
-  const [bx, by] = project(169, 121, 76);
+  // 렌더링된 윗부리와 언어별 발화 레이어에 같은 돌출 깊이를 적용함
+  const [bx, by] = project(169, 121 + 8 * sin(yaw) ** 2, 50);
   const bill = move(bx, by) + rotate(tilt/rad,0,0) + scale(cos(yaw),1) + move(-169,-121);
   const advance = chapter === 1 ? hold(t,5.03,8.36,.84)+hold(t,14.4,22.2,1) : 0;
   const step = sin(2*PI*advance);
-  const x = chapter===1 ? 566-72*advance : 26, y = -16-8*step*step;
+  const x = chapter===1 ? 566-walkDistance*advance : 26, y = portraitTop-8*step*step;
   return {clock,study,reading,offer,gaze,focus,blink,yaw,tilt,project,bill,advance,step,x,y};
 }
 

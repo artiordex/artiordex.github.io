@@ -79,6 +79,8 @@ npm run dev
 
 ## 배포 전 확인
 
+GitHub Pages에서는 검증 후 `scripts/pages-home.mjs`로 모션 소개를 `/`와 `/inside/`에 배치하고 직무 카드형 홈을 `/classic/`에 보존함
+
 [확인 경로와 로컬 검증 결과](docs/release-check.md)를 참조함
 
 브라우저 설치와 의존성 설치는 다운로드가 허용된 환경에서 실행함 설치된 경우 `npm run verify`부터 시작함

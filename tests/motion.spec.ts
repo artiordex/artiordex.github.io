@@ -351,6 +351,67 @@ test("장면을 바꾸지 않고 히어로의 화면과 자막, 조작 문구를
   }
 });
 
+test("About 부엉이는 눈동자를 찌그러뜨리지 않고 양쪽 끝깃으로 차례로 키를 누름", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/inside/#about");
+  const owl = page.locator("#profile-portrait");
+  await expect(owl.locator(".owl-blink")).toHaveCSS("visibility","visible");
+  const result = await owl.evaluate(svg => {
+    const motions = svg.getAnimations({subtree:true});
+    const at = (time:number) => {
+      for (const motion of motions) {
+        motion.pause();
+        motion.currentTime = time;
+      }
+    };
+    const part = (selector:string) => svg.querySelector<SVGGraphicsElement>(selector)!;
+    // 하판의 비스듬한 키 중심을 각 날개의 원화 좌표로 옮겨 화면 배율과 무관하게 비교함
+    const distance = (edge:string,key:string) => {
+      const path = svg.querySelector<SVGPathElement>(edge)!;
+      const box = part(key).getBoundingClientRect();
+      const center = new DOMPoint(box.x+box.width/2,box.y+box.height/2)
+        .matrixTransform(path.getScreenCTM()!.inverse());
+      const length = path.getTotalLength();
+      let gap = Infinity;
+      for(let n=0;n<=length;n++) {
+        const point = path.getPointAtLength(n);
+        gap = Math.min(gap, Math.hypot(point.x-center.x, point.y-center.y));
+      }
+      return gap;
+    };
+    const taps = [160,360,560,760].map(time => {
+      at(time);
+      return [distance(".owl-left path",".key-left"),distance('.owl-right path[fill="none"]',".key-right")];
+    });
+    const lids = [0,1560,3640,6840].map(time => {
+      at(time);
+      const eye = part(".owl-eyes circle").getBoundingClientRect();
+      const top = part(".owl-top-lid").getScreenCTM()!;
+      const bottom = part(".owl-bottom-lid").getScreenCTM()!;
+      return {ratio:eye.width/eye.height, gap:Math.abs(top.f-bottom.f)};
+    });
+    at(5040);
+    const jaw = part(".owl-jaw"), head = part(".owl-head");
+    const tip = jaw.getBBox();
+    const local = head.getScreenCTM()!.inverse().multiply(jaw.getScreenCTM()!);
+    const chin = part(".owl-head > path:not([fill])").getBBox();
+    const end = new DOMPoint(tip.x+tip.width/2,tip.y+tip.height).matrixTransform(local);
+    return {taps,lids,clearance:chin.y+chin.height-end.y};
+  });
+  result.taps.forEach((pair,i) => {
+    expect(pair[i%2]).toBeLessThan(3);
+    expect(pair[1-i%2]).toBeGreaterThan(5);
+  });
+  expect(result.lids[0].gap).toBeGreaterThan(0);
+  for (const lid of result.lids.slice(1)) {
+    expect(lid.gap).toBeLessThan(.1);
+    expect(lid.ratio).toBeCloseTo(1,2);
+  }
+  // 턱과 아랫부리의 외곽선 반두께를 합한 4단위보다 넓게 열어 흰 여백을 남김
+  expect(result.clearance).toBeGreaterThan(4);
+  expect(result.clearance).toBeLessThan(8);
+});
+
 test("전문 분야의 세 편은 선택할 때만 받아 한 편씩 재생하고 마지막에 표지로 복귀함", async ({page})=>{
   const media: string[] = [];
   page.on("request", request=>{

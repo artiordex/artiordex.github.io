@@ -3,7 +3,7 @@
 # 목적: 읽기 권한으로 검증한 정적 결과만 main 푸시에서 gh-pages에 게시함
 # 작성자: AI전략팀
 # 작성일: 2026-12-27
-# 수정일: 2026-12-27
+# 수정일: 2026-12-28
 name: Verify and deploy portfolio
 
 on:
@@ -33,6 +33,7 @@ jobs:
       - run: npm ci
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run verify
+      - run: node scripts/pages-home.mjs
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
