@@ -1,0 +1,241 @@
+<!--
+파일명: index.html
+경로: projects/vector-engine/index.html
+목적: vector-engine의 과제와 설계 판단, 동작 예시를 설명함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-22
+-->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#14213d" />
+<title>vector-engine — 화살표로 확인하는 검색 순위 · 민시우</title>
+<meta name="description" content="문장을 숫자 배열로 바꾸면 방향이 얼마나 비슷한지 비교할 수 있습니다. 비교 기준이 되는 화살표를 돌려 보세요. 코사인 거리가 작을수록 기준과 방향이 가깝습니다." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="vector-engine — 화살표로 확인하는 검색 순위 · 민시우" />
+<meta property="og:description" content="문장을 숫자 배열로 바꾸면 방향이 얼마나 비슷한지 비교할 수 있습니다. 비교 기준이 되는 화살표를 돌려 보세요. 코사인 거리가 작을수록 기준과 방향이 가깝습니다." />
+<meta property="og:url" content="https://artiordex.github.io/projects/vector-engine/" />
+<!--
+파일명: head.html
+경로: src/partials/head.html
+목적: 공통 공유 이미지, 글꼴과 첫 화면 테마를 설정함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<meta property="og:image" content="https://artiordex.github.io/images/shiwoo-portfolio.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="민시우의 디자인, 컨설팅, 개발 포트폴리오와 대표 프로젝트 카드" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon/sparrow.png" type="image/png" sizes="64x64" />
+<link rel="preload" href="/fonts/ShiwooText.woff2" as="font" type="font/woff2" crossorigin />
+<script>
+      // 모듈 초기화 전의 레이아웃만 예약하고 불러오지 못하면 정적 메뉴를 복구함
+      document.documentElement.classList.add("preparing");
+      document.addEventListener("DOMContentLoaded", () => {
+        document.documentElement.classList.remove("preparing");
+      }, { once: true });
+      try {
+        if (localStorage.getItem("shiwoo-theme") === "dark") document.documentElement.dataset.theme = "dark";
+        if (localStorage.getItem("shiwoo-motion") === "off") document.documentElement.dataset.motion = "off";
+      } catch {}
+</script>
+  <link rel="canonical" href="https://artiordex.github.io/projects/vector-engine/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://artiordex.github.io/projects/vector-engine/","inLanguage":"ko-KR","name":"vector-engine — 화살표로 확인하는 검색 순위 · 민시우","description":"문장을 숫자 배열로 바꾸면 방향이 얼마나 비슷한지 비교할 수 있습니다. 비교 기준이 되는 화살표를 돌려 보세요. 코사인 거리가 작을수록 기준과 방향이 가깝습니다.","author":{"@type":"Person","@id":"https://artiordex.github.io/#about","name":"민시우","alternateName":"Shiwoo Min","url":"https://artiordex.github.io/","knowsAbout":["디자인","컨설팅","개발"]}}</script>
+    <script type="module" crossorigin src="/scripts/theme.DWaPJ59R.js"></script>
+    <script type="module" crossorigin src="/scripts/section-nav.BsXXDPEp.js"></script>
+    <script type="module" crossorigin src="/scripts/project.DkXnf7qz.js"></script>
+    <link rel="stylesheet" crossorigin href="/css/project.DfBSrGYG.css">
+  </head>
+<body>
+<!--
+파일명: icons.html
+경로: src/partials/icons.html
+목적: 내비게이션과 소셜 링크에 공통 아이콘을 제공함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true">
+<symbol id="mark" viewBox="0 0 40 40">
+<path d="M20 1V39M1 20H39M6.56 6.56L33.44 33.44M6.56 33.44L33.44 6.56" stroke="currentColor" stroke-width="6.3" />
+</symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8" /></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8" /></symbol>
+<symbol id="github" viewBox="0 0 24 24">
+<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.11.78-.25.78-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.04 0 0 .97-.31 3.16 1.18a10.93 10.93 0 0 1 5.75 0c2.2-1.49 3.15-1.18 3.15-1.18.64 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.13v3.17c0 .31.2.67.79.55A11.5 11.5 0 0 0 12 .8Z" />
+</symbol>
+<symbol id="linkedin" viewBox="0 0 24 24">
+<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.7 8.4v10.1h3.2V9.4Zm1.6-5.2a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7ZM10 9.4v10.1h3.2v-5c0-1.4.3-2.6 1.95-2.6 1.68 0 1.7 1.5 1.7 2.67v4.93H20v-5.56c0-2.72-.59-4.8-3.77-4.8-1.53 0-2.57.84-3 1.64h-.06V9.4Z" />
+</symbol>
+<symbol id="youtube" viewBox="0 0 32 24">
+<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 6Q1 2 6 2Q16 1 26 2Q31 2 31 6Q32 12 31 18Q31 22 26 22Q16 23 6 22Q1 22 1 18Q0 12 1 6M13 7.5V17L21 12Z"/>
+</symbol>
+<symbol id="mail" viewBox="0 0 24 24">
+<rect x="1.5" y="4" width="21" height="16" rx="3" /><path d="M2 6l10 8 10-8" />
+</symbol>
+<symbol id="notion" viewBox="0 0 24 24">
+<path d="M1.5 3 17.7 1.7l4.8 3.5v16l-16.7 1.2-4.3-4.7Zm0 0 4.3 3.5 16.7-1.3M5.8 6.5v15.9" stroke-width="1.55"/>
+<path d="M8.2 9.6v-.9l4-.3 5.1 7.3V9l-1.2-.1v-.8l3.6-.3v.9l-1.1.3v10l-1.9.1-6.1-8.4v7.6l1.4.2v.8l-3.9.3v-.9l1.1-.4V9.8Z" fill="currentColor" stroke="none"/>
+</symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+</svg>
+<!--
+파일명: project-header.html
+경로: src/partials/project-header.html
+목적: 프로젝트 탐색과 테마 전환을 제공함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<a href="#main" class="skip">본문 바로가기</a>
+<header class="site-header">
+<div class="wrap project-header">
+<a href="/" class="brand" aria-label="Shiwoo Min · 민시우 홈">
+<svg aria-hidden="true"><use href="#mark" /></svg>
+<span lang="en">Shiwoo Min</span>
+</a>
+<a class="back" href="/#work"><svg class="icon" aria-hidden="true"><use href="#down"/></svg> 프로젝트 목록</a>
+<!--
+파일명: theme.html
+경로: src/partials/theme.html
+목적: 테마 전환 버튼을 표시함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<button class="icon-button theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" hidden>
+<svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="4" /><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5" />
+</svg>
+</button>
+<!--
+파일명: language.html
+경로: src/partials/language.html
+목적: 공통 헤더의 언어 선택 메뉴을 표시함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<label class="language" hidden>
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>
+<span aria-hidden="true">한국어</span>
+<select aria-label="언어 / Language" translate="no">
+<option value="ko" lang="ko">한국어</option>
+<option value="en" lang="en">English</option>
+<option value="ja" lang="ja">日本語</option>
+<option value="zh-CN" lang="zh-CN">简体中文</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="es" lang="es">Español</option>
+</select>
+</label>
+</div>
+</header>
+<main id="main">
+<div class="case-banner">
+<div class="wrap">
+<div>
+<p class="case-category">C++ · Rust 개발</p>
+<h1 lang="en">vector-engine</h1>
+<p class="case-lead">화살표로 확인하는 검색 순위</p>
+<a class="pill primary" href="#try">직접 체험하기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+</div>
+<div class="cover"><svg aria-hidden="true" class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" width="640" height="358">
+  <defs>
+    <g id="vector-engine-fan" fill="none">
+      <ellipse rx="230" ry="52"/>
+      <ellipse rx="230" ry="52" transform="rotate(7)"/>
+      <ellipse rx="230" ry="52" transform="rotate(14)"/>
+      <ellipse rx="230" ry="52" transform="rotate(21)"/>
+      <ellipse rx="230" ry="52" transform="rotate(28)"/>
+      <ellipse rx="230" ry="52" transform="rotate(35)"/>
+    </g>
+    <marker id="vector-engine-tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 1L6 3L0 5Z" fill="#fca311"/></marker>
+    <pattern id="vector-engine-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#fff" opacity=".2"/>
+    </pattern>
+  </defs>
+  <path d="M0 0H640V358H0Z" fill="#000"/>
+  <path d="M0 0H640V358H0Z" fill="url(#vector-engine-grid)"/>
+  <g transform="translate(320 179) scale(1 .65)" stroke-width="1.45" stroke="#fff">
+    <use href="#vector-engine-fan"/>
+    <use href="#vector-engine-fan" transform="rotate(42)"/>
+    <use href="#vector-engine-fan" transform="rotate(84)"/>
+    <use href="#vector-engine-fan" transform="rotate(126)" stroke="#fca311" stroke-width="2.4"/>
+    <ellipse rx="230" ry="52" fill="none" transform="rotate(168)"/>
+    <ellipse rx="230" ry="52" fill="none" transform="rotate(175)"/>
+  </g>
+  <g class="vector-turn">
+    <g class="vectors" stroke-width="6" stroke="#fca311" marker-end="url(#vector-engine-tip)">
+      <path d="M320 179L490 53"/>
+      <path d="M320 179L563 198"/>
+      <path d="M320 179L153 288"/>
+    </g>
+  </g>
+  <g fill="#fca311" stroke="#000" stroke-width="3">
+    <circle cx="320" cy="179" r="14"/><circle cx="135" cy="101" r="9"/>
+    <circle cx="253" cy="322" r="9"/><circle cx="467" cy="264" r="8"/>
+  </g>
+</svg>
+</div>
+</div>
+</div>
+<div class="wrap case-layout">
+<aside>
+<nav aria-label="프로젝트 목차">
+<a href="#question">문제</a>
+<a href="#solution">설계</a>
+<a href="#try">체험</a>
+<a href="#review">검증</a>
+</nav>
+<p class="tools">C++ · Rust</p>
+<a id="repository" class="text-link" href="https://github.com/artiordex/vector-engine" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+</aside>
+<article>
+<section id="question">
+<h2>어떤 문제였나요?</h2>
+<p>비슷한 문장을 찾는 도구가 예상과 다른 결과를 내놓을 때, 문장을 숫자로 변환하는 과정과 가까운 값을 찾는 계산 중 어디부터 확인해야 할까요?</p>
+</section>
+<section id="solution">
+<h2>검색 엔진을 화살표 세 개로 시험합니다.</h2>
+<p>문장을 숫자 배열로 바꾸면 방향이 얼마나 비슷한지 비교할 수 있습니다. 비교 기준이 되는 화살표를 돌려 보세요. 코사인 거리가 작을수록 기준과 방향이 가깝습니다.</p>
+<p>오른쪽, 위쪽, 왼쪽을 가리키는 벡터를 준비합니다. 두 방향이 같을 때 코사인 거리는 0, 직각일 때 1, 정반대일 때 2가 됩니다.</p>
+</section>
+<section id="try">
+<h2>직접 체험하기</h2>
+<p>슬라이더로 기준 화살표를 돌려 보세요. 방향이 가까운 순서로 세 벡터를 정렬합니다.</p>
+<div class="demo" hidden>
+<label for="angle">방향 비교 예시 <b id="degrees">0°</b></label>
+<input type="range" id="angle" min="0" max="180" step="5" value="0" />
+<div class="comparison">
+<svg viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+<path d="M10 82H150M80 82V12M13 82A67 67 0 0 1 147 82" stroke-dasharray="4 4" opacity=".65"/>
+<path id="needle" d="M80 82h59m-10-10 11 10-11 10" stroke="#fca311" stroke-width="6" stroke-linejoin="round" />
+<circle cx="80" cy="82" r="5" fill="currentColor"/>
+</svg>
+<output id="ranking" for="angle"></output>
+</div>
+</div>
+<noscript>이 예시를 조작하려면 JavaScript가 필요합니다. 아래에서 결과를 확인할 수 있습니다.</noscript>
+</section>
+<section id="review">
+<h2>결과 읽기</h2>
+<p>기준이 0°일 때는 오른쪽이, 180°일 때는 왼쪽이 맨 앞에 옵니다. 90°에서 위쪽이 첫 번째이고 나머지 두 방향의 거리는 모두 1입니다. 이렇게 하면 문장 모델을 거치지 않고 정렬부터 검증할 수 있습니다.</p>
+</section>
+</article>
+</div>
+</main>
+<footer>
+<div class="wrap next-case">
+<a href="/#work">전체 프로젝트</a>
+<a href="/projects/local-vllm/"><span>다음 프로젝트</span> local-vllm <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+</footer>
+</body>
+</html>

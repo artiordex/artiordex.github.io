@@ -1,0 +1,52 @@
+<!--
+파일명: connectwon.svg
+경로: assets/images/connectwon.svg
+목적: 예약 날짜와 시간을 고르는 달력과 시계를 표현함
+작성자: AI전략팀
+작성일: 2026-12-25
+수정일: 2026-12-27
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" width="640" height="358">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1.3" fill="#14213d" opacity=".17"/>
+    </pattern>
+    <g id="row" fill="#e5e5e5">
+      <rect width="36" height="26" rx="5"/><rect x="50" width="36" height="26" rx="5"/>
+      <rect x="100" width="36" height="26" rx="5"/><rect x="150" width="36" height="26" rx="5"/>
+      <rect x="200" width="36" height="26" rx="5"/>
+    </g>
+  </defs>
+  <path fill="#e5e5e5" d="M0 0H640V358H0Z"/>
+  <path fill="url(#dots)" d="M0 0H640V358H0Z"/>
+  <g transform="rotate(-9 300 179)">
+    <g stroke="#14213d" stroke-linejoin="round" stroke-width="5">
+      <rect x="134" y="67" width="300" height="220" rx="19" fill="#14213d"/>
+      <rect x="146" y="56" width="300" height="220" rx="19" fill="#fff"/>
+      <path d="M146 115V75Q146 56 165 56H427Q446 56 446 75V115Z" fill="#fca311"/>
+      <g fill="#fff">
+        <rect x="199" y="33" width="18" height="53" rx="9"/>
+        <rect x="286" y="33" width="18" height="53" rx="9"/>
+        <rect x="373" y="33" width="18" height="53" rx="9"/>
+      </g>
+    </g>
+    <use href="#row" x="178" y="139"/><use href="#row" x="178" y="181"/><use href="#row" x="178" y="223"/>
+    <g class="booking-day">
+      <rect x="228" y="181" width="86" height="26" rx="5" fill="#14213d"/>
+      <path d="M241 194l5 5 11-11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M266 194h34" stroke="#fca311" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(425 227)" stroke="#14213d">
+    <circle cy="8" cx="-5" r="86" fill="#14213d"/>
+    <circle r="83" fill="#fca311" stroke-width="5"/>
+    <circle r="68" fill="#fff" stroke-width="3"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M0-55v6M0 55v-6M-55 0h6M55 0h-6" stroke-width="4"/>
+      <path d="M0 0l-29-16" stroke-width="9"/>
+      <g class="booking-hour"><path class="minute-hand" d="M0 0l25-34" stroke-width="7"/></g>
+    </g>
+    <circle r="8" fill="#fca311" stroke-width="4"/>
+  </g>
+  <path d="M470 73l15-22m4 42 24-10M91 178h24M103 166v24" fill="none" stroke="#14213d" stroke-linecap="round" stroke-width="4"/>
+</svg>

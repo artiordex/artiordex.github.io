@@ -1,0 +1,1 @@
+import"./theme.DWaPJ59R.js";import{s as t,t as o}from"./section-nav.BsXXDPEp.js";const e=document.querySelector("article .demo");e&&(e.hidden=!1,t(e));o([...document.querySelectorAll("aside nav a")]);

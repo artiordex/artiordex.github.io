@@ -1,0 +1,237 @@
+<!--
+파일명: index.html
+경로: projects/agape-care/index.html
+목적: AgapeCare의 과제와 설계 판단, 동작 예시를 설명함
+작성자: AI전략팀
+작성일: 2026-12-25
+수정일: 2026-12-25
+-->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#14213d" />
+<title>AgapeCare — 같은 일정도 보는 사람에 따라 다르게 · 민시우</title>
+<meta name="description" content="AgapeCare는 요양원 운영과 보호자 안내를 연결합니다. 프로그램 하나를 예로 들어 담당 직원과 보호자에게 각각 어떤 정보가 필요한지 살펴봅니다." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="AgapeCare — 같은 일정도 보는 사람에 따라 다르게 · 민시우" />
+<meta property="og:description" content="AgapeCare는 요양원 운영과 보호자 안내를 연결합니다. 프로그램 하나를 예로 들어 담당 직원과 보호자에게 각각 어떤 정보가 필요한지 살펴봅니다." />
+<meta property="og:url" content="https://artiordex.github.io/projects/agape-care/" />
+<!--
+파일명: head.html
+경로: src/partials/head.html
+목적: 공통 공유 이미지, 글꼴과 첫 화면 테마를 설정함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<meta property="og:image" content="https://artiordex.github.io/images/shiwoo-portfolio.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="민시우의 디자인, 컨설팅, 개발 포트폴리오와 대표 프로젝트 카드" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon/sparrow.png" type="image/png" sizes="64x64" />
+<link rel="preload" href="/fonts/ShiwooText.woff2" as="font" type="font/woff2" crossorigin />
+<script>
+      // 모듈 초기화 전의 레이아웃만 예약하고 불러오지 못하면 정적 메뉴를 복구함
+      document.documentElement.classList.add("preparing");
+      document.addEventListener("DOMContentLoaded", () => {
+        document.documentElement.classList.remove("preparing");
+      }, { once: true });
+      try {
+        if (localStorage.getItem("shiwoo-theme") === "dark") document.documentElement.dataset.theme = "dark";
+        if (localStorage.getItem("shiwoo-motion") === "off") document.documentElement.dataset.motion = "off";
+      } catch {}
+</script>
+  <link rel="canonical" href="https://artiordex.github.io/projects/agape-care/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://artiordex.github.io/projects/agape-care/","inLanguage":"ko-KR","name":"AgapeCare — 같은 일정도 보는 사람에 따라 다르게 · 민시우","description":"AgapeCare는 요양원 운영과 보호자 안내를 연결합니다. 프로그램 하나를 예로 들어 담당 직원과 보호자에게 각각 어떤 정보가 필요한지 살펴봅니다.","author":{"@type":"Person","@id":"https://artiordex.github.io/#about","name":"민시우","alternateName":"Shiwoo Min","url":"https://artiordex.github.io/","knowsAbout":["디자인","컨설팅","개발"]}}</script>
+    <script type="module" crossorigin src="/scripts/theme.DWaPJ59R.js"></script>
+    <script type="module" crossorigin src="/scripts/section-nav.BsXXDPEp.js"></script>
+    <script type="module" crossorigin src="/scripts/project.DkXnf7qz.js"></script>
+    <link rel="stylesheet" crossorigin href="/css/project.DfBSrGYG.css">
+  </head>
+<body>
+<!--
+파일명: icons.html
+경로: src/partials/icons.html
+목적: 내비게이션과 소셜 링크에 공통 아이콘을 제공함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true">
+<symbol id="mark" viewBox="0 0 40 40">
+<path d="M20 1V39M1 20H39M6.56 6.56L33.44 33.44M6.56 33.44L33.44 6.56" stroke="currentColor" stroke-width="6.3" />
+</symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8" /></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8" /></symbol>
+<symbol id="github" viewBox="0 0 24 24">
+<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.11.78-.25.78-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.04 0 0 .97-.31 3.16 1.18a10.93 10.93 0 0 1 5.75 0c2.2-1.49 3.15-1.18 3.15-1.18.64 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.13v3.17c0 .31.2.67.79.55A11.5 11.5 0 0 0 12 .8Z" />
+</symbol>
+<symbol id="linkedin" viewBox="0 0 24 24">
+<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.7 8.4v10.1h3.2V9.4Zm1.6-5.2a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7ZM10 9.4v10.1h3.2v-5c0-1.4.3-2.6 1.95-2.6 1.68 0 1.7 1.5 1.7 2.67v4.93H20v-5.56c0-2.72-.59-4.8-3.77-4.8-1.53 0-2.57.84-3 1.64h-.06V9.4Z" />
+</symbol>
+<symbol id="youtube" viewBox="0 0 32 24">
+<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 6Q1 2 6 2Q16 1 26 2Q31 2 31 6Q32 12 31 18Q31 22 26 22Q16 23 6 22Q1 22 1 18Q0 12 1 6M13 7.5V17L21 12Z"/>
+</symbol>
+<symbol id="mail" viewBox="0 0 24 24">
+<rect x="1.5" y="4" width="21" height="16" rx="3" /><path d="M2 6l10 8 10-8" />
+</symbol>
+<symbol id="notion" viewBox="0 0 24 24">
+<path d="M1.5 3 17.7 1.7l4.8 3.5v16l-16.7 1.2-4.3-4.7Zm0 0 4.3 3.5 16.7-1.3M5.8 6.5v15.9" stroke-width="1.55"/>
+<path d="M8.2 9.6v-.9l4-.3 5.1 7.3V9l-1.2-.1v-.8l3.6-.3v.9l-1.1.3v10l-1.9.1-6.1-8.4v7.6l1.4.2v.8l-3.9.3v-.9l1.1-.4V9.8Z" fill="currentColor" stroke="none"/>
+</symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+</svg>
+<!--
+파일명: project-header.html
+경로: src/partials/project-header.html
+목적: 프로젝트 탐색과 테마 전환을 제공함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<a href="#main" class="skip">본문 바로가기</a>
+<header class="site-header">
+<div class="wrap project-header">
+<a href="/" class="brand" aria-label="Shiwoo Min · 민시우 홈">
+<svg aria-hidden="true"><use href="#mark" /></svg>
+<span lang="en">Shiwoo Min</span>
+</a>
+<a class="back" href="/#work"><svg class="icon" aria-hidden="true"><use href="#down"/></svg> 프로젝트 목록</a>
+<!--
+파일명: theme.html
+경로: src/partials/theme.html
+목적: 테마 전환 버튼을 표시함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<button class="icon-button theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" hidden>
+<svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg>
+<svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="4" /><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5" />
+</svg>
+</button>
+<!--
+파일명: language.html
+경로: src/partials/language.html
+목적: 공통 헤더의 언어 선택 메뉴을 표시함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<label class="language" hidden>
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>
+<span aria-hidden="true">한국어</span>
+<select aria-label="언어 / Language" translate="no">
+<option value="ko" lang="ko">한국어</option>
+<option value="en" lang="en">English</option>
+<option value="ja" lang="ja">日本語</option>
+<option value="zh-CN" lang="zh-CN">简体中文</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="es" lang="es">Español</option>
+</select>
+</label>
+</div>
+</header>
+<main id="main">
+<div class="case-banner">
+<div class="wrap">
+<div>
+<p class="case-category">업무 컨설팅 · 시스템 개발</p>
+<h1 lang="en">AgapeCare</h1>
+<p class="case-lead">같은 일정도 보는 사람에 따라 다르게</p>
+<a class="pill primary" href="#try">직접 체험하기 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+</div>
+<div class="cover"><svg aria-hidden="true" class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" width="640" height="358">
+  <defs>
+    <pattern id="agape-care-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#14213d"/>
+    </pattern>
+    <g id="agape-care-task" fill="none" stroke="#14213d" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="26" height="26" rx="5" stroke-width="3"/>
+      <path d="M46 7h91M46 20h61" stroke-width="5"/>
+      <path d="M5 10L13 19L30-5" stroke-width="6" stroke="#fca311"/>
+    </g>
+    <path id="agape-care-heart" d="M0-42C-40-106-136-59-96 14C-76 50-22 81 0 97C22 81 76 50 96 14C136-59 40-106 0-42Z"/>
+  </defs>
+  <path fill="#fca311" d="M0 0H640V358H0Z"/>
+  <path d="M121 244L375 215L481 278L184 325Z" fill="url(#agape-care-dots)"/>
+  <g transform="translate(169 58) rotate(-9 117 125)" stroke="#14213d" stroke-width="5">
+    <rect width="220" height="250" rx="18" fill="#14213d"/>
+    <rect x="8" y="-8" width="220" height="250" rx="18" fill="#e5e5e5"/>
+    <rect x="23" y="8" width="190" height="217" rx="5" fill="#fff" stroke-width="3"/>
+    <path d="M73-15H98A20 20 0 0 1 138-15H163Q171-15 171-7V22Q171 29 163 29H73Q65 29 65 22V-7Q65-15 73-15Z" fill="#14213d"/>
+    <circle cx="118" cy="-16" r="6.5" fill="#fca311" stroke="none"/>
+    <path d="M83 12h70" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <use class="care-task" href="#agape-care-task" x="49" y="60"/><use class="care-task" href="#agape-care-task" x="49" y="114"/><use class="care-task" href="#agape-care-task" x="49" y="168"/>
+  </g>
+  <g transform="translate(414 190) rotate(11)">
+    <g class="care-beat">
+      <g class="care-heart" stroke="#14213d" stroke-width="6" stroke-linejoin="round">
+        <use href="#agape-care-heart" x="-9" y="9" fill="#14213d"/>
+        <use href="#agape-care-heart" fill="#fff"/>
+        <path d="M-65-10C-68-29-51-44-36-36" fill="none" stroke-linecap="round" stroke-width="5" stroke="#e5e5e5"/>
+        <path d="M-16-29H16V0H45V32H16V61H-16V32H-45V0H-16Z" fill="#fca311" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+  <path d="M431 82l8-30M459 97l22-21M103 171h32M119 155v32" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M537 225Q537 251 563 251Q537 251 537 277Q537 251 511 251Q537 251 537 225Z" fill="#fff"/>
+</svg>
+</div>
+</div>
+</div>
+<div class="wrap case-layout">
+<aside>
+<nav aria-label="프로젝트 목차">
+<a href="#question">문제</a>
+<a href="#solution">설계</a>
+<a href="#try">체험</a>
+<a href="#review">검증</a>
+</nav>
+<p class="tools">Next.js · NestJS · TypeScript · PostgreSQL</p>
+<a id="repository" class="text-link" href="https://github.com/artiordex/agape-care" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+</aside>
+<article>
+<section id="question">
+<h2>어떤 문제였나요?</h2>
+<p>요양원에서 오후에 정원 가꾸기 수업을 엽니다. 담당 직원은 참여 인원에 맞춰 재료를 준비해야 하고, 보호자는 가족이 오늘 무엇을 했는지 궁금합니다. 하나의 일정으로 두 가지 일을 어떻게 도울 수 있을까요?</p>
+</section>
+<section id="solution">
+<h2>프로그램을 준비하는 일과 소식을 전하는 일</h2>
+<p>AgapeCare에는 직원이 프로그램과 참여 기록을 관리하는 화면과 가족에게 소식을 전하는 화면이 있습니다. 같은 활동을 두고 운영에 필요한 준비 사항과 가족에게 전달할 내용을 구분하는 방식으로 예시를 구성했습니다.</p>
+</section>
+<section id="try">
+<h2>직접 체험하기</h2>
+<p>가상 프로그램의 안내를 읽는 사람을 바꿔 보세요. 실제 입소자 정보는 사용하지 않습니다.</p>
+<div class="demo" hidden>
+<p>정원 가꾸기 · 오후 2시</p>
+<label for="reader">안내를 읽는 사람</label>
+<select id="reader">
+<option value="staff">담당 직원</option>
+<option value="family">보호자</option>
+<option value="public">홈페이지 방문자</option>
+</select>
+<output id="notice" for="reader"></output>
+</div>
+<noscript>이 예시를 조작하려면 JavaScript가 필요합니다. 아래에서 결과를 확인할 수 있습니다.</noscript>
+</section>
+<section id="review">
+<h2>결과 읽기</h2>
+<p>직원은 준비물과 참여 인원을, 보호자는 활동 소식을, 홈페이지 방문자는 프로그램 소개를 확인합니다. 화면에 필요한 항목을 정할 때는 각자 이 정보를 보고 무엇을 할지부터 묻습니다.</p>
+</section>
+</article>
+</div>
+</main>
+<footer>
+<div class="wrap next-case">
+<a href="/#work">전체 프로젝트</a>
+<a href="/projects/vector-engine/"><span>다음 프로젝트</span> vector-engine <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+</footer>
+</body>
+</html>

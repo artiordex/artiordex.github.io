@@ -1,0 +1,50 @@
+<!--
+파일명: insight.svg
+경로: assets/images/insight.svg
+목적: 분석 결과를 한눈에 비교하는 차트를 표현함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" width="640" height="358">
+  <defs>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 42V0H42" fill="none" stroke="#e5e5e5" stroke-width="1" opacity=".22"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <path stroke="#14213d" stroke-width="1.2" d="M1 0v5"/>
+    </pattern>
+  </defs>
+  <path fill="#14213d" d="M0 0H640V358H0Z"/>
+  <path fill="url(#grid)" d="M0 0H640V358H0Z"/>
+  <g stroke-linejoin="round" stroke-width="3.5" stroke="#14213d">
+    <path d="M119 216L243 152L535 239L411 303Z" fill="white"/>
+    <path d="M119 216V230L411 317V303ZM411 303V317L535 253V239Z" fill="#e5e5e5"/>
+    <g class="insight-bars" fill="white">
+      <g>
+        <path d="M178 152L207 137L245 148V203L216 218L178 207Z"/>
+        <path d="M178 152L216 163"/><path fill="url(#hatch)" d="M216 218V163L245 148V203Z"/>
+      </g>
+      <g>
+        <path d="M250 114L279 99L317 110V224L288 239L250 228Z"/>
+        <path d="M250 114L288 125"/><path fill="url(#hatch)" d="M288 239V125L317 110V224Z"/>
+      </g>
+      <g>
+        <path d="M322 155L351 140L389 151V246L360 261L322 250Z"/>
+        <path d="M322 155L360 166"/><path fill="url(#hatch)" d="M360 261V166L389 151V246Z"/>
+      </g>
+      <g>
+        <path d="M394 95L423 80L461 91V267L432 282L394 271Z" fill="#fca311"/>
+        <path d="M394 95L432 106"/><path fill="url(#hatch)" d="M432 282V106L461 91V267Z"/>
+      </g>
+    </g>
+  </g>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path class="curve" pathLength="1" d="M116 156L246 68L323 101L424 29M385 25L424 29L415 67" stroke="#fca311" stroke-width="7"/>
+    <g stroke="#14213d" stroke-width="3" fill="#fff">
+      <circle cx="246" cy="68" r="10"/><circle cx="323" cy="101" r="10"/>
+    </g>
+    <path d="M506 98v30M491 113h30M138 247v28M124 261h28" stroke="#fff" stroke-width="3"/>
+    <path d="M528 139v13M522 145h13" stroke="#fca311" stroke-width="3"/>
+  </g>
+</svg>

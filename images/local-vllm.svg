@@ -1,0 +1,56 @@
+<!--
+파일명: local-vllm.svg
+경로: assets/images/local-vllm.svg
+목적: 문서에서 출처를 찾는 과정을 표현함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-27
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" width="640" height="358">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#14213d"/>
+    </pattern>
+    <path id="sheet" d="M0 0H178L226 48V251H0Z"/>
+    <path id="spark" d="M0-20Q2-3 17 0Q2 3 0 20Q-2 3-17 0Q-2-3 0-20Z"/>
+  </defs>
+  <path fill="#fca311" d="M0 0H640V358H0Z"/>
+  <g stroke="#14213d" stroke-width="4" stroke-linejoin="round">
+    <path d="M182 88L411 65L434 301L211 328Z" fill="url(#dots)" stroke="none"/>
+    <g transform="translate(153 95) rotate(-14) scale(.9)">
+      <use href="#sheet" fill="#14213d"/>
+      <path d="M17 180V15h115" stroke="#fff" stroke-width="2" fill="none"/>
+    </g>
+    <g transform="translate(181 66) rotate(-7) scale(.95)">
+      <use href="#sheet" fill="#e5e5e5"/>
+      <path d="M21 139V24h124" stroke-width="2" fill="none"/>
+    </g>
+    <g transform="translate(220 44) rotate(4)">
+      <use href="#sheet" fill="white"/>
+      <path d="M178 0V48H226Z" fill="#e5e5e5"/>
+      <path fill="#14213d" d="M23 32H99V43H23Z"/>
+      <path d="M25 71H159M25 84H125M25 97H178M25 171H136M25 185H188M25 199H163M25 213H105" stroke-linecap="round" stroke-width="5"/>
+      <path d="M22 116H176V153H22Z" fill="#fca311" stroke="none"/>
+      <path d="M27 129H160M27 142H133" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g class="search-sweep">
+      <g class="lens" transform="translate(381 157) rotate(40)">
+        <path d="M67 -10H195Q212 1 195 10H67Z" fill="white"/>
+        <rect x="107" y="-16" width="104" height="32" rx="10" fill="#14213d"/>
+        <path d="M118 -6h76" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <circle r="85" fill="#14213d"/>
+        <circle r="70" fill="white"/>
+        <path d="M-76 2A76 76 0 0 1 45 -61" fill="none" stroke="white" stroke-width="2"/>
+        <g transform="rotate(-36)">
+          <path d="M-43 -45H32M-59 -29H32" stroke-linecap="round" stroke-width="6"/>
+          <path d="M-67 -14H38V27H-63Q-70 12-67-14Z" fill="#fca311" stroke="none"/>
+          <path d="M-63 -1H25M-62 13H11M-49 41H28" stroke-linecap="round" stroke-width="7"/>
+        </g>
+      </g>
+    </g>
+    <path class="search-glint" d="M462 76l16-22M477 91l28-9M487 106l17 3" stroke-linecap="round"/>
+  </g>
+  <use href="#spark" x="102" y="158" fill="white"/>
+  <use href="#spark" x="538" y="197" fill="#14213d"/>
+  <use href="#spark" transform="translate(122 132) scale(.55)" fill="#14213d"/>
+</svg>
