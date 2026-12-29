@@ -77,6 +77,7 @@ export function createStudy(hero: HTMLElement) {
   const track = get("#progress-base"), progress = get("#progress-value");
   const wallMark = get("#wall-contact"), floorMark = get("#floor-contact");
   const done = get("#completion-dot"), check = get("#report-check");
+  const buttonContact = get("#study-contact"), confirm = get("#study-confirm"), arrow = get("#study-arrow");
   const control = get("#study-button"), cta = get("#study-cta");
   const action = get<HTMLButtonElement>(".study-switch");
   let previous = -1;
@@ -220,10 +221,15 @@ export function createStudy(hero: HTMLElement) {
     const size = onBrief ? (mobile ? 1.27 : 1.03) : (mobile ? 1.4 : 1.05);
     const ux = onBrief ? cx : mobile ? 500 : 230;
     const uy = onBrief ? cy+(mobile ? 209 : 211) : mobile ? 1343 : 586;
-    // 세 버튼과 포인터가 동일한 누름 시간축을 사용한다.
+    // 각 버튼과 포인터가 동일한 누름 시간축을 사용한다.
     const click = t < simplify ? span(t, 28200, 28800)
       : t < clarify ? span(t, 31200, 31800)
-      : t < monday ? span(t, automate - 420, automate + 220) : span(t, 40300, 40900);
+      : t < automate + 220 ? span(t, automate - 420, automate + 220)
+      : t < monday ? span(t, 37100, 37700) : span(t, 40300, 40900);
+    const feedback = glide(click, .08, .32) * (1-glide(click, .81, 1));
+    show(buttonContact, feedback);
+    show(confirm, feedback);
+    show(arrow, 1-feedback);
     const press = arc(click);
     const scale = size*(1-.07*press);
     transform(control, at(ux, uy, scale) + " translate(-165 -41)");
@@ -247,7 +253,8 @@ export function createStudy(hero: HTMLElement) {
     const toRules = glide(t,30500,31200);
     const route = glide(t,31850,33100);
     const toStart = glide(t,33800,34980);
-    const toResult = glide(t,35620,36950);
+    const returnToButton = glide(t,36320,37100);
+    const toResult = glide(t,35620,36320) * (1-returnToButton);
     const margin = mobile ? 371 : 404;
     const promptX = mix(mix(x, cx+mix(margin,tip.x+42,trace),arrive),cx+106*scale,follow) + 38*arc(follow);
     const promptY = mix(mix(y, cy+mix(149,tip.y+25,trace),arrive),cy+(mobile ? 209 : 211),follow) + 40*arc(follow);
@@ -263,9 +270,9 @@ export function createStudy(hero: HTMLElement) {
     }
     return {
       x: mix(mix(pathX,buttonX,toStart) + arc(toStart)*71, cardX+102*k, toResult),
-      y: mix(mix(pathY,uy,toStart) + arc(route)*151 + arc(toStart)*120,cardY+230*k,toResult) + 78*arc(toResult),
+      y: mix(mix(pathY,uy,toStart) + arc(route)*151 + arc(toStart)*120,cardY+230*k,toResult) + 78*arc(toResult) - 132*arc(returnToButton),
       angle: -19*arc(toStart) + 13*arc(toFlow) + 16*arc(toRules) - 12*arc(toResult),
-      opacity: 1-glide(t,37300,37850),
+      opacity: 1-glide(t,37700,37900),
       press: click,
     };
   };

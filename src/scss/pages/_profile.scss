@@ -4,7 +4,7 @@
 목적: 홈의 소개, 작업 노트와 채널로 이어지는 지면을 배치함
 작성자: AI전략팀
 작성일: 2026-12-22
-수정일: 2026-12-28
+수정일: 2026-12-30
 */
 
 @use "../abstracts/viewport" as v;
@@ -139,19 +139,19 @@
 @keyframes owl-tap-left {
   @each $i in 0, 1, 2, 3, 5, 6, 7, 8 {
     #{$i * 5%}, #{$i * 5% + 4%} { rotate: -4deg; translate: 0 0; }
-    #{$i * 5% + 2%} { rotate: 3deg; translate: 6px 0; }
+    #{$i * 5% + 2%} { rotate: 3deg; translate: 2px 0; }
   }
   51%, 90% { rotate: 0deg; }
   97%, 100% { rotate: -4deg; }
 }
 @keyframes owl-tap-right {
-  0%, 100% { rotate: 0deg; }
+  0%, 100% { rotate: 0deg; scale: 1; }
   @each $i in 0, 1, 2, 3, 5, 6, 7, 8 {
-    #{$i * 5% + 2.5%}, #{$i * 5% + 6.5%} { rotate: 7deg; translate: 0 0; }
-    #{$i * 5% + 4.5%} { rotate: -2deg; translate: -5px 0; }
+    #{$i * 5% + 2.5%}, #{$i * 5% + 6.5%} { rotate: 7deg; translate: 0 0; scale: .975 1; }
+    #{$i * 5% + 4.5%} { rotate: -2deg; translate: -5px 0; scale: 1; }
   }
-  53%, 87% { rotate: 37deg; }
-  59%, 62%, 81% { rotate: 48deg; }
+  53%, 87% { rotate: 37deg; scale: 1.04 .97; }
+  59%, 62%, 81% { rotate: 48deg; scale: 1.02 .98; }
   69%, 74%, 94% { rotate: 0deg; }
 }
 @keyframes owl-key {

@@ -4,16 +4,16 @@
 목적: 기본 홈과 모션 소개에 개인 소개와 노트북을 쓰는 부엉이를 함께 배치함
 작성자: AI전략팀
 작성일: 2026-12-27
-수정일: 2026-12-28
+수정일: 2026-12-30
 -->
           <h2 class="title" id="about-title" lang="en">About<span>.</span></h2>
           <div class="profile-owl">
             <svg id="profile-portrait" viewBox="0 0 320 270" role="img" aria-label="헤드셋을 쓰고 노트북을 타이핑하는 민시우의 부엉이" stroke="#14213d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#fff6e5">
               <defs>
-                <linearGradient id="owl-mantle" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset=".08" stop-color="#14213d"/>
-                  <stop offset="1" stop-color="#273f63"/>
-                </linearGradient>
+                <radialGradient id="owl-mantle" r=".54">
+                  <stop stop-color="#29466d"/>
+                  <stop offset="1" stop-color="#14213d"/>
+                </radialGradient>
                 <pattern id="owl-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
                   <path d="M0 6L6 0" stroke-width="1.5"/>
                 </pattern>
@@ -26,9 +26,9 @@
                   <circle cx="201" cy="100" r="25"/>
                 </clipPath>
               </defs>
-              <path d="M103 116Q84 93 105 46L129 51Q172 30 220 51L245 46Q254 76 246 111C313 191 275 245 192 245C103 253 43 203 103 116Z" fill="#14213d" stroke="#fff6e5" stroke-width="8"/>
-              <path d="M91 202C79 147 134 121 171 123C228 122 263 182 236 227Q209 251 130 233Z"/>
-              <path d="M142 158l7 4 7-4m14 0 7 4 7-4m-30 12 7 4 7-4m9 0 7 4 7-4m-20 12 6 4 6-4" fill="none" stroke-width="3"/>
+              <path d="M118 108C94 151 70 248 171 248C264 248 251 157 221 108Z" fill="#14213d" stroke="#fff6e5" stroke-width="8"/>
+              <path class="owl-chest" d="M121 149C97 180 109 237 168 238C214 238 228 182 211 149Q169 122 121 149Z"/>
+              <path class="owl-breast" d="M158 162l6 3 6-3m9 0 6 3 6-3m-23 13 6 3 6-3" fill="none" stroke-width="3"/>
               <g stroke-width="4" stroke-linejoin="round">
                 <path d="M12 247H308V254Q308 259 302 259H18Q12 259 12 254Z" fill="#fca311"/>
                 <path d="M12 247L47 194H277L308 247Z" fill="#fff6e5"/>
@@ -52,8 +52,8 @@
                   <rect x="77" width="11" height="4.5" rx="1.2"/>
                   <rect x="91" width="11" height="4.5" rx="1.2"/>
                 </g></defs>
-                <rect x="18" width="31" height="4.5" rx="1.2"/>
-                <rect class="key-left" x="52" width="11" height="4.5" rx="1.2" fill="#fca311"/>
+                <rect x="18" width="15" height="4.5" rx="1.2"/>
+                <rect class="key-left" x="36" width="11" height="4.5" rx="1.2" fill="#fca311"/>
                 <rect x="66" width="11" height="4.5" rx="1.2"/>
                 <rect class="key-right" x="80" width="11" height="4.5" rx="1.2" fill="#fca311"/>
                 <rect x="94" width="8" height="4.5" rx="1.2"/>
@@ -64,18 +64,17 @@
               <!-- 왼쪽 끝깃은 상판 뒤로 숨기고 오른쪽은 마이크까지 같은 어깨를 축으로 회전함 -->
               <g transform="translate(0 -7)">
                 <g class="owl-left">
-                  <path d="M102 158Q137 159 164 194Q178 212 163 211L108 195" stroke-width="4.5"/>
-                  <path d="M102 158Q137 159 164 194Q148 182 112 179Z" fill="url(#owl-mantle)" stroke="none"/>
-                  <path d="M136 176Q153 188 164 203" stroke="#fca311" stroke-width="3.5" fill="none"/>
+                  <path d="M109 158C91 176 111 197 145 209Q163 218 157 202Q144 184 119 173" fill="url(#owl-mantle)" stroke-width="4.5"/>
+                  <path d="M119 177Q140 188 153 201Q159 210 150 208Q143 206 135 199Q144 203 142 200Q131 196 126 187Q131 190 134 190Q126 185 119 177Z" stroke="none"/>
                 </g>
-                <g class="owl-right">
-                  <path d="M229 166C239 178 231 198 210 211Q201 215 197 211Q189 207 196 198Q208 186 214 174Q221 178 229 166Z" stroke="none"/>
-                  <path d="M223 147C252 149 272 183 210 211Q197 215 205 207Q221 196 222 185L217 189Q232 162 223 147Z" fill="url(#owl-mantle)" stroke="none"/>
-                  <path d="M235 150C256 161 260 188 210 211Q201 215 197 211Q189 207 196 198Q208 186 214 174" stroke-width="4.5" fill="none"/>
-                  <path d="M200 204Q210 196 214 189" stroke="#fca311" stroke-width="3.5" fill="none"/>
+                <g class="owl-right" stroke="none">
+                  <path d="M225 134C264 153 266 188 213 210C194 218 188 204 199 195C212 184 218 170 222 148" fill="url(#owl-mantle)" stroke="#14213d" stroke-width="4.5"/>
+                  <path d="M224 161C222 175 214 186 201 197C192 205 198 212 208 209C218 206 228 199 233 191Q228 194 222 194C235 184 239 171 237 163Q234 169 229 172Q230 166 224 161Z"/>
+                  <path d="M201 205Q213 200 220 189Q216 201 204 207Q200 208 201 205Z" fill="#fca311"/>
                 </g>
               </g>
               <g class="owl-head">
+                <path class="owl-skull" d="M103 116Q84 93 105 46L129 51Q172 30 220 51L242 52Q254 76 246 111C234 144 197 148 169 149C135 147 112 136 103 116Z" fill="#14213d" stroke-width="3"/>
                 <path d="M97 98C79-8 264-13 255 98" fill="none" stroke="#fff6e5" stroke-width="21"/>
                 <path d="M97 98C79-8 264-13 255 98" fill="none" stroke-width="14"/>
                 <path d="M97 98C79-8 264-13 255 98" fill="none" stroke="#fca311" stroke-width="6"/>

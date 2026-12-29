@@ -4,7 +4,7 @@
 목적: 영상과 웹 레이어가 같은 초 단위 좌표와 자세를 공유하도록 함
 작성자: AI전략팀
 작성일: 2026-12-28
-수정일: 2026-12-28
+수정일: 2026-12-30
 */
 
 const { sin, cos, PI } = Math;
@@ -48,7 +48,9 @@ export function owlPose(chapter:number,t:number) {
   const study = chapter === 1 ? hold(t,9.32,11.48) + hold(t,24.55,26.1) : 0;
   const reading = chapter === 2 ? 1 - hold(t,2.67,31.63,.96) + hold(t,7.36,10.52,.69)
     + hold(t,12.52,14.91,.68) + hold(t,16,19.05,.77) + hold(t,23.42,25.45,.73) : 0;
-  const offer = chapter === 2 ? hold(t,25.6,30.48,2.32) : 0;
+  // 책이 옆을 향해 폭이 빠르게 변하는 구간에서는 속도를 줄여 날개가 모서리를 따라잡도록 함
+  const pivot = chapter === 2 ? ramp(t-24.8,3.5) - ramp(t-30.05,2.85) : 0;
+  const offer = pivot + .05*sin(2*PI*pivot);
   const scan = -.45*cycle(t,2.12);
   const typing = chapter === 0 ? hold(t,8.19,10.25) + hold(t,14.52,16.4) + hold(t,18.17,19.31) : 0;
   const focus = study + reading + typing;
@@ -58,24 +60,19 @@ export function owlPose(chapter:number,t:number) {
   const blink = [1.84, 5.08, 8.71, 12.79, 16.54, 19.93, 24.76, 28.33, 31.61].reduce(
     (sum, start) => sum + hold(clock, start, start + .116, .102), 0);
   const nod = hold(t, 1.08, 1.37, .34) + hold(t, 26.75, 27.06, .37) + hold(t,30.36,30.7,.47);
-  const yaw = turn * .415;
+  const yaw = turn * .37;
   const tilt = (1.25 * cycle(clock,1.42) + turn * 3.1 - 4.3 * hold(t, 2.4, 3.86)
     + 4.6 * study - 2.6 * reading + 4.1 * offer) * rad;
   const rise = 4.2 * focus + 2.8 * nod + .56 * cycle(clock,2.4) - 4 * offer;
-  const project = (x: number, y: number, depth: number) => {
-    const dx = x - 169, dy = y - 115;
-    const u = dx * cos(yaw) + depth * sin(yaw);
-    const pitch = .094 * reading;
-    const v = cos(pitch)*dy + sin(pitch)*depth;
-    return [169 + cos(tilt) * u - sin(tilt) * v, 115 + rise + sin(tilt) * u + cos(tilt) * v];
-  };
-  // 렌더링된 윗부리와 언어별 발화 레이어에 같은 돌출 깊이를 적용함
-  const [bx, by] = project(169, 121 + 8 * sin(yaw) ** 2, 50);
-  const bill = move(bx, by) + rotate(tilt/rad,0,0) + scale(cos(yaw),1) + move(-169,-121);
+  // 세 편 모두 같은 목과 부리 좌표를 사용해 원화와 웹의 발화 레이어가 일치함
+  const shoulder = 3.5*look(-.14)*(1-focus) + 1.5*study;
+  const head = move(5*turn,rise-1.5*turn*turn) + rotate(tilt/rad,169,128);
+  const localBill = move(169+50*sin(yaw),121+2*focus) + scale(cos(yaw),1) + move(-169,-121);
+  const bill = head + localBill;
   const advance = chapter === 1 ? hold(t,5.03,8.36,.84)+hold(t,14.4,22.2,1) : 0;
   const step = sin(2*PI*advance);
   const x = chapter===1 ? 566-walkDistance*advance : 26, y = portraitTop-8*step*step;
-  return {clock,study,reading,offer,gaze,focus,blink,yaw,tilt,project,bill,advance,step,x,y};
+  return {clock,study,reading,offer,gaze,focus,blink,yaw,head,shoulder,localBill,bill,advance,step,x,y};
 }
 
 export function filmLayout(chapter:number,t:number) {

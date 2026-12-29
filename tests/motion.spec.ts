@@ -4,7 +4,7 @@
 목적: 다섯 장면의 시간축, 주간 보고서 자동화 과정과 책상 배선의 화면 좌표를 검증함
 작성자: AI전략팀
 작성일: 2026-12-27
-수정일: 2026-12-28
+수정일: 2026-12-30
 */
 import { expect, test } from "@playwright/test";
 
@@ -159,6 +159,7 @@ test("하나의 시간축에서 다섯 장면을 거쳐 서명에 멈추고 다�
         (point.x + point.width / 2 - button.x) / button.width,
         (point.y + point.height / 2 - button.y) / button.height];
     });
+    await expect(page.locator("#study-confirm")).toHaveCSS("opacity","1");
     expect(click[0]).toBeGreaterThan(.8);
     expect(click[1]).toBeCloseTo(.82, 1);
     expect(click[2]).toBeCloseTo(.5, 1);
@@ -184,6 +185,7 @@ test("하나의 시간축에서 다섯 장면을 거쳐 서명에 멈추고 다�
   const run = page.locator('#study[data-step="run"]');
   await expect(run).toContainText("생각을 실행으로.");
 
+  await checkClick(34000);
   await seek(36250);
   const repeat = page.locator('#study[data-step="repeat"]');
   await expect(repeat).toContainText("주간 보고서 완성");
@@ -381,7 +383,7 @@ test("About 부엉이는 눈동자를 찌그러뜨리지 않고 양쪽 끝깃으
     };
     const taps = [160,360,560,760].map(time => {
       at(time);
-      return [distance(".owl-left path",".key-left"),distance('.owl-right path[fill="none"]',".key-right")];
+      return [distance(".owl-left path:first-child",".key-left"),distance(".owl-right path:first-child",".key-right")];
     });
     const lids = [0,1560,3640,6840].map(time => {
       at(time);
@@ -396,8 +398,20 @@ test("About 부엉이는 눈동자를 찌그러뜨리지 않고 양쪽 끝깃으
     const local = head.getScreenCTM()!.inverse().multiply(jaw.getScreenCTM()!);
     const chin = part(".owl-head > path:not([fill])").getBBox();
     const end = new DOMPoint(tip.x+tip.width/2,tip.y+tip.height).matrixTransform(local);
-    return {taps,lids,clearance:chin.y+chin.height-end.y};
+    // 한 날개는 같은 좌표계에서 회전하므로 각 안쪽 면이 바깥 면 안에 드는지 원화에서 확인함
+    const layers = [".owl-left", ".owl-right"].map(selector => {
+      const paths = [...svg.querySelectorAll<SVGPathElement>(selector + " > path")];
+      return paths.slice(1).map((inner, i) => {
+        const length = inner.getTotalLength();
+        for (let n = 0; n <= 80; n++) {
+          if (!paths[i].isPointInFill(inner.getPointAtLength(length * n / 80))) return false;
+        }
+        return true;
+      });
+    });
+    return {taps,lids,layers,clearance:chin.y+chin.height-end.y};
   });
+  expect(result.layers).toEqual([[true], [true,true]]);
   result.taps.forEach((pair,i) => {
     expect(pair[i%2]).toBeLessThan(3);
     expect(pair[1-i%2]).toBeGreaterThan(5);

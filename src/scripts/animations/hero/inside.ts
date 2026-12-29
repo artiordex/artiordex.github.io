@@ -162,7 +162,7 @@ export function setupInside(hero: HTMLElement, hold: () => void) {
       const press = point.press ?? 0;
       transform(cursor, at(point.x, point.y, (point.size ?? 1) * (1 - 0.18 * arc(press)), point.angle ?? 0));
       show(ring, arc(press));
-      ring.setAttribute("r", String(8 + 55 * press));
+      ring.setAttribute("r", String(8 + 84 * press));
     }
     svg.style.overflow = t < 3460 || (t > diveStart && t < signatureDelay + 28950) ? "hidden" : "visible";
     const poster = t > 4100 && t < 8140,
